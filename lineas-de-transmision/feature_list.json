@@ -36,10 +36,38 @@
         "Referencias a 223-2008 y OHTL",
         "Entregado en PDF en entregables/tareas/distancias-seguridad/"
       ],
-      "status": "in_progress"
+      "status": "awaiting_review"
     },
     {
       "id": 3,
+      "type": "tarea",
+      "name": "tarea_topografia_rutas_plano_17",
+      "title": "Tarea — Topografía de rutas: Plano 17",
+      "due": "2026-06-15",
+      "description": "Extracción de cotas del terreno y distancias progresivas a partir de las imágenes del Plano 17 del levantamiento topográfico de la línea de transmisión (tramo 24+000 a 25+500), generando una spreadsheet en formato ODS.",
+      "acceptance": [
+        "Planilla de datos en formato ODS en entregables/tareas/topografia-rutas/plano-17/",
+        "Inclusión de todos los puntos del levantamiento (POT-401 a POT-431 y PI-14)",
+        "Columnas de Punto, Cota del Terreno, Distancias Parciales y Distancias Progresivas verificadas"
+      ],
+      "status": "awaiting_review"
+    },
+    {
+      "id": 4,
+      "type": "tarea",
+      "name": "tarea_topografia_rutas_plano_18",
+      "title": "Tarea — Topografía de rutas: Plano 18",
+      "due": "2026-06-15",
+      "description": "Extracción de cotas del terreno y distancias progresivas a partir de las imágenes del Plano 18 del levantamiento topográfico de la línea de transmisión (tramo 25+500 a 27+000), generando una spreadsheet en formato ODS.",
+      "acceptance": [
+        "Planilla de datos en formato ODS en entregables/tareas/topografia-rutas/plano-18/",
+        "Inclusión de todos los puntos del levantamiento (POT-432 a POT-452, PI-15 y PI-16)",
+        "Columnas de Punto, Cota del Terreno, Distancias Parciales y Distancias Progresivas verificadas"
+      ],
+      "status": "awaiting_review"
+    },
+    {
+      "id": 5,
       "type": "tarea",
       "name": "tarea_parametros",
       "title": "Tarea 1 — Parámetros de líneas",
@@ -52,7 +80,7 @@
       "status": "pending"
     },
     {
-      "id": 3,
+      "id": 6,
       "type": "parcial",
       "name": "parcial_1",
       "title": "Parcial 1",

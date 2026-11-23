@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; background-color: #ffffff; margin: 20px; }
+    h1 { color: #1F4E79; font-size: 16pt; margin-bottom: 4px; }
+    h2 { color: #2E75B6; font-size: 11pt; margin-top: 5px; margin-bottom: 12px; font-weight: normal; }
+    .project-info { margin-bottom: 15px; font-size: 9.5pt; color: #333333; }
+    table { border-collapse: collapse; margin-bottom: 20px; font-size: 9.5pt; width: 100%; }
+    th { background-color: #1F4E79; color: #ffffff; font-weight: bold; border: 1px solid #A6A6A6; padding: 6px 8px; text-align: center; }
+    td { border: 1px solid #D9D9D9; padding: 5px 8px; }
+    .text-left { text-align: left; }
+    .text-center { text-align: center; }
+    .text-right { text-align: right; }
+    .font-bold { font-weight: bold; }
+    .bg-accent { background-color: #F2F5F9; }
+    .summary-box { margin-top: 15px; padding: 10px; background-color: #F8F9FA; border-left: 4px solid #1F4E79; font-size: 9pt; }
+</style>
+</head>
+<body>
+
+<h1>LEVANTAMIENTO TOPOGRÁFICO — PLANO 18</h1>
+<h2>Línea de Transmisión Eléctrica | Subestación Ocotal (25+500 a 27+000)</h2>
+
+<div class="project-info">
+    <strong>Proyecto:</strong> Levantamiento Topográfico Altimetría y Planimetría<br>
+    <strong>Tramo:</strong> 25+500 a 27+000 | <strong>Plano:</strong> 18 | <strong>Escala Horiz:</strong> 1:2000 | <strong>Escala Vert:</strong> 1:500
+</div>
+
+<table>
+    <thead>
+        <tr>
+            <th>N°</th>
+            <th>PUNTO</th>
+            <th>COTA DEL TERRENO (m)</th>
+            <th>DISTANCIA PARCIAL (m)</th>
+            <th>DISTANCIA PROGRESIVA</th>
+            <th>PROGRESIVA ACUMULADA (m)</th>
+            <th>DUEÑO</th>
+            <th>TERRENO (TIPO DE SUELO)</th>
+        </tr>
+    </thead>
+    <tbody>
+    <tr class="">
+        <td class="text-center">1</td>
+        <td class="text-center font-bold">Inicio Tramo</td>
+        <td class="text-right">-</td>
+        <td class="text-right">-</td>
+        <td class="text-center font-bold">25+500.000</td>
+        <td class="text-right">25500.000</td>
+        <td class="text-left">-</td>
+        <td class="text-center">-</td>
+    </tr>
+    <tr class="bg-accent">
+        <td class="text-center">2</td>
+        <td class="text-center font-bold">POT-432</td>
+        <td class="text-right">703.350</td>
+        <td class="text-right">120.862</td>
+        <td class="text-center font-bold">25+595.224</td>
+        <td class="text-right">25595.224</td>
+        <td class="text-left">CARLOS BLANDINO</td>
+        <td class="text-center">POTREROS</td>
+    </tr>
+    <tr class="">
+        <td class="text-center">3</td>
+        <td class="text-center font-bold">PI-15</td>
+        <td class="text-right">742.910</td>
+        <td class="text-right">77.519</td>
+        <td class="text-center font-bold">25+672.743</td>
+        <td class="text-right">25672.743</td>
+        <td class="text-left">CARLOS BLANDINO</td>
+        <td class="text-center">POTREROS</td>
+    </tr>
+    <tr class="bg-accent">
+        <td class="text-center">4</td>
+        <td class="text-center font-bold">POT-433</td>
+        <td class="text-right">731.520</td>
+        <td class="text-right">61.307</td>
+        <td class="text-center font-bold">25+734.050</td>
+        <td class="text-right">25734.050</td>
+        <td class="text-left">CARLOS BLANDINO</td>
+        <td class="text-center">POTREROS</td>
+    </tr>
+    <tr class="">
+        <td class="text-center">5</td>
+        <td class="text-center font-bold">POT-434</td>
+        <td class="text-right">714.650</td>
+        <td class="text-right">65.154</td>
+        <td class="text-center font-bold">25+799.204</td>
+        <td class="text-right">25799.204</td>
+        <td class="text-left">-</td>
+        <td class="text-center">POTREROS</td>
+    </tr>
+    <tr class="bg-accent">
+        <td class="text-center">6</td>
+        <td class="text-center font-bold">POT-435</td>
+        <td class="text-right">725.750</td>
+        <td class="text-right">108.929</td>
+        <td class="text-center font-bold">25+908.133</td>
+        <td class="text-right">25908.133</td>
+        <td class="text-left">-</td>
+        <td class="text-center">POTREROS</td>
+    </tr>
+    <tr class="">
+        <td class="text-center">7</td>
+        <td class="text-center font-bold">PI-16</td>
+        <td class="text-right">727.330</td>
+        <td class="text-right">75.403</td>
+        <td class="text-center font-bold">25+983.536</td>
+        <td class="text-right">25983.536</td>
+        <td class="text-left">-</td>
+        <td class="text-center">PASTIZALES</td>
+    </tr>
+    <tr class="bg-accent">
+        <td class="text-center">8</td>
+        <td class="text-center font-bold">POT-436</td>
+        <td class="text-right">727.620</td>
+        <td class="text-right">11.788</td>
+        <td class="text-center font-bold">25+995.324</td>
+        <td class="text-right">25995.324</td>
+        <td class="text-left">-</td>
+        <td class="text-center">PASTIZALES</td>
+    </tr>
+    <tr class="">
+        <td class="text-center">9</td>
+        <td class="text-center font-bold">POT-437</td>
+        <td class="text-right">717.730</td>
+        <td class="text-right">48.897</td>
+        <td class="text-center font-bold">26+044.221</td>
+        <td class="text-right">26044.221</td>
+        <td class="text-left">-</td>
+        <td class="text-center">PASTIZALES</td>
+    </tr>
+    <tr class="bg-accent">
+        <td class="text-center">10</td>
+        <td class="text-center font-bold">POT-438</td>
+        <td class="text-right">702.440</td>
+        <td class="text-right">48.121</td>
+        <td class="text-center font-bold">26+092.342</td>
+        <td class="text-right">26092.342</td>
+        <td class="text-left">-</td>
+        <td class="text-center">PASTIZALES</td>
+    </tr>
+    <tr class="">
+        <td class="text-center">11</td>
+        <td class="text-center font-bold">POT-439</td>
+        <td class="text-right">719.150</td>
+        <td class="text-right">83.747</td>
+        <td class="text-center font-bold">26+176.089</td>
+        <td class="text-right">26176.089</td>
+        <td class="text-left">CARLOS BLANDINO</td>
+        <td class="text-center">TACOTALES</td>
+    </tr>
+    <tr class="bg-accent">
+        <td class="text-center">12</td>
+        <td class="text-center font-bold">POT-440</td>
+        <td class="text-right">741.740</td>
+        <td class="text-right">111.715</td>
+        <td class="text-center font-bold">26+287.804</td>
+        <td class="text-right">26287.804</td>
+        <td class="text-left">CARLOS BLANDINO</td>
+        <td class="text-center">TACOTALES</td>
+    </tr>
+    <tr class="">
+        <td class="text-center">13</td>
+        <td class="text-center font-bold">POT-441</td>
+        <td class="text-right">738.400</td>
+        <td class="text-right">10.050</td>
+        <td class="text-center font-bold">26+297.854</td>
+        <td class="text-right">26297.854</td>
+        <td class="text-left">-</td>
+        <td class="text-center">TACOTALES</td>
+    </tr>
+    <tr class="bg-accent">
+        <td class="text-center">14</td>
+        <td class="text-center font-bold">POT-442</td>
+        <td class="text-right">714.160</td>
+        <td class="text-right">45.011</td>
+        <td class="text-center font-bold">26+342.865</td>
+        <td class="text-right">26342.865</td>
+        <td class="text-left">-</td>
+        <td class="text-center">TACOTALES</td>
+    </tr>
+    <tr class="">
+        <td class="text-center">15</td>
+        <td class="text-center font-bold">POT-443</td>
+        <td class="text-right">707.730</td>
+        <td class="text-right">26.370</td>
+        <td class="text-center font-bold">26+369.235</td>
+        <td class="text-right">26369.235</td>
+        <td class="text-left">-</td>
+        <td class="text-center">TACOTALES</td>
+    </tr>
+    <tr class="bg-accent">
+        <td class="text-center">16</td>
+        <td class="text-center font-bold">POT-444</td>
+        <td class="text-right">713.360</td>
+        <td class="text-right">40.650</td>
+        <td class="text-center font-bold">26+409.885</td>
+        <td class="text-right">26409.885</td>
+        <td class="text-left">-</td>
+        <td class="text-center">TACOTALES</td>
+    </tr>
+    <tr class="">
+        <td class="text-center">17</td>
+        <td class="text-center font-bold">POT-445</td>
+        <td class="text-right">709.120</td>
+        <td class="text-right">29.017</td>
+        <td class="text-center font-bold">26+438.902</td>
+        <td class="text-right">26438.902</td>
+        <td class="text-left">-</td>
+        <td class="text-center">TACOTALES</td>
+    </tr>
+    <tr class="bg-accent">
+        <td class="text-center">18</td>
+        <td class="text-center font-bold">POT-446</td>
+        <td class="text-right">703.620</td>
+        <td class="text-right">83.507</td>
+        <td class="text-center font-bold">26+522.409</td>
+        <td class="text-right">26522.409</td>
+        <td class="text-left">-</td>
+        <td class="text-center">POTREROS</td>
+    </tr>
+    <tr class="">
+        <td class="text-center">19</td>
+        <td class="text-center font-bold">POT-447</td>
+        <td class="text-right">711.680</td>
+        <td class="text-right">37.833</td>
+        <td class="text-center font-bold">26+560.242</td>
+        <td class="text-right">26560.242</td>
+        <td class="text-left">-</td>
+        <td class="text-center">POTREROS</td>
+    </tr>
+    <tr class="bg-accent">
+        <td class="text-center">20</td>
+        <td class="text-center font-bold">POT-448</td>
+        <td class="text-right">696.640</td>
+        <td class="text-right">41.578</td>
+        <td class="text-center font-bold">26+601.820</td>
+        <td class="text-right">26601.820</td>
+        <td class="text-left">-</td>
+        <td class="text-center">PASTIZALES</td>
+    </tr>
+    <tr class="">
+        <td class="text-center">21</td>
+        <td class="text-center font-bold">POT-449</td>
+        <td class="text-right">719.740</td>
+        <td class="text-right">126.817</td>
+        <td class="text-center font-bold">26+728.637</td>
+        <td class="text-right">26728.637</td>
+        <td class="text-left">NORLAN BELTRAN</td>
+        <td class="text-center">PASTIZALES</td>
+    </tr>
+    <tr class="bg-accent">
+        <td class="text-center">22</td>
+        <td class="text-center font-bold">POT-450</td>
+        <td class="text-right">700.810</td>
+        <td class="text-right">57.918</td>
+        <td class="text-center font-bold">26+786.555</td>
+        <td class="text-right">26786.555</td>
+        <td class="text-left">-</td>
+        <td class="text-center">PASTIZALES</td>
+    </tr>
+    <tr class="">
+        <td class="text-center">23</td>
+        <td class="text-center font-bold">POT-451</td>
+        <td class="text-right">698.470</td>
+        <td class="text-right">51.217</td>
+        <td class="text-center font-bold">26+837.772</td>
+        <td class="text-right">26837.772</td>
+        <td class="text-left">-</td>
+        <td class="text-center">PASTIZALES</td>
+    </tr>
+    <tr class="bg-accent">
+        <td class="text-center">24</td>
+        <td class="text-center font-bold">POT-452</td>
+        <td class="text-right">718.500</td>
+        <td class="text-right">87.041</td>
+        <td class="text-center font-bold">26+924.813</td>
+        <td class="text-right">26924.813</td>
+        <td class="text-left">-</td>
+        <td class="text-center">PASTIZALES</td>
+    </tr>
+    </tbody>
+</table>
+
+<div class="summary-box">
+    <strong>Resumen del Levantamiento del Tramo:</strong><br>
+    • Longitud del tramo relevado en este plano: <strong>1424.813 m</strong> (desde 25+500.000 hasta 26+924.813).<br>
+    • Cota mínima: <strong>696.640 m</strong> (POT-448).<br>
+    • Cota máxima: <strong>742.910 m</strong> (PI-15).<br>
+    • Desnivel máximo en el tramo (&Delta;h): <strong>46.270 m</strong>.<br>
+    • Vértices de deflexión horizontal: <strong>PI-15</strong> (progresiva 25+672.743, Cota 742.910 m) y <strong>PI-16</strong> (progresiva 25+983.536, Cota 727.330 m).<br>
+    • Dueños del derecho de vía identificados: Carlos Blandino, Norlan Beltrán.
+</div>
+
+</body>
+</html>
