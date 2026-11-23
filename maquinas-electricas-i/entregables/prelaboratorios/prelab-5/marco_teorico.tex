@@ -1,0 +1,74 @@
+\section{Marco Teórico}
+
+\subsection{Comportamiento del Transformador Monofásico Bajo Carga Lineal}
+
+Cuando un transformador monofásico alimenta una carga de impedancia $Z_L$, la corriente secundaria $I_2$ genera una caída de tensión en la impedancia interna de la máquina. El circuito equivalente simplificado referido al secundario (Figura~\ref{fig:circuito_simplificado_secundario}) permite calcular la tensión secundaria $V_2$ en función de la corriente de carga $I_2$ y del factor de potencia de la carga $\cos\varphi_2$~\cite{chapman}.
+
+\begin{figure}[htbp]
+    \centering
+    \begin{circuitikz}
+        \draw (0,0)
+            to[open, v=$V_1/a$] (0,3)
+            to[short, i=$I_2$] (1.5,3)
+            to[R=$R_{eq2}$] (3.5,3)
+            to[L=$X_{eq2}$] (5.5,3)
+            to[short] (7,3)
+            to[generic, l=$Z_L$] (7,0)
+            -- (0,0);
+        \draw (7,3) -- (7.6,3);
+        \draw (7,0) -- (7.6,0);
+        \draw (7.6,3) to[open, v^=$V_2$] (7.6,0);
+    \end{circuitikz}
+    \caption{Circuito equivalente simplificado referido al secundario.}
+    \label{fig:circuito_simplificado_secundario}
+\end{figure}
+
+Los parámetros equivalentes referidos al secundario se obtienen a partir de los resultados de los ensayos de cortocircuito y vacío (Prelaboratorio Nº 4):
+
+\begin{equation}
+    R_{eq2} = \frac{R_{cc1}}{a^2} = R_2 + \frac{R_1}{a^2}, \qquad X_{eq2} = \frac{X_{cc1}}{a^2} = X_{f2} + \frac{X_{f1}}{a^2}
+\end{equation}
+
+Aplicando la ecuación fasorial en el secundario manteniendo la tensión de alimentación $V_1$ constante ($V_1/a = \text{constante}$):
+
+\begin{equation}
+    \frac{\vec{V}_1}{a} = \vec{V}_2 + \vec{I}_2 (R_{eq2} + j X_{eq2})
+\end{equation}
+
+Para una carga pura resistiva ($\varphi_2 = 0^\circ$), la corriente $I_2$ está en fase con la tensión secundaria $V_2$. Tomando $\vec{V}_2 = V_2 \angle 0^\circ$ como fasor de referencia:
+
+\begin{equation}
+    \left(\frac{V_1}{a}\right)^2 = \left(V_2 + I_2 R_{eq2}\right)^2 + \left(I_2 X_{eq2}\right)^2
+\end{equation}
+
+Despejando el valor eficaz de la tensión secundaria $V_2$:
+
+\begin{equation}
+    V_2(I_2) = \sqrt{\left(\frac{V_1}{a}\right)^2 - \left(I_2 X_{eq2}\right)^2} - I_2 R_{eq2}
+\end{equation}
+
+Esta ecuación permite predeterminar analíticamente la curva característica $V_2 = f(I_2)$ antes de la realización del ensayo práctico.
+
+\subsection{Regulación de Tensión y Rendimiento}
+
+La regulación de tensión ($\%VR$) cuantifica el cambio relativo en la tensión secundaria entre vacío y plena carga:
+
+\begin{equation}
+    \%VR = \frac{V_{2,sc} - V_{2,pc}}{V_{2,pc}} \times 100\%
+\end{equation}
+
+donde $V_{2,sc} = V_1/a$ es la tensión en el secundario a circuito abierto (vacío) y $V_{2,pc}$ es la tensión secundaria bajo corriente nominal de carga.
+
+El rendimiento ($\eta$) expresa la eficiencia en la conversión de energía:
+
+\begin{equation}
+    \eta = \frac{P_{out}}{P_{in}} \times 100\% = \frac{V_2 I_2 \cos\varphi_2}{V_2 I_2 \cos\varphi_2 + P_{Fe} + I_2^2 R_{eq2}} \times 100\%
+\end{equation}
+
+donde $P_{Fe}$ representa las pérdidas constantes en el núcleo (obtenidas en el ensayo de vacío) e $I_2^2 R_{eq2}$ las pérdidas variables en el cobre.
+
+\subsection{Cargas No Lineales: Rectificadores Monofásicos de Onda Completa}
+
+Una carga se define como no lineal cuando la corriente absorbida no mantiene una relación de proporcionalidad directa con la tensión aplicada. Los sistemas con rectificadores de diodos conmutan en función del ciclo de la tensión de entrada, alterando la forma de onda de la corriente absorbida desde la red o desde el secundario del transformador~\cite{mit}. Aunque el valor medio o activo transferido a la carga sea modesto, el valor eficaz de la corriente absorbida se eleva drásticamente, incrementando las pérdidas en los devanados y causando caídas de tensión adicionales en la impedancia equivalente del transformador.
+
+\newpage

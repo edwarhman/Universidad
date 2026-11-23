@@ -1,0 +1,271 @@
+\section{Marco Teórico}
+
+\subsection{Bancos de Transformación Trifásicos con Unidades Monofásicas}
+
+La transformación de energía eléctrica en sistemas trifásicos puede llevarse a cabo a través de dos esquemas constructivos principales~\cite{chapman,ras}:
+\begin{enumerate}
+    \item \textbf{Transformadores trifásicos de núcleo integrado:} Disponen de un circuito magnético común, típicamente constituido por un núcleo laminado de tres columnas coplanares (para sistemas equilibrados) o de cinco columnas (para proveer un camino de retorno al flujo homopolar). En el núcleo de tres columnas, la suma algebraica de los flujos de las tres fases en cada instante debe satisfacer la ley de nodos magnéticos:
+    \begin{equation}
+        \Phi_a(t) + \Phi_b(t) + \Phi_c(t) = 0
+        \label{eq:suma_flujos_nucleo}
+    \end{equation}
+    Cualquier flujo homopolar (en fase en las tres columnas, como el tercer armónico de flujo) se ve obligado a retornar a través del aire, el aceite aislante y la cuba metálica del tanque, cuya reluctancia es del orden de 100 a 1000 veces superior a la del hierro silíceo, lo que atenúa fuertemente dichos flujos pero puede generar pérdidas parásitas térmicas en las paredes del tanque~\cite{mit}.
+    
+    \item \textbf{Bancos trifásicos conformados por tres unidades monofásicas independientes:} Cada fase dispone de su propio núcleo magnético completamente independiente y desacoplado físicamente de las demás unidades. Por consiguiente, \textbf{no existe ninguna restricción magnética mutua entre los flujos de fase}: el flujo de cada fase $\Phi_x(t)$ se cierra íntegramente a través de su propio circuito ferromagnético de alta permeabilidad, independientemente de los flujos en las otras dos fases.
+\end{enumerate}
+
+Esta independencia magnética total confiere a los bancos conformados por unidades monofásicas una susceptibilidad máxima a los fenómenos de asimetría magnética, sobretensiones por el tercer armónico (y múltiplos de tres) y desplazamientos de neutro~\cite{ras}.
+
+\subsubsection{Condiciones Previas para la Conformación del Banco}
+Para que tres transformadores monofásicos independientes puedan agruparse de manera segura y eficiente en un banco trifásico, deben cumplirse rigurosamente las siguientes condiciones electrotécnicas~\cite{covenin536,ieee5712}:
+\begin{itemize}
+    \item \textbf{Igualdad de relaciones de transformación:}
+    \begin{equation}
+        a_1 = a_2 = a_3 \quad \Longleftrightarrow \quad \frac{V_{1n,1}}{V_{2n,1}} = \frac{V_{1n,2}}{V_{2n,2}} = \frac{V_{1n,3}}{V_{2n,3}}
+    \end{equation}
+    Si las relaciones de transformación difieren, las tensiones de fase inducidas serán asimétricas, generando desbalances permanentes en las tensiones de línea y forzando corrientes circulatorias internas si los devanados se conectaran en malla cerrada.
+    
+    \item \textbf{Igualdad de capacidades e impedancias de cortocircuito:} Las tres unidades deben poseer idéntica potencia nominal ($S_{n1} = S_{n2} = S_{n3}$) e impedancias porcentuales de cortocircuito compatibles ($z_{cc1} \approx z_{cc2} \approx z_{cc3}$). Si las impedancias difieren, ante cargas simétricas se suscitarán caídas de tensión desiguales y una repartición asimétrica de la corriente y la potencia entre las fases del banco.
+    
+    \item \textbf{Concordancia estricta de polaridad en terminales homólogos:} Los devanados primarios y secundarios de las tres máquinas deben conectarse respetando rigurosamente sus marcas de polaridad instantánea ($H_1, H_2$ en alta tensión y $X_1, X_2$ en baja tensión). Conectar el neutro a terminales homólogos dispares invierte la fase de una de las tensiones en $180^\circ$, destruyendo la simetría angular trifásica de $120^\circ$ y provocando tensiones de línea distorsionadas de magnitud $\sqrt{3} V_f$ y $V_f$ en lugar de un sistema trifásico simétrico y equilibrado~\cite{covenin3172}.
+\end{itemize}
+
+\subsection{Conexión Estrella-Estrella (Y-Y): Relaciones Básicas}
+
+En la configuración Estrella-Estrella, los terminales homólogos finales de los devanados primarios de las tres unidades (por convención $H_2$) se interconectan para conformar el centro de estrella o neutro primario ($N$), mientras que los terminales iniciales ($H_1$) se conectan a las fases de la red de alimentación ($A, B, C$). En el secundario, los terminales $X_2$ se unen para formar el neutro secundario ($n$), y los terminales $X_1$ constituyen las bornas de fase de salida ($a, b, c$).
+
+\subsubsection{Relaciones Fasoriales en Régimen Senoidal Simétrico}
+En condiciones balanceadas ideales, las tensiones simples o de fase primaria ($V_{AN}, V_{BN}, V_{CN}$) forman un sistema trifásico equilibrado de secuencia positiva:
+\begin{align}
+    V_{AN} &= V_f \angle 0^\circ \\
+    V_{BN} &= V_f \angle -120^\circ \\
+    V_{CN} &= V_f \angle 120^\circ = V_f \angle +120^\circ
+\end{align}
+Las tensiones compuestas o de línea ($V_{AB}, V_{BC}, V_{CA}$) se obtienen por diferencia de potenciales de fase:
+\begin{equation}
+    V_{AB} = V_{AN} - V_{BN} = V_f \left( 1 - \mathrm{e}^{-\mathrm{j}120^\circ} \right) = \sqrt{3}\,V_f \angle 30^\circ
+\end{equation}
+Cumpliéndose en todo momento la relación fundamental:
+\begin{equation}
+    V_L = \sqrt{3}\,V_f, \qquad I_L = I_f
+\end{equation}
+La relación de transformación del banco trifásico coincide directamente con la relación de transformación de cada unidad monofásica constitutiva:
+\begin{equation}
+    a_{banco} = \frac{V_{L1}}{V_{L2}} = \frac{\sqrt{3}\,V_{f1}}{\sqrt{3}\,V_{f2}} = \frac{V_{f1}}{V_{f2}} = a
+\end{equation}
+El desfase angular entre las tensiones de línea primarias y secundarias es nulo ($0^\circ$), lo que clasifica a esta topología dentro del grupo de conexión normalizado \textbf{Yy0}~\cite{covenin536}.
+
+\subsection{No Linealidad del Núcleo y Tercer Armónico de Magnetización}
+
+El comportamiento real del transformador se encuentra condicionado por las propiedades ferromagnéticas del acero silíceo laminado del núcleo. Debido a los fenómenos de saturación magnética y pérdidas por histéresis, la relación entre el flujo magnético en el núcleo $\Phi(t)$ y la fuerza magnetomotriz o corriente de excitación $i_m(t)$ no es lineal~\cite{chapman,ras}:
+\begin{equation}
+    \Phi(t) = \mathcal{F}(i_m(t))
+\end{equation}
+
+\subsubsection{Requerimiento de Tercer Armónico para Flujo Senoidal}
+Cuando se aplica una tensión senoidal de red a los bornes del devanado, de acuerdo a la Ley de Faraday-Lenz:
+\begin{equation}
+    v(t) \approx e(t) = N \frac{\mathrm{d}\Phi(t)}{\mathrm{d}t}
+\end{equation}
+Para que la fuerza electromotriz inducida $e(t)$ sea senoidal y contrarreste la tensión de excitación, el flujo magnético en el núcleo debe ser estrictamente senoidal:
+\begin{equation}
+    \Phi(t) = \Phi_m \sin(\omega t)
+\end{equation}
+Sin embargo, para producir una onda senoidal de flujo en un material magnético sujeto a saturación, la corriente de excitación requerida no puede ser senoidal. En las proximidades de los valores de cresta del flujo, el núcleo entra en la zona de codo y saturación de la curva de imanación, exigiendo incrementos desproporcionadamente mayores de corriente magnetizante.
+
+En consecuencia, la corriente de magnetización presenta una forma de onda fuertemente picuda o aguzada en la cúspide. Al desarrollar dicha corriente en serie de Fourier, debido a la simetría de media onda ($i_m(\omega t + \pi) = -i_m(\omega t)$), se comprueba que contiene únicamente armónicos impares~\cite{mit}:
+\begin{equation}
+    i_m(t) = I_{m1} \sin(\omega t - \phi_1) + I_{m3} \sin(3\omega t - \phi_3) + I_{m5} \sin(5\omega t - \phi_5) + \dots
+    \label{eq:fourier_im}
+\end{equation}
+El término predominante tras la componente fundamental es el **tercer armónico** ($I_{m3}$), cuya frecuencia es de $3f = 180\,\mathrm{Hz}$ (para una fundamental de $60\,\mathrm{Hz}$). En transformadores comerciales operando a densidades de flujo nominales ($B \approx 1{,}5\text{--}1{,}7\,\mathrm{T}$), la amplitud del tercer armónico de corriente alcanza típicamente entre el 30\,\% y el 50\,\% de la fundamental de magnetización~\cite{ras}.
+
+\subsection{Comportamiento en Vacío: Conexión con Neutro vs. sin Neutro}
+
+La manifestación física del tercer armónico depende críticamente de la presencia o ausencia de un camino conductor para la circulación de corrientes en el punto neutro primario.
+
+\subsubsection{Propiedad Homopolar de los Armónicos Triplen}
+Consideremos las corrientes de tercer armónico en las tres fases del sistema trifásico, desfasadas temporalmente $120^\circ$ en la frecuencia fundamental:
+\begin{align}
+    i_{a3}(t) &= I_{m3} \sin(3\omega t) \\
+    i_{b3}(t) &= I_{m3} \sin\left(3(\omega t - 120^\circ)\right) = I_{m3} \sin(3\omega t - 360^\circ) = I_{m3} \sin(3\omega t) \\
+    i_{c3}(t) &= I_{m3} \sin\left(3(\omega t + 120^\circ)\right) = I_{m3} \sin(3\omega t + 360^\circ) = I_{m3} \sin(3\omega t)
+\end{align}
+\textbf{¡Los terceros armónicos de corriente en las tres fases se encuentran estrictamente en fase entre sí en cada instante temporal!}:
+\begin{equation}
+    i_{a3}(t) = i_{b3}(t) = i_{c3}(t)
+\end{equation}
+Por ende, los terceros armónicos (y todos los armónicos impares múltiplos de tres: 3, 9, 15, \dots) constituyen variables de \textbf{secuencia cero} o de naturaleza homopolar~\cite{chapman}.
+
+\subsubsection{Caso A: Banco Y-Y con Neutro Primario Conectado (Alimentación a 4 Hilos)}
+Cuando el centro de estrella primario ($N$) se conecta a través de un conductor neutro al neutro de la fuente de alimentación ($N_{f}$):
+\begin{enumerate}
+    \item El hilo neutro proporciona un camino de retorno cerrado de baja impedancia para las corrientes homopolares de tercer armónico.
+    \item La corriente total que retorna por el conductor neutro en vacío es la suma de las tres componentes homopolares:
+    \begin{equation}
+        i_N(t) = i_a(t) + i_b(t) + i_c(t) \approx 3\,i_{m3}(t) = 3\,I_{m3} \sin(3\omega t - \phi_3)
+        \label{eq:corriente_neutro_vacio}
+    \end{equation}
+    \item Al poder circular libremente la corriente requerida de tercer armónico, el flujo magnético en cada columna del transformador se mantiene puramente senoidal:
+    \begin{equation}
+        \Phi(t) = \Phi_m \sin(\omega t)
+    \end{equation}
+    \item Las fuerzas electromotrices inducidas fase-neutro en primario y secundario resultan prácticamente senoidales puras, sin deformación ni sobretensiones de cresta.
+    \item La corriente de fase absorbida de la red exhibe su típica forma de onda puntiaguda debida al tercer armónico, y por el neutro circula una corriente apreciable a $180\,\mathrm{Hz}$.
+\end{enumerate}
+
+\subsubsection{Caso B: Banco Y-Y sin Neutro Primario (Alimentación a 3 Hilos)}
+Si el neutro primario se encuentra aislado o flotante (sistema a 3 hilos):
+\begin{enumerate}
+    \item Por la Primera Ley de Kirchhoff aplicada en el nodo del neutro primario $N$:
+    \begin{equation}
+        i_a(t) + i_b(t) + i_c(t) = 0
+    \end{equation}
+    \item Para la componente de tercer armónico, dado que $i_{a3} = i_{b3} = i_{c3}$:
+    \begin{equation}
+        3\,i_{a3}(t) = 0 \quad \Longrightarrow \quad i_{a3}(t) = 0
+    \end{equation}
+    \textbf{Es físicamente imposible que circulen corrientes de tercer armónico en un sistema a tres hilos con neutro aislado}.
+    \item Al verse privadas las tres fases de su tercer armónico de magnetización, la corriente de excitación se ve obligada a ser sustancialmente senoidal (únicamente componente fundamental):
+    \begin{equation}
+        i_m(t) \approx I_{m1} \sin(\omega t)
+    \end{equation}
+    \item Una corriente de excitación senoidal aplicada sobre un núcleo ferromagnético saturable produce inevitablemente un \textbf{flujo magnético achatado en la cresta} (\emph{flat-topped}), debido a que cuando la corriente alcanza su valor máximo, la permeabilidad cae drásticamente. Dicho flujo achatado puede descomponerse en serie de Fourier como:
+    \begin{equation}
+        \Phi(t) = \Phi_1 \sin(\omega t) - \Phi_3 \sin(3\omega t)
+        \label{eq:flujo_achatado}
+    \end{equation}
+    Donde $\Phi_3$ representa una componente de tercer armónico de flujo en oposición de fase relativa.
+    \item Al calcular la fuerza electromotriz inducida mediante la Ley de Faraday:
+    \begin{equation}
+        e(t) = -N \frac{\mathrm{d}\Phi(t)}{\mathrm{d}t} = -N\,\omega\,\Phi_1 \cos(\omega t) + 3\,N\,\omega\,\Phi_3 \cos(3\omega t)
+        \label{eq:fem_aguzada}
+    \end{equation}
+    \item \textbf{Efecto multiplicador de frecuencia:} Al derivar la función armónica temporal, la pulsación $3\omega$ multiplica la amplitud del tercer armónico de flujo por un factor de 3. Aunque $\Phi_3$ sea moderado (por ejemplo, del 10\,\% al 15\,\% de $\Phi_1$), el tercer armónico de tensión inducida adquiere una magnitud comparable a:
+    \begin{equation}
+        E_3 = 3\,\omega\,N\,\Phi_3 \approx (0{,}30 \text{ a } 0{,}45)\,E_1
+    \end{equation}
+    \item \textbf{Deformación y sobretensión de fase-neutro:} La suma de la onda fundamental y del tercer armónico produce una tensión fase-neutro sumamente picuda o aguzada (\emph{peaked}), incrementando el valor de cresta de la tensión en un 40\,\% a 60\,\% por encima del valor senoidal normal. Este fenómeno somete al aislamiento entre espiras y contra masa a un estrés dieléctrico elevado, pudiendo causar perforaciones dieléctricas en el aislamiento del transformador~\cite{ras}.
+    
+    \item \textbf{Cancelación en las tensiones de línea:} Al medir la tensión fase-fase entre las líneas $A$ y $B$:
+    \begin{equation}
+        v_{ab}(t) = v_{an}(t) - v_{bn}(t)
+    \end{equation}
+    Sustituyendo las expresiones en serie armónica:
+    \begin{equation}
+        v_{ab3}(t) = v_{an3}(t) - v_{bn3}(t) = \hat{V}_3 \cos(3\omega t) - \hat{V}_3 \cos(3\omega t) = 0
+    \end{equation}
+    \textbf{Los terceros armónicos de tensión en las fases homólogas se encuentran en fase y tienen idéntica amplitud, por lo que se anulan idénticamente en las tensiones de línea}. En consecuencia, un voltímetro conectado entre líneas medirá una tensión senoidal pura y equilibrada, ocultando por completo la severa distorsión y sobretensión presente en las fases individuales.
+    
+    \item \textbf{Oscilación del potencial de neutro (\emph{floating neutral}):} El punto neutro físico del banco ya no se encuentra al potencial cero de referencia, sino que oscila a tres veces la frecuencia de la red ($180\,\mathrm{Hz}$) respecto al neutro de la fuente de alimentación:
+    \begin{equation}
+        v_{nN_f}(t) = - \hat{V}_3 \cos(3\omega t)
+        \label{eq:oscilacion_neutro}
+    \end{equation}
+\end{enumerate}
+
+\subsection{Comportamiento bajo Cargas Lineales Balanceadas y Desbalanceadas}
+
+\subsubsection{Carga Trifásica Lineal Equilibrada}
+Cuando el banco Y-Y alimenta una carga trifásica simétrica (resistiva pura o inductiva balanceada), las corrientes secundarias satisfacen en todo momento:
+\begin{equation}
+    i_a(t) + i_b(t) + i_c(t) = 0
+\end{equation}
+Las corrientes primarias demandadas por la carga también están equilibradas y suman cero. En este régimen, la regulación de tensión secundaria sigue la característica convencional determinada por la impedancia equivalente de cortocircuito referida al secundario $Z'_{cc} = R'_{cc} + \mathrm{j}X'_{cc}$:
+\begin{equation}
+    U_2(I_2) \approx E_2 - I_2 \left( R'_{cc} \cos\varphi_2 + X'_{cc} \sin\varphi_2 \right)
+\end{equation}
+Tanto en la conexión a cuatro hilos como a tres hilos, la caída de tensión en bornes es similar, diferenciándose únicamente en la presencia o ausencia de los armónicos de excitación en vacío descritos previamente.
+
+\subsubsection{Carga Monofásica Lineal Desbalanceada (Fase A con Carga, B y C en Vacío)}
+Consideremos una carga monofásica $Z_L$ conectada entre el terminal secundario de la fase $A$ y el neutro secundario $n$ ($I_{a2} \ne 0, I_{b2} = 0, I_{c2} = 0$).
+
+\paragraph{Sin neutro primario conectado (alimentación a 3 hilos):}
+La corriente de carga secundaria $I_{a2}$ induce por acción transformadora una corriente en el primario de la fase $A$: $I_{a1} \approx I_{a2}/a$. Dado que el neutro primario está aislado, dicha corriente no puede regresar por un hilo neutro; por la ley de nodos, está forzada a regresar a través de los primarios de las fases $B$ y $C$ en paralelo:
+\begin{equation}
+    I_{b1} = I_{c1} = -\frac{I_{a1}}{2}
+\end{equation}
+Sin embargo, los devanados secundarios de las fases $B$ y $C$ están completamente abiertos ($I_{b2} = I_{c2} = 0$). Por consiguiente, las corrientes primarias $I_{b1}$ e $I_{c1}$ actúan como **corrientes de magnetización forzadas** en los núcleos de las fases $B$ y $C$~\cite{mit}.
+
+La impedancia de magnetización en vacío del transformador ($Z_m = R_{Fe} \parallel \mathrm{j}X_m$) es varios órdenes de magnitud superior a la impedancia interna de cortocircuito ($Z_m \gg Z_{cc}$, típicamente $Z_m \sim 1000\,\Omega$ frente a $Z_{cc} \sim 2\text{--}5\,\Omega$). Al circular las corrientes de carga a través de la enorme impedancia magnetizante de las fases $B$ y $C$:
+\begin{enumerate}
+    \item Se produce una caída de tensión descomunal en las fases $B$ y $C$.
+    \item El punto neutro del banco $N$ experimenta un **desplazamiento violento hacia el vértice de la fase $A$** de la fuente en el diagrama fasorial.
+    \item La tensión primaria disponible en los bornes de la fase cargada $A$ colapsa drásticamente ($V_{AN} \to 0$), provocando una caída catastrófica en la tensión secundaria útil $V_{an}$.
+    \item Simultáneamente, las tensiones aplicadas a las fases sanas $B$ y $C$ se elevan desmesuradamente, aproximándose a la tensión de línea del sistema:
+    \begin{equation}
+        V_{BN} \to \sqrt{3}\,V_f, \qquad V_{CN} \to \sqrt{3}\,V_f
+    \end{equation}
+    \item Este fenómeno sobreexcita severamente los núcleos de las fases sanas, provoca saturación extrema en el hierro, y expone a cualquier carga conectada en dichas fases a sobretensiones destructivas de hasta un 73\,\% por encima del valor nominal.
+\end{enumerate}
+
+\paragraph{Con neutro primario conectado (alimentación a 4 hilos):}
+El conductor neutro primario provee un camino directo de bajísima impedancia hacia la fuente. La corriente primaria de la fase $A$ regresa íntegramente por el conductor neutro ($I_N = I_{a1}$). Las fases $B$ y $C$ permanecen inmunes, conservando sus tensiones nominales inalteradas ($V_{BN} = V_f, V_{CN} = V_f$). La fase cargada $A$ solo experimenta la caída de tensión normal atribuible a su pequeña impedancia de dispersión interna ($I_{a2} Z'_{cc}$).
+
+\subsection{Acción Mitigadora del Devanado Terciario en Delta (\texorpdfstring{$\Delta$}{Delta} Terciario)}
+
+Para solucionar los problemas inherentes a la conexión Y-Y sin depender de un conductor neutro primario hasta la fuente (lo cual es costoso o técnicamente inviable en subestaciones de alta tensión), se añade a cada una de las tres unidades monofásicas un tercer devanado de baja potencia, denominado **devanado terciario**~\cite{ieee5712,ras}.
+
+Los tres devanados terciarios se conectan en circuito cerrado en triángulo o delta ($\Delta$), conformando un transformador de tres devanados en conexión \textbf{Y-Y-$\Delta$}.
+
+\subsubsection{Mitigación del Tercer Armónico en Vacío}
+Las fuerzas electromotrices de tercer armónico inducidas en los tres devanados terciarios ($e_{t3,a}, e_{t3,b}, e_{t3,c}$) están en fase entre sí. Al estar conectadas en delta cerrada:
+\begin{equation}
+    \sum e_{t3} = e_{t3,a} + e_{t3,b} + e_{t3,c} = 3\,E_{t3}
+\end{equation}
+Esta suma de tensiones homopolares actúa sobre la impedancia interna de la malla delta, haciendo circular una **corriente circulatoria permanente de tercer armónico** $I_{3,\Delta}$:
+\begin{equation}
+    I_{3,\Delta} = \frac{3\,E_{t3}}{3\,Z_{\Delta 3}} = \frac{E_{t3}}{Z_{\Delta 3}}
+\end{equation}
+Esta corriente circulatoria que fluye en la delta terciaria aporta exactamente los amperios-vuelta de tercer armónico requeridos para magnetizar los núcleos de hierro. En consecuencia:
+\begin{itemize}
+    \item El flujo magnético en las columnas recupera su forma senoidal.
+    \item Se suprimen por completo los picos agudos de sobretensión en las tensiones fase-neutro secundarias y primarias.
+    \item Se elimina la oscilación del neutro primario ($v_{nN} \approx 0$), estabilizando el punto neutro aun sin hilo neutro conectado a la fuente.
+\end{itemize}
+
+\subsubsection{Estabilización del Neutro ante Cargas Monofásicas Desbalanceadas}
+Cuando se conecta una carga monofásica entre la fase $A$ y el neutro secundario, la componente de secuencia cero (homopolar) de la corriente de carga se acopla magnéticamente con el devanado terciario.
+\begin{itemize}
+    \item La corriente homopolar circula libremente por el lazo cerrado de la delta terciaria.
+    \item La impedancia de secuencia cero vista desde los devanados principales se reduce desde la elevadísima impedancia de magnetización ($Z_m \sim 1000\,\Omega$) hasta la insignificante impedancia de dispersión del terciario ($Z_{cc,\Delta} \sim 2\text{--}5\,\Omega$).
+    \item El neutro permanece anclado y firme, evitando el colapso de la fase cargada y las sobretensiones en las fases sanas, incluso en ausencia total de neutro primario.
+\end{itemize}
+
+\subsection{Comportamiento ante Cargas No Lineales (Rectificadores con Carga RL)}
+
+En las instalaciones industriales actuales, una fracción mayoritaria de la carga está compuesta por convertidores electrónicos de potencia. La práctica contempla dos topologías fundamentales:
+
+\subsubsection{Carga Trifásica No Lineal Balanceada: Puente Rectificador de 6 Pulsos}
+Consiste en un puente Graetz trifásico no controlado compuesto por 6 diodos que alimenta una carga inductiva $RL$ con inductancia de filtrado elevada ($L/R \gg T$).
+\begin{itemize}
+    \item La corriente continua de salida $I_d$ es esencialmente constante y libre de rizado.
+    \item En cada semiciclo conducen dos diodos alternadamente en ventanas de conducción de $120^\circ$ eléctricos ($2\pi/3$).
+    \item La forma de onda de la corriente de fase alterna suministrada por el secundario del transformador adquiere una morfología rectangular o cuasi-cuadrada con descansos de $60^\circ$ en cero.
+    \item La serie de Fourier de la corriente de línea para una conexión Y viene dada por~\cite{chapman}:
+    \begin{align}
+        i(t) = \frac{2\sqrt{3}}{\pi} I_d \Big( \sin(\omega t) &- \frac{1}{5}\sin(5\omega t) - \frac{1}{7}\sin(7\omega t) \nonumber \\
+        &+ \frac{1}{11}\sin(11\omega t) + \frac{1}{13}\sin(13\omega t) \mp \dots \Big)
+        \label{eq:fourier_rect_6p}
+    \end{align}
+    \item \textbf{Familias de armónicos presentes:} Cumplen la regla característica de convertidores de $p$ pulsos:
+    \begin{equation}
+        h = k\cdot p \pm 1 = 6k \pm 1 \quad (h = 5, 7, 11, 13, 17, 19, \dots)
+    \end{equation}
+    \item \textbf{Ausencia de armónicos triplen:} En un puente rectificador trifásico equilibrado, \textbf{no existen armónicos múltiplos de tres} (no hay 3º, 9º ni 15º armónico). Por consiguiente, la corriente teórica por el neutro secundario es estrictamente cero:
+    \begin{equation}
+        I_N \approx 0
+    \end{equation}
+    \item \textbf{Muescas de conmutación (\emph{commutation notches}):} Debido a la inductancia de dispersión del transformador ($L_s$), la transferencia de corriente entre diodos no es instantánea, sino que requiere un tiempo finito denominado ángulo de solapamiento o conmutación ($\mu$). Durante este intervalo, dos fases se cortocircuitan transitoriamente a través de los diodos, originando caídas agudas de tensión en las formas de onda de tensión de línea conocidas como muescas de conmutación.
+\end{itemize}
+
+\subsubsection{Carga Monofásica No Lineal Desbalanceada: Puente Monofásico con Carga RL}
+Consiste en un puente monofásico de cuatro diodos conectado entre una de las fases del secundario (fase $A$) y el neutro $n$.
+\begin{itemize}
+    \item La corriente absorbida por el rectificador es no senoidal, pulsante y rica en toda la gama de armónicos impares (fundamental, 3º, 5º, 7º, 9º, \dots).
+    \item Toda la corriente de carga retorna inevitablemente por el conductor neutro del secundario.
+    \item En el primario, si el sistema no posee neutro, las componentes homopolares de la corriente de carga (especialmente el tercer armónico generado por la no linealidad del rectificador) encuentran una impedancia de retorno altísima, distorsionando severamente las tensiones fase-neutro y originando una tensión de neutro flotante $V_{nN}$ de gran magnitud y alta distorsión armónica.
+    \item Si se conecta el neutro primario o se habilita el devanado terciario en delta, las componentes homopolares drenan eficientemente, protegiendo las tensiones de fase de la distorsión severa.
+\end{itemize}
+
+

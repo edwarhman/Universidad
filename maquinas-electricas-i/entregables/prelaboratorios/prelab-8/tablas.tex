@@ -1,0 +1,239 @@
+\clearpage
+\section{Tablas de Mediciones y Registro de Datos}
+
+\small
+\setlength{\tabcolsep}{4pt}
+
+Las tablas presentadas a continuación se estructuran conforme a las normas de registro metrológico directo en el laboratorio de la Escuela de Ingeniería Eléctrica de la UCV. De acuerdo con las \emph{observaciones generales} de la práctica, todas las lecturas e incertidumbres deben consignarse en unidades del Sistema Internacional (SI) con la cantidad de cifras significativas apropiada.
+
+\subsection{Datos de Placa del Banco Trifásico}
+
+\begin{table}[H]
+    \centering
+    \caption{Datos nominales de placa de los tres transformadores monofásicos asignados para la conformación del banco trifásico.}
+    \label{tab:datos_placa_trifasico}
+    \begin{tabularx}{\textwidth}{| X | c | c | c | c | c |}
+        \hline
+        \textbf{Parámetro} & \textbf{Símbolo} & \textbf{Unidad $T_A$} & \textbf{Unidad $T_B$} & \textbf{Unidad $T_C$} & \textbf{Unidad} \\ \hline
+        Fabricante / Marca & --- & & & & --- \\ \hline
+        Modelo / Serie & --- & & & & --- \\ \hline
+        Potencia aparente nominal & $S_n$ & & & & VA \\ \hline
+        Tensión nominal primaria ($H_1-H_2$) & $V_{1n}$ & & & & V \\ \hline
+        Tensión nominal secundaria ($X_1-X_2$) & $V_{2n}$ & & & & V \\ \hline
+        Tensión nominal terciaria ($Y_1-Y_2$) & $V_{3n}$ & & & & V \\ \hline
+        Corriente nominal primaria & $I_{1n}$ & & & & A \\ \hline
+        Corriente nominal secundaria & $I_{2n}$ & & & & A \\ \hline
+        Corriente nominal terciaria & $I_{3n}$ & & & & A \\ \hline
+        Frecuencia nominal & $f$ & & & & Hz \\ \hline
+        Polaridad de placa (Sustractiva/Aditiva) & --- & & & & --- \\ \hline
+        Relación de transformación medida & $a$ & & & & --- \\ \hline
+    \end{tabularx}
+\end{table}
+
+\subsection{Resistencias de los Shunts de Medición}
+
+\begin{table}[H]
+    \centering
+    \caption{Valores óhmicos de las resistencias shunt ($R_{\text{sh}}$) empleadas en serie con los instrumentos para adquisición de formas de onda en osciloscopio.}
+    \label{tab:resistencias_shunts}
+    \begin{tabularx}{\textwidth}{| X | c | c | c |}
+        \hline
+        \textbf{Ubicación del Shunt} & \textbf{Instrumento Asociado} & \textbf{Valor Nominal [$\Omega$]} & \textbf{Valor Medido [$\Omega$]} \\ \hline
+        Fase primaria $A$ & $A_A$ & & \\ \hline
+        Fase primaria $B$ & $A_B$ & & \\ \hline
+        Fase primaria $C$ & $A_C$ & & \\ \hline
+        Neutro primario $N$ & $A_{N1}$ & & \\ \hline
+        Fase secundaria $a$ & $A_a$ & & \\ \hline
+        Fase secundaria $b$ & $A_b$ & & \\ \hline
+        Fase secundaria $c$ & $A_c$ & & \\ \hline
+        Devanado terciario en delta & $A_\Delta$ & & \\ \hline
+    \end{tabularx}
+\end{table}
+
+\subsection{Ensayos en Vacío (Importancia del Neutro)}
+
+\begin{table}[H]
+    \centering
+    \caption{Registro experimental de magnitudes en vacío para la conexión Y-Y: comparación a 4 hilos (con neutro primario) versus a 3 hilos (sin neutro primario).}
+    \label{tab:vacio_4hilos_3hilos}
+    \begin{tabularx}{\textwidth}{| X | c | Y | Y | c |}
+        \hline
+        \textbf{Magnitud Medida en Vacío} & \textbf{Símbolo} & \textbf{Con Neutro (4 Hilos)} & \textbf{Sin Neutro (3 Hilos)} & \textbf{Unidad} \\ \hline
+        Tensión de fase primaria $A-N$ & $V_{AN}$ & & & V \\ \hline
+        Tensión de fase primaria $B-N$ & $V_{BN}$ & & & V \\ \hline
+        Tensión de fase primaria $C-N$ & $V_{CN}$ & & & V \\ \hline
+        Tensión de línea primaria $A-B$ & $V_{AB}$ & & & V \\ \hline
+        Tensión de línea primaria $B-C$ & $V_{BC}$ & & & V \\ \hline
+        Tensión de línea primaria $C-A$ & $V_{CA}$ & & & V \\ \hline
+        Tensión de fase secundaria $a-n$ & $V_{an}$ & & & V \\ \hline
+        Tensión de fase secundaria $b-n$ & $V_{bn}$ & & & V \\ \hline
+        Tensión de fase secundaria $c-n$ & $V_{cn}$ & & & V \\ \hline
+        Tensión de línea secundaria $a-b$ & $V_{ab}$ & & & V \\ \hline
+        Tensión de línea secundaria $b-c$ & $V_{bc}$ & & & V \\ \hline
+        Tensión de línea secundaria $c-a$ & $V_{ca}$ & & & V \\ \hline
+        Corriente de excitación fase $A$ & $I_{A0}$ & & & A \\ \hline
+        Corriente de excitación fase $B$ & $I_{B0}$ & & & A \\ \hline
+        Corriente de excitación fase $C$ & $I_{C0}$ & & & A \\ \hline
+        Corriente de neutro primario & $I_{N1}$ & & \emph{N/A (0)} & A \\ \hline
+        Tensión de neutro flotante ($N-N_f$) & $V_{nN_f}$ & \emph{N/A (0)} & & V \\ \hline
+    \end{tabularx}
+\end{table}
+
+\subsection{Carga Lineal Trifásica Balanceada}
+
+\begin{table}[H]
+    \centering
+    \scriptsize
+    \setlength{\tabcolsep}{2pt}
+    \caption{Característica de regulación $U = f(I)$ para carga resistiva trifásica balanceada con y sin neutro primario conectado.}
+    \label{tab:carga_balanceada}
+    \begin{tabularx}{\textwidth}{| c | c | Y | Y | Y | Y | Y | Y | Y | Y | Y | Y |}
+        \hline
+        \textbf{Régimen} & \textbf{Paso} & $I_a\text{ [A]}$ & $I_b\text{ [A]}$ & $I_c\text{ [A]}$ & $V_{an}\text{ [V]}$ & $V_{bn}\text{ [V]}$ & $V_{cn}\text{ [V]}$ & $V_{ab}\text{ [V]}$ & $V_{bc}\text{ [V]}$ & $V_{ca}\text{ [V]}$ & $I_{N1} \text{ / } V_{nN_f}$ \\ \hline
+        \multirow{5}{*}{\textbf{4 Hilos}} 
+        & & & & & & & & & & & \\ \cline{2-12}
+        & & & & & & & & & & & \\ \cline{2-12}
+        & & & & & & & & & & & \\ \cline{2-12}
+        & & & & & & & & & & & \\ \cline{2-12}
+        & & & & & & & & & & & \\ \hline
+        \multirow{5}{*}{\textbf{3 Hilos}} 
+        & & & & & & & & & & & \\ \cline{2-12}
+        & & & & & & & & & & & \\ \cline{2-12}
+        & & & & & & & & & & & \\ \cline{2-12}
+        & & & & & & & & & & & \\ \cline{2-12}
+        & & & & & & & & & & & \\ \hline
+    \end{tabularx}
+\end{table}
+
+\subsection{Carga Lineal Monofásica Desbalanceada}
+
+\begin{table}[H]
+    \centering
+    \footnotesize
+    \setlength{\tabcolsep}{2.5pt}
+    \caption{Comportamiento ante carga monofásica en la fase $a$ (fases $b$ y $c$ en vacío): comparación de la estabilidad del neutro con/sin neutro primario y con/sin devanado terciario en delta ($\Delta$).}
+    \label{tab:carga_monofasica}
+    \begin{tabularx}{\textwidth}{| >{\raggedright\arraybackslash}p{3.2cm} | c | Y | Y | Y | Y | Y | Y | Y |}
+        \hline
+        \textbf{Configuración} & \textbf{Escalón} & $I_{a2}\text{ [A]}$ & $V_{an}\text{ [V]}$ & $V_{bn}\text{ [V]}$ & $V_{cn}\text{ [V]}$ & $V_{nN_f}\text{ [V]}$ & $I_{N1}\text{ [A]}$ & $I_{3,\Delta}\text{ [A]}$ \\ \hline
+        \multirow{5}{*}{\textbf{Sin $\Delta$, Con Neutro}} 
+        & & & & & & & & \\ \cline{2-9}
+        & & & & & & & & \\ \cline{2-9}
+        & & & & & & & & \\ \cline{2-9}
+        & & & & & & & & \\ \cline{2-9}
+        & & & & & & & & \\ \hline
+        \multirow{5}{*}{\textbf{Sin $\Delta$, Sin Neutro}} 
+        & & & & & & & & \\ \cline{2-9}
+        & & & & & & & & \\ \cline{2-9}
+        & & & & & & & & \\ \cline{2-9}
+        & & & & & & & & \\ \cline{2-9}
+        & & & & & & & & \\ \hline
+        \multirow{5}{*}{\textbf{Con $\Delta$, Sin Neutro}} 
+        & & & & & & & & \\ \cline{2-9}
+        & & & & & & & & \\ \cline{2-9}
+        & & & & & & & & \\ \cline{2-9}
+        & & & & & & & & \\ \cline{2-9}
+        & & & & & & & & \\ \hline
+        \multirow{5}{*}{\textbf{Con $\Delta$, Con Neutro}} 
+        & & & & & & & & \\ \cline{2-9}
+        & & & & & & & & \\ \cline{2-9}
+        & & & & & & & & \\ \cline{2-9}
+        & & & & & & & & \\ \cline{2-9}
+        & & & & & & & & \\ \hline
+    \end{tabularx}
+\end{table}
+
+\subsection{Cargas No Lineales (Rectificadores con Carga RL)}
+
+\begin{table}[H]
+    \centering
+    \caption{Medición de magnitudes para el banco Y-Y alimentando carga no lineal trifásica (puente rectificador de 6 pulsos con carga $RL$).}
+    \label{tab:carga_nolineal_trifasica}
+    \begin{tabularx}{\textwidth}{| X | c | Y | Y | c |}
+        \hline
+        \textbf{Parámetro} & \textbf{Símbolo} & \textbf{Sin Neutro ($SW_N$ ab.)} & \textbf{Con Neutro ($SW_N$ cer.)} & \textbf{Unidad} \\ \hline
+        Corriente secundaria fase $a$ (RMS) & $I_{a2}$ & & & A \\ \hline
+        Corriente primaria fase $A$ (RMS) & $I_{A1}$ & & & A \\ \hline
+        Tensión de línea secundaria & $V_{ab}$ & & & V \\ \hline
+        Tensión continua de salida & $V_d$ & & & V \\ \hline
+        Corriente continua de salida & $I_d$ & & & A \\ \hline
+        Tensión entre neutros primarios & $V_{nN_f}$ & & \emph{N/A (0)} & V \\ \hline
+        Corriente de neutro primario & $I_{N1}$ & \emph{N/A (0)} & & A \\ \hline
+        Rizado de tensión en CC ($V_{p-p}$) & $\Delta V_d$ & & & V \\ \hline
+    \end{tabularx}
+\end{table}
+
+\begin{table}[H]
+    \centering
+    \caption{Medición de magnitudes para el banco Y-Y alimentando carga no lineal monofásica (rectificador monofásico de onda completa con carga $RL$ en fase $a$).}
+    \label{tab:carga_nolineal_monofasica}
+    \begin{tabularx}{\textwidth}{| X | c | Y | Y | c |}
+        \hline
+        \textbf{Parámetro} & \textbf{Símbolo} & \textbf{Sin Neutro ($SW_N$ ab.)} & \textbf{Con Neutro ($SW_N$ cer.)} & \textbf{Unidad} \\ \hline
+        Corriente secundaria fase $a$ (RMS) & $I_{a2}$ & & & A \\ \hline
+        Corriente primaria fase $A$ (RMS) & $I_{A1}$ & & & A \\ \hline
+        Tensión fase cargada & $V_{an}$ & & & V \\ \hline
+        Tensión fase sana $b$ & $V_{bn}$ & & & V \\ \hline
+        Tensión fase sana $c$ & $V_{cn}$ & & & V \\ \hline
+        Tensión continua de salida & $V_d$ & & & V \\ \hline
+        Corriente continua de salida & $I_d$ & & & A \\ \hline
+        Tensión de neutro flotante & $V_{nN_f}$ & & \emph{N/A (0)} & V \\ \hline
+        Corriente de neutro primario & $I_{N1}$ & \emph{N/A (0)} & & A \\ \hline
+    \end{tabularx}
+\end{table}
+
+\subsection{Registro de Formas de Onda en el Osciloscopio}
+
+\begin{table}[H]
+    \centering
+    \scriptsize
+    \setlength{\tabcolsep}{3pt}
+    \caption{Registro de formas de onda y parámetros característicos medidos en el osciloscopio para las diferentes condiciones de ensayo del banco trifásico.}
+    \label{tab:bitacora_oscilogramas}
+    \begin{tabularx}{\textwidth}{| c | >{\raggedright\arraybackslash}p{3.4cm} | c | >{\raggedright\arraybackslash}X | Y | Y | Y |}
+        \hline
+        \textbf{Nº} & \textbf{Ensayo / Régimen} & \textbf{Señal} & \textbf{Puntos de Medición} & \textbf{Magnitud} & $\mathbf{T\text{ [ms]}}$ & \textbf{Cruces por Cero} \\ \hline
+        \multirow{4}{*}{1} & \multirow{4}{=}{\textbf{Vacío con neutro}} 
+          & $v_{an}$ & Tensión borne $a\text{--}n$ (secundario) & & & \\ \cline{3-7}
+        & & $v_{ab}$ & Tensión línea $a\text{--}b$ (secundario) & & & \\ \cline{3-7}
+        & & $i_{A0}$ & Shunt fase $A$ primario ($R_{\text{sh}}$) & & & \\ \cline{3-7}
+        & & $i_{N1}$ & Shunt neutro $N$ primario ($R_{\text{sh}}$) & & & \\ \hline
+        \multirow{4}{*}{2} & \multirow{4}{=}{\textbf{Vacío sin neutro}} 
+          & $v_{an}$ & Tensión borne $a\text{--}n$ (secundario) & & & \\ \cline{3-7}
+        & & $v_{ab}$ & Tensión línea $a\text{--}b$ (secundario) & & & \\ \cline{3-7}
+        & & $i_{A0}$ & Shunt fase $A$ primario ($R_{\text{sh}}$) & & & \\ \cline{3-7}
+        & & $v_{nN_f}$ & Tensión entre neutros $N\text{--}N_f$ & & & \\ \hline
+        \multirow{2}{*}{3} & \multirow{2}{=}{\textbf{Carga balanceada (4 hilos)}} 
+          & $v_{an}$ & Tensión borne $a\text{--}n$ (secundario) & & & \\ \cline{3-7}
+        & & $i_{a2}$ & Shunt fase secundaria $a$ ($R_{\text{sh}}$) & & & \\ \hline
+        \multirow{2}{*}{4} & \multirow{2}{=}{\textbf{Carga balanceada (3 hilos)}} 
+          & $v_{an}$ & Tensión borne $a\text{--}n$ (secundario) & & & \\ \cline{3-7}
+        & & $i_{a2}$ & Shunt fase secundaria $a$ ($R_{\text{sh}}$) & & & \\ \hline
+        \multirow{4}{*}{5} & \multirow{4}{=}{\textbf{Carga monofásica (sin $\Delta$, sin neutro)}} 
+          & $v_{an}$ & Tensión fase cargada $a\text{--}n$ & & & \\ \cline{3-7}
+        & & $v_{bn}$ & Tensión fase descargada $b\text{--}n$ & & & \\ \cline{3-7}
+        & & $v_{cn}$ & Tensión fase descargada $c\text{--}n$ & & & \\ \cline{3-7}
+        & & $v_{nN_f}$ & Tensión entre neutros $N\text{--}N_f$ & & & \\ \hline
+        \multirow{4}{*}{6} & \multirow{4}{=}{\textbf{Carga monofásica (con $\Delta$, sin neutro)}} 
+          & $v_{an}$ & Tensión fase cargada $a\text{--}n$ & & & \\ \cline{3-7}
+        & & $v_{bn}$ & Tensión fase descargada $b\text{--}n$ & & & \\ \cline{3-7}
+        & & $v_{cn}$ & Tensión fase descargada $c\text{--}n$ & & & \\ \cline{3-7}
+        & & $i_{3,\Delta}$ & Shunt lazo terciario $\Delta$ ($R_{\text{sh}}$) & & & \\ \hline
+        \multirow{4}{*}{7} & \multirow{4}{=}{\textbf{Rectificador 3$\phi$ (sin neutro)}} 
+          & $i_{a2}$ & Shunt entrada fase $a$ del puente & & & \\ \cline{3-7}
+        & & $i_{A1}$ & Shunt fase $A$ primario ($R_{\text{sh}}$) & & & \\ \cline{3-7}
+        & & $v_{ab}$ & Tensión línea $a\text{--}b$ entrada puente & & & \\ \cline{3-7}
+        & & $v_d$    & Tensión continua terminales $(+)/(-)$ & & & \\ \hline
+        \multirow{2}{*}{8} & \multirow{2}{=}{\textbf{Rectificador 3$\phi$ (con neutro)}} 
+          & $i_{a2}$ & Shunt entrada fase $a$ del puente & & & \\ \cline{3-7}
+        & & $i_{N1}$ & Shunt neutro primario $N$ ($R_{\text{sh}}$) & & & \\ \hline
+        \multirow{3}{*}{9} & \multirow{3}{=}{\textbf{Rectificador 1$\phi$ (sin neutro)}} 
+          & $i_{a2}$ & Shunt fase $a$ entrada rectificador & & & \\ \cline{3-7}
+        & & $i_{A1}$ & Shunt fase $A$ primario ($R_{\text{sh}}$) & & & \\ \cline{3-7}
+        & & $v_{nN_f}$ & Tensión entre neutros $N\text{--}N_f$ & & & \\ \hline
+        \multirow{3}{*}{10} & \multirow{3}{=}{\textbf{Rectificador 1$\phi$ (con neutro)}} 
+          & $i_{a2}$ & Shunt fase $a$ entrada rectificador & & & \\ \cline{3-7}
+        & & $i_{A1}$ & Shunt fase $A$ primario ($R_{\text{sh}}$) & & & \\ \cline{3-7}
+        & & $i_{N1}$ & Shunt neutro primario $N$ ($R_{\text{sh}}$) & & & \\ \hline
+    \end{tabularx}
+\end{table}

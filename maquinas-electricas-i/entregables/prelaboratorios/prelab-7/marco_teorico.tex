@@ -1,0 +1,340 @@
+\section{Marco Teórico}
+
+\subsection{Necesidad y Fundamento de la Conexión en Paralelo}
+
+En los sistemas de generación, transmisión y distribución de energía eléctrica, la demanda de potencia no es estática, sino que experimenta fluctuaciones horarias, diarias y estacionales, así como un crecimiento tendencial sostenido en el tiempo~\cite{chapman}. Ante este panorama, abastecer una zona o proceso industrial con un único transformador equivalente de gran porte presenta inconvenientes operativos y financieros significativos:
+\begin{itemize}
+    \item \textbf{Vulnerabilidad del suministro:} Una avería accidental o una parada por mantenimiento preventivo en una subestación de transformador único interrumpe inevitablemente la totalidad del servicio. La asociación en paralelo de dos o más unidades confiere redundancia al sistema y permite cumplir con el criterio de seguridad $N-1$ exigido en la planificación de redes eléctricas~\cite{ras}.
+    \item \textbf{Optimización del rendimiento energético:} El rendimiento de un transformador alcanza su valor máximo cuando las pérdidas variables en los arrollamientos igualan a las pérdidas constantes en el núcleo ($I_2^2 R_{Cu} = P_{Fe}$), condición que suele situarse entre el 50\,\% y el 80\,\% de la potencia nominal. Al disponer de varias unidades en paralelo, es factible adecuar el número de máquinas en servicio a la curva de carga real, desconectando transformadores en períodos de baja demanda para evitar pérdidas de magnetización innecesarias~\cite{mit}.
+    \item \textbf{Facilidad logística y constructiva:} El transporte terrestre, izado, cimentación y reemplazo en emergencia de transformadores de tamaño normalizado resulta notablemente más sencillo y económico que el despliegue de unidades especiales de peso desmesurado.
+\end{itemize}
+
+El comportamiento y la viabilidad del acoplamiento en paralelo dependen críticamente de las características físicas y eléctricas de los transformadores involucrados, las cuales imponen restricciones matemáticas y de seguridad ineludibles~\cite{covenin536}.
+
+\subsection{Esquema de Conexión del Banco en Paralelo}
+
+El montaje elemental para conectar en paralelo dos transformadores monofásicos, denominados $T_a$ y $T_b$, se muestra en la Figura~\ref{fig:conexion_paralelo}, correspondiente a la Figura~1 de la guía oficial de la práctica.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.95\textwidth]{images/conexion-en-paralelo-de-transformadores.png}
+    \caption{Esquema de conexión de dos transformadores monofásicos en paralelo, adaptado de la Figura~1 de la guía oficial de la práctica.}
+    \label{fig:conexion_paralelo}
+\end{figure}
+
+Donde las magnitudes representadas se definen de acuerdo a la nomenclatura del curso:
+\begin{itemize}
+    \item $U_1$: Valor eficaz de la tensión de alimentación en el primario ($120\,\mathrm{V}$, $60\,\mathrm{Hz}$).
+    \item $a_{Ta}$, $a_{Tb}$: Relaciones de transformación de $T_a$ y $T_b$, respectivamente ($a_{Tx} = N_{x1}/N_{x2} \approx V_{1n}/V_{2n}$).
+    \item $I_{a1}, I_{b1}$: Corrientes primarias absorbidas por $T_a$ y $T_b$.
+    \item $I_{a2}, I_{b2}$: Corrientes suministradas por los secundarios de $T_a$ y $T_b$.
+    \item $SW_1, SW_2$: Interruptores secundarios de seccionamiento y acoplamiento.
+    \item $\Delta E_2$: Diferencia de potencial entre los terminales secundarios antes de cerrar $SW_2$.
+    \item $Z_{carga}$: Impedancia de la carga conectada a la barra común de salida.
+    \item $V_2, I_L$: Tensión en bornes de la carga y corriente total demandada ($I_L = I_{a2} + I_{b2}$).
+\end{itemize}
+
+\subsection{Condiciones Rigurosas para la Puesta en Paralelo}
+
+Para que dos transformadores puedan conectarse en paralelo de forma segura y operativamente óptima, deben satisfacerse cuatro condiciones fundamentales~\cite{chapman,ras}:
+
+\subsubsection{Igualdad de Tensiones Nominales y Relación de Transformación}
+Las tensiones nominales primaria y secundaria de ambas unidades deben ser idénticas. En términos de relaciones de transformación:
+\begin{equation}
+    a_{Ta} = a_{Tb} \quad \Longleftrightarrow \quad \frac{V_{1na}}{V_{2na}} = \frac{V_{1nb}}{V_{2nb}}
+    \label{eq:condicion_relacion}
+\end{equation}
+Si esta condición no se satisface con exactitud ($a_{Ta} \ne a_{Tb}$), las fuerzas electromotrices inducidas en los devanados secundarios ($E_{a2}$ y $E_{b2}$) serán desiguales. Al cerrar los interruptores secundarios, la diferencia de potencial $\Delta E_2 = E_{a2} - E_{b2}$ impulsa una \textbf{corriente circulatoria} permanente a través de la malla cerrada de los devanados secundarios. Dicha corriente fluye incluso cuando la carga conectada es nula ($I_L = 0$), produciendo pérdidas Joule parásitas y sobrecalentamiento en el cobre de ambas máquinas.
+
+\subsubsection{Concordancia de Polaridad Instantánea en Terminales Homólogos}
+Las polaridades instantáneas de los secundarios deben coincidir de forma estricta. Al unir terminales homólogos marcados con puntos de polaridad ($H_1$ con $H_1$, $X_1$ con $X_1$, etc.), las tensiones inducidas se oponen en la malla secundaria interna, de modo que la tensión neta en circuito abierto es la diferencia $\Delta E_2 = E_{a2} - E_{b2} \approx 0$. 
+
+Si por error se invierte la conexión de uno de los devanados, las fuerzas electromotrices se suman en fase:
+\begin{equation}
+    \Delta E_2 = E_{a2} - (-E_{b2}) = E_{a2} + E_{b2} \approx 2\,E_2
+\end{equation}
+Esta tensión doble actuaría sobre la pequeña impedancia interna de cortocircuito ($Z'_{cca} + Z'_{ccb}$), provocando un \textbf{cortocircuito franco}, lo que aumenta el riesgo en los arrollamientos de los transformadores. Por ello, la verificación de polaridad previa al cierre de $SW_2$ es un paso de seguridad mandatorio~\cite{covenin3172}.
+
+\subsubsection{Igualdad de Impedancias de Cortocircuito en Por Unidad}
+Para que la potencia demandada por la carga se distribuya entre los transformadores en proporción exacta a sus respectivas capacidades nominales ($S_a/S_{na} = S_b/S_{nb}$), sus impedancias relativas de cortocircuito expresadas en por unidad (o tensión de cortocircuito porcentual $\varepsilon_{cc}$ en porcentaje) deben ser iguales:
+\begin{equation}
+    z_{cca,pu} = z_{ccb,pu} \quad \Longleftrightarrow \quad \varepsilon_{cca} = \varepsilon_{ccb} \quad (\text{en \%})
+    \label{eq:condicion_zpu}
+\end{equation}
+Si una de las unidades posee una impedancia en por unidad menor que la otra ($z_{cca,pu} < z_{ccb,pu}$), dicha unidad asumirá una fracción de carga desproporcionadamente mayor a su potencia nominal, alcanzando su límite térmico de sobrecarga antes de que la otra unidad opere a plena carga, lo que disminuye la capacidad de suministro total utilizable del grupo.
+
+\subsubsection{Igualdad de Factores de Potencia de Cortocircuito}
+Los cocientes entre la reactancia de dispersión y la resistencia de los arrollamientos deben coincidir:
+\begin{equation}
+    \frac{X'_{cca}}{R'_{cca}} = \frac{X'_{ccb}}{R'_{ccb}} \quad \Longleftrightarrow \quad \varphi_{cca} = \varphi_{ccb}
+    \label{eq:condicion_angulo}
+\end{equation}
+Si los ángulos de impedancia $\varphi_{cca}$ y $\varphi_{ccb}$ difieren, las corrientes secundarias individuales $I_{a2}$ e $I_{b2}$ no estarán en fase entre sí ni con la corriente de carga $I_L$. En tales circunstancias, la corriente de carga total es la suma fasorial $\vec{I}_L = \vec{I}_{a2} + \vec{I}_{b2}$, pero la suma aritmética supera a la corriente total ($|\vec{I}_L| < |\vec{I}_{a2}| + |\vec{I}_{b2}|$), introduciendo componentes reactivas de circulación interna que degradan el factor de potencia y elevan las pérdidas por calentamiento~\cite{mit,ras}.
+
+\subsection{Circuito Equivalente del Banco en Paralelo Referido al Secundario}
+
+Despreciando la rama de magnetización en derivación (ya que la corriente de excitación $I_0$ es inferior al 3--5\,\% de la corriente nominal y no afecta sensiblemente la caída de tensión bajo carga), cada transformador se modela mediante su fuerza electromotriz interna inducida en serie con su impedancia equivalente de cortocircuito referida al secundario~\cite{chapman}:
+\begin{equation}
+    \vec{Z}'_{cca} = R'_{cca} + j X'_{cca}, \qquad \vec{Z}'_{ccb} = R'_{ccb} + j X'_{ccb}
+\end{equation}
+
+El circuito equivalente conjunto referido al devanado secundario se presenta en la Figura~\ref{fig:circuito_equivalente_paralelo}.
+
+\begin{figure}[htbp]
+    \centering
+    \begin{circuitikz}[scale=0.95, transform shape]
+        % Transformador Ta (superior)
+        \draw (0,2.5) to[open, v=$\vec{E}_{a2}$, o-o] (0,0.5);
+        \draw (0,2.5) to[short, i=$\vec{I}_{a2}$] (1.2,2.5)
+              to[R=$R'_{cca}$] (2.7,2.5)
+              to[L=$X'_{cca}$] (4.2,2.5)
+              to[short] (5.0,2.5)
+              to[short, i=$\vec{I}_L$] (7.5,2.5)
+              to[short] (9.0,2.5);
+        \draw (0,0.5) to[short] (9.0,0.5);
+        
+        % Transformador Tb (inferior)
+        \draw (0,-1.0) to[open, v=$\vec{E}_{b2}$, o-o] (0,-3.0);
+        \draw (0,-1.0) to[short, i=$\vec{I}_{b2}$] (1.2,-1.0)
+              to[R=$R'_{ccb}$] (2.7,-1.0)
+              to[L=$X'_{ccb}$] (4.2,-1.0)
+              to[short] (5.0,-1.0)
+              to[short, -*] (5.0,2.5); % Positivo con positivo
+        \draw (0,-3.0) to[short] (6.0,-3.0)
+              to[short, -*] (6.0,0.5);  % Negativo con negativo
+              
+        % Carga ZL
+        \draw (9.0,2.5) to[generic, l=$Z_L$] (9.0,0.5);
+        \draw (7.5,2.5) to[open, v^=$\vec{V}_2$] (7.5,0.5);
+    \end{circuitikz}
+    \caption{Circuito equivalente de dos transformadores monofásicos acoplados en paralelo, referido al lado secundario.}
+    \label{fig:circuito_equivalente_paralelo}
+\end{figure}
+
+Las fuerzas electromotrices en los secundarios de cada transformador se relacionan con las tensiones primarias inducidas por:
+\begin{equation}
+    E_{a2} = \frac{E_{a1}}{a_{Ta}}, \qquad E_{b2} = \frac{E_{b1}}{a_{Tb}}
+    \label{eq:fems_secundarias}
+\end{equation}
+
+Suponiendo que las imperfecciones de los arrollamientos primarios ya han sido reflejadas al circuito equivalente secundario, las tensiones inducidas primarias son iguales a la tensión de alimentación común ($E_{a1} \approx E_{b1} \approx U_1$). En consecuencia, con los interruptores secundarios abiertos, la diferencia de potencial entre los terminales secundarios homólogos es (ecuación de la página 5 de la guía):
+\begin{equation}
+    \Delta E_2 = E_{a2} - E_{b2} = \frac{E_{a1}}{a_{Ta}} - \frac{E_{b1}}{a_{Tb}} = U_1 \left( \frac{1}{a_{Ta}} - \frac{1}{a_{Tb}} \right)
+    \label{eq:delta_e2_exacta}
+\end{equation}
+
+\subsection{Comportamiento en Vacío: Corriente Circulatoria}
+
+La ecuación~\eqref{eq:delta_e2_exacta} puede reescribirse algebraicamente definiendo la relación de transformación media $a_T$ y la diferencia relativa normalizada $\Delta a$:
+\begin{equation}
+    a_T = \frac{a_{Ta} + a_{Tb}}{2}
+    \label{eq:a_media}
+\end{equation}
+\begin{equation}
+    \Delta a = \frac{a_{Tb} - a_{Ta}}{a_T}
+    \label{eq:delta_a}
+\end{equation}
+
+Sustituyendo~\eqref{eq:delta_a} en la diferencia de inversos:
+\begin{equation}
+    \frac{1}{a_{Ta}} - \frac{1}{a_{Tb}} = \frac{a_{Tb} - a_{Ta}}{a_{Ta} a_{Tb}} \approx \frac{\Delta a \cdot a_T}{a_T^2} = \frac{\Delta a}{a_T}
+\end{equation}
+donde se ha empleado la aproximación de segundo orden $a_{Ta} a_{Tb} \approx a_T^2$, plenamente válida puesto que las relaciones de transformación difieren comúnmente en menos de un $1$ a $2$\,\%.
+
+Introduciendo la tensión nominal secundaria de referencia $U_2 \approx U_1 / a_T$, la diferencia de potencial queda expresada según la relación de la guía oficial:
+\begin{equation}
+    \Delta E_2 \approx U_1 \left( \frac{\Delta a}{a_T} \right) \approx U_2 \cdot \Delta a
+    \label{eq:delta_e2_aprox}
+\end{equation}
+
+Cuando se cierran los interruptores $SW_1$ y $SW_2$ permaneciendo el banco en vacío (sin carga conectada, $Z_L = \infty$, $I_L = 0$), la diferencia de potencial fasorial $\Delta \vec{E}_2 = \vec{E}_{a2} - \vec{E}_{b2}$ queda aplicada directamente sobre la malla cerrada formada por los devanados secundarios en serie con sus impedancias de cortocircuito. La corriente resultante es la \textbf{corriente circulatoria} de vacío $\vec{I}_{circ}$~\cite{ras}:
+\begin{equation}
+    \vec{I}_{a2} = -\vec{I}_{b2} = \vec{I}_{circ} = \frac{\Delta \vec{E}_2}{\vec{Z}'_{cca} + \vec{Z}'_{ccb}} \approx \frac{U_2 \cdot \Delta a}{\vec{Z}'_{cca} + \vec{Z}'_{ccb}}
+    \label{eq:corriente_circulatoria}
+\end{equation}
+
+El módulo de la corriente circulatoria se calcula analíticamente mediante:
+\begin{equation}
+    I_{circ} = \frac{|\Delta E_2|}{\sqrt{(R'_{cca} + R'_{ccb})^2 + (X'_{cca} + X'_{ccb})^2}}
+    \label{eq:icirc_modulo}
+\end{equation}
+
+Esta corriente circula de forma ininterrumpida entre ambos transformadores: sale por el secundario del transformador de mayor tensión en vacío ($T_a$ si $a_{Ta} < a_{Tb}$) e ingresa por el secundario de la unidad de menor tensión ($T_b$). Las pérdidas Joule totales disipadas en vacío por este fenómeno son:
+\begin{equation}
+    P_{circ} = I_{circ}^2 \left( R'_{cca} + R'_{ccb} \right)
+    \label{eq:perdidas_circ}
+\end{equation}
+Demostrando que una discrepancia en las relaciones de transformación genera sobrecalentamiento en reposo y merma la vida útil del aislamiento dieléctrico.
+
+\subsection{Comportamiento Bajo Carga: Deducción de la Repartición de Corrientes}
+
+Cuando se conecta una impedancia de carga $Z_L$ a los bornes comunes del secundario, la corriente total de carga es $\vec{I}_L = \vec{I}_{a2} + \vec{I}_{b2}$, y la tensión en bornes común es $\vec{V}_2 = \vec{I}_L Z_L$. Aplicando la Ley de Kirchhoff de Tensiones a cada rama del circuito equivalente de la Figura~\ref{fig:circuito_equivalente_paralelo}:
+\begin{align}
+    \vec{V}_2 &= \vec{E}_{a2} - \vec{I}_{a2} \vec{Z}'_{cca} \label{eq:malla_a} \\
+    \vec{V}_2 &= \vec{E}_{b2} - \vec{I}_{b2} \vec{Z}'_{ccb} \label{eq:malla_b}
+\end{align}
+
+Despejando las corrientes secundarias en función de $\vec{V}_2$:
+\begin{equation}
+    \vec{I}_{a2} = \frac{\vec{E}_{a2} - \vec{V}_2}{\vec{Z}'_{cca}}, \qquad \vec{I}_{b2} = \frac{\vec{E}_{b2} - \vec{V}_2}{\vec{Z}'_{ccb}}
+    \label{eq:corrientes_despejadas}
+\end{equation}
+
+Sumando ambas corrientes para obtener la corriente total de carga $\vec{I}_L$:
+\begin{equation}
+    \vec{I}_L = \vec{I}_{a2} + \vec{I}_{b2} = \frac{\vec{E}_{a2}}{\vec{Z}'_{cca}} + \frac{\vec{E}_{b2}}{\vec{Z}'_{ccb}} - \vec{V}_2 \left( \frac{1}{\vec{Z}'_{cca}} + \frac{1}{\vec{Z}'_{ccb}} \right)
+\end{equation}
+
+Definiendo la admitancia equivalente de cortocircuito $\vec{Y}_{cc} = \frac{1}{\vec{Z}'_{cca}} + \frac{1}{\vec{Z}'_{ccb}} = \frac{\vec{Z}'_{cca} + \vec{Z}'_{ccb}}{\vec{Z}'_{cca} \vec{Z}'_{ccb}}$, se deduce la tensión en bornes según el Teorema de Millman:
+\begin{equation}
+    \vec{V}_2 = \frac{\dfrac{\vec{E}_{a2}}{\vec{Z}'_{cca}} + \dfrac{\vec{E}_{b2}}{\vec{Z}'_{ccb}} - \vec{I}_L}{\dfrac{1}{\vec{Z}'_{cca}} + \dfrac{1}{\vec{Z}'_{ccb}}} = \frac{\vec{E}_{a2} \vec{Z}'_{ccb} + \vec{E}_{b2} \vec{Z}'_{cca} - \vec{I}_L \vec{Z}'_{cca} \vec{Z}'_{ccb}}{\vec{Z}'_{cca} + \vec{Z}'_{ccb}}
+    \label{eq:v2_millman}
+\end{equation}
+
+Sustituyendo la expresión~\eqref{eq:v2_millman} en las fórmulas de corriente~\eqref{eq:corrientes_despejadas}:
+\begin{align}
+    \vec{I}_{a2} &= \vec{I}_L \left( \frac{\vec{Z}'_{ccb}}{\vec{Z}'_{cca} + \vec{Z}'_{ccb}} \right) + \frac{\vec{E}_{a2} - \vec{E}_{b2}}{\vec{Z}'_{cca} + \vec{Z}'_{ccb}} \label{eq:reparticion_ia} \\
+    \vec{I}_{b2} &= \vec{I}_L \left( \frac{\vec{Z}'_{cca}}{\vec{Z}'_{cca} + \vec{Z}'_{ccb}} \right) - \frac{\vec{E}_{a2} - \vec{E}_{b2}}{\vec{Z}'_{cca} + \vec{Z}'_{ccb}} \label{eq:reparticion_ib}
+\end{align}
+
+Las ecuaciones~\eqref{eq:reparticion_ia} y~\eqref{eq:reparticion_ib} constituyen el resultado central del análisis bajo carga: \textbf{la corriente que entrega cada transformador es la superposición fasorial de dos términos independientes}:
+\begin{enumerate}
+    \item La \textbf{corriente de carga útil} ($\vec{I}_{a,carga}$, $\vec{I}_{b,carga}$), que reparte la corriente total $\vec{I}_L$ en proporción inversa a las impedancias de cortocircuito.
+    \item La \textbf{corriente circulatoria} interna $\vec{I}_{circ} = \dfrac{\vec{E}_{a2} - \vec{E}_{b2}}{\vec{Z}'_{cca} + \vec{Z}'_{ccb}}$, que es exactamente idéntica a la corriente de vacío obtenida en la ecuación~\eqref{eq:corriente_circulatoria}.
+\end{enumerate}
+
+Por tanto, bajo carga:
+\begin{equation}
+    \vec{I}_{a2} = \vec{I}_{a,carga} + \vec{I}_{circ}, \qquad \vec{I}_{b2} = \vec{I}_{b,carga} - \vec{I}_{circ}
+    \label{eq:superposicion_corrientes}
+\end{equation}
+
+En el transformador de mayor tensión secundaria ($T_a$), la corriente circulatoria se suma fasorialmente a la corriente de carga, sobrecargándolo térmicamente; en el de menor tensión ($T_b$), se resta, provocando que trabaje desahogado pero desaprovechando su capacidad nominal instalada~\cite{chapman,ras}.
+
+\subsection{Repartición de Potencia entre los Transformadores}
+
+En el caso ideal en que las relaciones de transformación sean rigurosamente idénticas ($\vec{E}_{a2} = \vec{E}_{b2}$), la corriente circulatoria se anula ($\vec{I}_{circ} = 0$), y la repartición de corrientes se reduce estrictamente a:
+\begin{equation}
+    \frac{\vec{I}_{a2}}{\vec{I}_{b2}} = \frac{\vec{Z}'_{ccb}}{\vec{Z}'_{cca}}
+    \label{eq:reparticion_ideal_corrientes}
+\end{equation}
+
+Multiplicando por el conjugado de la tensión en bornes $\vec{V}_2^*$, se obtiene la repartición en términos de potencia aparente compleja ($\vec{S} = P + j Q$):
+\begin{equation}
+    \vec{S}_a = \vec{V}_2 \vec{I}_{a2}^* = \vec{S}_L \left( \frac{(\vec{Z}'_{ccb})^*}{(\vec{Z}'_{cca})^* + (\vec{Z}'_{ccb})^*} \right), \qquad \vec{S}_b = \vec{V}_2 \vec{I}_{b2}^* = \vec{S}_L \left( \frac{(\vec{Z}'_{cca})^*}{(\vec{Z}'_{cca})^* + (\vec{Z}'_{ccb})^*} \right)
+    \label{eq:reparticion_potencias}
+\end{equation}
+donde $\vec{S}_L = \vec{S}_a + \vec{S}_b$ es la potencia total demandada por la carga.
+
+Tomando el cociente entre las potencias aparentes complejas:
+\begin{equation}
+    \frac{\vec{S}_a}{\vec{S}_b} = \frac{(\vec{Z}'_{ccb})^*}{(\vec{Z}'_{cca})^*} \quad \Longrightarrow \quad \frac{S_a}{S_b} = \frac{Z'_{ccb}}{Z'_{cca}}
+    \label{eq:cociente_potencias}
+\end{equation}
+
+\subsubsection{Formulación en Sistema Por Unidad (pu)}
+
+Para relacionar la carga asumida con las capacidades nominales de placa ($S_{na}$ y $S_{nb}$), es necesario expresar las impedancias en el sistema por unidad. La impedancia base en el secundario para cada transformador $x \in \{a,b\}$ es:
+\begin{equation}
+    Z_{base,x} = \frac{V_{2nx}^2}{S_{nx}}
+\end{equation}
+
+La impedancia de cortocircuito en por unidad resulta:
+\begin{equation}
+    z_{ccx,pu} = \frac{Z'_{ccx}}{Z_{base,x}} = Z'_{ccx} \frac{S_{nx}}{V_{2nx}^2} \quad \Longleftrightarrow \quad Z'_{ccx} = z_{ccx,pu} \frac{V_{2nx}^2}{S_{nx}}
+    \label{eq:zpu_definicion}
+\end{equation}
+
+Dado que para operar en paralelo las tensiones nominales deben coincidir ($V_{2na} = V_{2nb} = V_{2n}$), al sustituir~\eqref{eq:zpu_definicion} en el cociente de potencias~\eqref{eq:cociente_potencias} se llega a la \textbf{relación fundamental de repartición en por unidad}:
+\begin{equation}
+    \frac{S_a}{S_b} = \frac{z_{ccb,pu} \dfrac{V_{2n}^2}{S_{nb}}}{z_{cca,pu} \dfrac{V_{2n}^2}{S_{na}}} = \frac{S_{na}}{S_{nb}} \left( \frac{z_{ccb,pu}}{z_{cca,pu}} \right)
+    \label{eq:reparticion_pu_fundamental}
+\end{equation}
+
+Dividiendo cada potencia por su respectiva potencia nominal:
+\begin{equation}
+    \frac{S_a / S_{na}}{S_b / S_{nb}} = \frac{z_{ccb,pu}}{z_{cca,pu}}
+    \label{eq:cociente_cargas_pu}
+\end{equation}
+
+De la ecuación~\eqref{eq:cociente_cargas_pu} se derivan dos conclusiones de diseño capitales:
+\begin{enumerate}
+    \item Si $z_{cca,pu} = z_{ccb,pu}$ (impedancias en por unidad idénticas), entonces:
+    \begin{equation}
+        \frac{S_a}{S_{na}} = \frac{S_b}{S_{nb}}
+    \end{equation}
+    Ambos transformadores operan al mismo porcentaje de carga respecto a su capacidad nominal, alcanzando la plena carga simultáneamente. La capacidad total utilizable del banco es exactamente la suma de las capacidades nominales:
+    \begin{equation}
+        S_{banco,max} = S_{na} + S_{nb}
+    \end{equation}
+    \item Si $z_{cca,pu} < z_{ccb,pu}$, el transformador $T_a$ asume una mayor proporción de carga relativa ($S_a/S_{na} > S_b/S_{nb}$). Cuando $T_a$ alcanza su potencia nominal ($S_a = S_{na}$), la unidad $T_b$ sólo estará entregando:
+    \begin{equation}
+        S_b = S_{nb} \left( \frac{z_{cca,pu}}{z_{ccb,pu}} \right) < S_{nb}
+    \end{equation}
+    Por consiguiente, para no sobrecargar a $T_a$, la carga total máxima permisible del banco queda limitada a:
+    \begin{equation}
+        S_{banco,max} = S_{na} + S_b = S_{na} \left( 1 + \frac{S_{nb}}{S_{na}} \frac{z_{cca,pu}}{z_{ccb,pu}} \right) < S_{na} + S_{nb}
+        \label{eq:capacidad_reducida}
+    \end{equation}
+    provocando una pérdida de capacidad utilizable del grupo de transformación.
+\end{enumerate}
+
+\subsection{Efecto de la Disparidad de Factores de Potencia de Cortocircuito}
+
+Cuando los factores de potencia de cortocircuito difieren ($\cos\varphi_{cca} \ne \cos\varphi_{ccb}$, es decir, $\varphi_{cca} \ne \varphi_{ccb}$), las impedancias $\vec{Z}'_{cca}$ y $\vec{Z}'_{ccb}$ tienen argumentos distintos. Las corrientes secundarias $\vec{I}_{a2}$ e $\vec{I}_{b2}$ forman un ángulo $\delta = |\varphi_{cca} - \varphi_{ccb}|$ entre sí~\cite{mit}.
+
+La corriente total entregada a la carga es la suma vectorial:
+\begin{equation}
+    I_L = |\vec{I}_{a2} + \vec{I}_{b2}| = \sqrt{I_{a2}^2 + I_{b2}^2 + 2\,I_{a2} I_{b2} \cos\delta}
+    \label{eq:il_fasorial}
+\end{equation}
+
+Como $\cos\delta < 1$ para $\delta \ne 0$, se cumple rigurosamente que:
+\begin{equation}
+    I_L < I_{a2} + I_{b2}
+\end{equation}
+Esto implica que los devanados de los transformadores conducen corrientes mayores a las estrictamente necesarias para sostener la corriente de carga $I_L$. La diferencia representa una potencia reactiva parásita que oscila continuamente entre ambos transformadores, aumentando las pérdidas Joule en el cobre y reduciendo el rendimiento general de la instalación~\cite{ras}.
+
+\subsection{Normas Técnicas y Protocolos de Ensayo Previos}
+
+Para garantizar la reproducibilidad y seguridad de los ensayos, deben seguirse las pautas de las normas técnicas nacionales e internacionales citadas en la guía:
+\begin{itemize}
+    \item \textbf{COVENIN 3172-95 y ANSI/IEEE C57.12.91-2001:} Definen el método de ensayo para determinar la polaridad mediante corriente alterna:
+    \begin{enumerate}
+        \item Se interconecta un terminal de alta tensión con el terminal adyacente de baja tensión (puente entre $H_1$ y $X_1$).
+        \item Se aplica una tensión de prueba reducida en el devanado primario ($V_{alim}$).
+        \item Se mide con un voltímetro la diferencia de potencial entre los terminales restantes ($H_2$ y $X_2$).
+        \item Si la lectura es $V_{med} = V_{alim} - V_{sec}$, la polaridad es \textbf{sustractiva}. Si $V_{med} = V_{alim} + V_{sec}$, la polaridad es \textbf{aditiva}.
+    \end{enumerate}
+    \item \textbf{Determinación de la impedancia de cortocircuito de la unidad no caracterizada ($T_b$):} Se realiza el ensayo de cortocircuito alimentando a corriente nominal $I_{1nb}$ con el secundario en cortocircuito franco, midiendo $V_{cc}$, $I_{cc}$ y $P_{cc}$ para calcular:
+    \begin{equation}
+        Z'_{ccb} = \frac{V_{cc}}{a_{Tb}^2 I_{cc}}, \qquad R'_{ccb} = \frac{P_{cc}}{a_{Tb}^2 I_{cc}^2}, \qquad X'_{ccb} = \sqrt{(Z'_{ccb})^2 - (R'_{ccb})^2}
+    \end{equation}
+    \item \textbf{COVENIN 536-94:} Establece las tolerancias admitidas en transformadores de potencia: la relación de transformación no debe diferir en más de $\pm 0{,}5$\,\% de la de diseño, y la tensión de cortocircuito no debe desviarse en más de $\pm 10$\,\%.
+\end{itemize}
+
+\subsection{Propagación de Errores e Incertidumbres de Medición}
+
+De acuerdo con las observaciones generales de la guía de laboratorio y lo desarrollado en el Prelaboratorio Nº 1, toda magnitud experimental y resultado calculado debe reportarse con su incertidumbre asociada $\pm \delta x$~\cite{covenin3172}.
+
+\subsubsection{Incertidumbre en la Diferencia de Potencial Secundaria}
+Para $\Delta E_2 = E_{a2} - E_{b2}$, la incertidumbre absoluta combinada de la medición directa con voltímetro es:
+\begin{equation}
+    \delta(\Delta E_2) = \sqrt{(\delta E_{a2})^2 + (\delta E_{b2})^2}
+\end{equation}
+
+\subsubsection{Incertidumbre en la Corriente Circulatoria}
+Aplicando la propagación cuadrática sobre la ecuación~\eqref{eq:icirc_modulo}:
+\begin{equation}
+    \frac{\delta I_{circ}}{I_{circ}} = \sqrt{ \left( \frac{\delta(\Delta E_2)}{\Delta E_2} \right)^2 + \left( \frac{\delta Z'_{cc,eq}}{Z'_{cc,eq}} \right)^2 }
+    \label{eq:error_icirc}
+\end{equation}
+donde $Z'_{cc,eq} = |\vec{Z}'_{cca} + \vec{Z}'_{ccb}|$ es la magnitud de la impedancia total de la malla interna.
+
+\subsubsection{Incertidumbre en la Potencia Aparente Entregada}
+Para $S = V_2 I_2$:
+\begin{equation}
+    \frac{\delta S}{S} = \sqrt{ \left( \frac{\delta V_2}{V_2} \right)^2 + \left( \frac{\delta I_2}{I_2} \right)^2 }
+    \label{eq:error_potencia}
+\end{equation}
+Todos los resultados numéricos deben redondearse al número de cifras significativas dictado por el primer dígito significativo de su incertidumbre absoluta.

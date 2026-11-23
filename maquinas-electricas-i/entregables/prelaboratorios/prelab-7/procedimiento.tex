@@ -1,0 +1,379 @@
+\section{Instrumentos y Equipos}
+
+Para la ejecución experimental del acoplamiento en paralelo se requieren los siguientes equipos, instrumentos y componentes de laboratorio:
+\begin{itemize}
+    \item \textbf{Dos transformadores monofásicos de laboratorio ($T_a$ y $T_b$):} De tensiones nominales compatibles ($V_{1n} = 120\,\mathrm{V}$ o $220\,\mathrm{V}$ / $V_{2n} = 110\,\mathrm{V}$), preferiblemente de diferentes fabricantes para evidenciar las diferencias en impedancias de cortocircuito y relaciones de transformación reales. La unidad $T_a$ dispone de los parámetros determinados en los prelaboratorios anteriores; la unidad $T_b$ será caracterizada previamente.
+    \item \textbf{Autotransformador variable (VARIAC):} Monofásico, $0$--$120\,\mathrm{V}$, $60\,\mathrm{Hz}$, con capacidad suficiente para suministrar la potencia combinada del banco de ensayo.
+    \item \textbf{Elemento de protección (interruptor termomagnético / breaker):} Bipolar, dimensionado adecuadamente para la protección contra sobrecorrientes en la alimentación primaria.
+    \item \textbf{Voltímetros de CA:} Para la medición de la tensión primaria común ($U_1$), tensiones secundarias individuales ($E_{a2}, E_{b2}$), tensión diferencial entre secundarios ($\Delta E_2$) y tensión en bornes de la carga ($V_2$).
+    \item \textbf{Amperímetros de CA:} Para registrar las corrientes primarias ($I_{a1}, I_{b1}, I_{1,tot}$) y secundarias ($I_{a2}, I_{b2}, I_L$), con escalas adecuadas que permitan leer tanto corrientes bajas de vacío y circulación como corrientes nominales de plena carga.
+    \item \textbf{Vatímetros monofásicos:} Para registrar la potencia activa primaria absorbida y las potencias entregadas por cada transformador y por el conjunto a la carga ($W_a, W_b, W_L$).
+    \item \textbf{Interruptores de maniobra secundario ($SW_1, SW_2$):} Unipolares o bipolares, aptos para maniobra bajo tensión de prueba.
+    \item \textbf{Banco de carga resistiva variable:} Reóstatos de potencia o banco de resistencias conmutables por escalones, capaz de absorber la potencia nominal combinada del banco.
+    \item \textbf{Cables de interconexión y elementos de seguridad:} Conductores flexibles de calibre acorde a las corrientes máximas, terminales tipo banana/espada firmes, gafas protectoras y calzado con suela dieléctrica.
+\end{itemize}
+
+\section{Procedimiento Experimental}
+
+En cumplimiento estricto con las observaciones generales de la guía de la Escuela de Ingeniería Eléctrica de la UCV, todas las lecturas de los instrumentos y los cálculos resultantes deben reportarse con sus incertidumbres y con el número de cifras significativas apropiado, empleando de forma rigurosa las unidades del \textbf{Sistema Internacional de Unidades (SI)}.
+
+\subsection{Fase 1: Caracterización Previa del Transformador Auxiliar Tb}
+
+Si la unidad $T_b$ no ha sido ensayada en sesiones previas, deben ejecutarse los ensayos indispensables para obtener sus parámetros de placa, polaridad e impedancia de cortocircuito:
+\begin{enumerate}
+    \item Registrar los datos de placa de ambos transformadores en el Cuadro~\ref{tab:datos_placa}.
+    \item \textbf{Determinación de polaridad:} Conectar un terminal primario con el terminal secundario adyacente ($H_1$ con $X_1$) conforme al esquema de la Figura~\ref{fig:conexion_polaridad_tb}. Aplicar a través del VARIAC una tensión reducida $V_{alim} \approx 30\,\mathrm{V}$ en el primario. Medir con un voltímetro la tensión entre los terminales libres ($H_2$ y $X_2$). Si $V_{med} < V_{alim}$, registrar polaridad \emph{sustractiva}; si $V_{med} > V_{alim}$, registrar polaridad \emph{aditiva}. Identificar y marcar inequívocamente los terminales homólogos.
+    
+    \begin{figure}[htbp]
+        \centering
+        \includegraphics[width=0.62\textwidth]{images/determinacion-de-la-polaridad.png}
+        \caption{Diagrama de conexiones para la determinación de polaridad de la unidad auxiliar $T_b$, extraído del Prelaboratorio Nº~4.}
+        \label{fig:conexion_polaridad_tb}
+    \end{figure}
+    
+    \item \textbf{Ensayo de cortocircuito de $T_b$:} Cortocircuitar sólidamente el devanado secundario con un conductor de baja resistencia, según el esquema de la Figura~\ref{fig:conexion_cortocircuito_tb}. Alimentar el primario a través del VARIAC incrementando lentamente la tensión desde cero hasta alcanzar la corriente nominal secundaria referida al primario ($I_{cc} = I_{1nb}$). Registrar la tensión de cortocircuito $V_{ccb}$, la corriente $I_{ccb}$ y la potencia disipada $P_{ccb}$.
+    
+    \begin{figure}[htbp]
+        \centering
+        \includegraphics[width=0.72\textwidth]{images/prueba-cortocircuito.png}
+        \caption{Diagrama de conexiones para el ensayo de cortocircuito de la unidad auxiliar $T_b$, extraído del Prelaboratorio Nº~4.}
+        \label{fig:conexion_cortocircuito_tb}
+    \end{figure}
+    
+    \item Calcular la impedancia de cortocircuito referida al secundario:
+    \begin{equation}
+        Z'_{ccb} = \frac{V_{ccb}}{a_{Tb}^2 I_{ccb}}, \quad R'_{ccb} = \frac{P_{ccb}}{a_{Tb}^2 I_{ccb}^2}, \quad X'_{ccb} = \sqrt{(Z'_{ccb})^2 - (R'_{ccb})^2}
+    \end{equation}
+    Registrar los parámetros obtenidos en el Cuadro~\ref{tab:reg_tb}.
+\end{enumerate}
+
+\subsection{Fase 2: Conexión en Paralelo y Comprobación Previa de Tensiones}
+
+\begin{enumerate}
+    \item Realizar el conexionado primario conectando en paralelo los devanados primarios de $T_a$ y $T_b$ a las barras de salida del VARIAC, con el breaker intercalado como se muestra en la Figura~\ref{fig:conexion_fase2}.
+    \item Conectar los terminales negativos homólogos del devanado secundario de $T_a$ y $T_b$ entre sí (referencia común).
+    \item Instalar un voltímetro ($V_a$) en los bornes secundarios de $T_a$ y un voltímetro ($V_b$) en los bornes secundarios de $T_b$ para verificar las tensiones secundarias en vacío ($E_{a2}$ y $E_{b2}$).
+    \item Mantener el interruptor de acoplamiento $SW_2$ \textbf{completamente abierto} y el interruptor de carga $SW_1$ abierto. Intercalar entre los bornes positivos homólogos un voltímetro de CA en su escala más alta (al menos $250\,\mathrm{V}$) para medir la diferencia de potencial $\Delta E_2$, según el diagrama de conexiones de la Figura~\ref{fig:conexion_fase2}.
+    \item Solicitar autorización al profesor para energizar. Subir el breaker y ajustar el VARIAC hasta la tensión nominal primaria $U_1 = 120\,\mathrm{V}$.
+    \item Registrar las tensiones secundarias individuales $E_{a2}$ y $E_{b2}$ en el Cuadro~\ref{tab:verificacion_tensiones} y observar la lectura de $\Delta E_2$:
+    \begin{itemize}
+        \item Si la lectura es cercana a cero ($\Delta E_2 \le 5\,\mathrm{V}$), pasar el voltímetro a una escala de mayor resolución, registrar el valor exacto de $\Delta E_2$ en el Cuadro~\ref{tab:verificacion_tensiones} y confirmar que la polaridad es concordante.
+        \item Si la lectura es del orden del doble de la tensión secundaria ($\Delta E_2 \approx 2\,V_2 \approx 220\,\mathrm{V}$), \textbf{desenergizar de inmediato}. La polaridad está invertida. Invertir las conexiones de los terminales de uno de los devanados secundarios y repetir la prueba hasta obtener $\Delta E_2 \approx 0$.
+    \end{itemize}
+    \item Desenergizar el circuito abriendo el breaker y regresar el VARIAC a cero.
+\end{enumerate}
+
+\begin{figure}[htbp]
+    \centering
+    \begin{circuitikz}[scale=0.78, transform shape]
+        % Fuente primaria
+        \draw (0,4) to[open, v=$U_1$, o-o] (0,0);
+        \node[font=\footnotesize, align=center] at (-1.3,2) {$120\,\mathrm{V}$\\$60\,\mathrm{Hz}$};
+        
+        % Línea primaria superior e inferior hacia Ta
+        \draw (0,4) to[short, o-*] (1.5,4)
+              to[short, i=$I_{a1}$] (2.8,4)
+              to[short, -*] (3.2,4);
+        \draw (0,0) to[short, o-*] (1.5,0)
+              to[short] (3.2,0);
+              
+        % Transformador Ta (primario y secundario)
+        \draw (3.2,4) to[L, l_=$N_{a1}$, *-*] (3.2,0);
+        \draw (4.6,4) to[L, l=$N_{a2}$, *-*] (4.6,0);
+        % Núcleo de Ta
+        \draw[thick] (3.8,4.1) -- (3.8,-0.1);
+        \draw[thick] (4.0,4.1) -- (4.0,-0.1);
+        \node[font=\small] at (3.9,4.4) {$T_a$};
+        \node[font=\footnotesize] at (3.9,-0.5) {$a_{Ta}:1$};
+        
+        % Puntos de polaridad Ta
+        \node[font=\normalsize] at (2.95,3.8) {$\bullet$};
+        \node[font=\normalsize] at (4.85,3.8) {$\bullet$};
+        
+        % Voltímetro secundario Ta (Va)
+        \draw (4.6,4) to[short] (6.8,4)
+              to[rmeter, t=$V_a$, *-*] (6.8,0)
+              to[short] (4.6,0);
+        
+        % Líneas secundarias Ta hacia el nodo positivo común (x=10.2)
+        \draw (6.8,4) to[short, i=$I_{a2}$] (8.4,4)
+              to[short, -*] (10.2,4); % Nodo positivo
+        \draw (6.8,0) to[short] (11.0,0);
+        
+        % Derivación hacia Tb (primario)
+        \draw (1.5,4) to[short, *-] (1.5,-3)
+              to[short, i=$I_{b1}$] (2.8,-3)
+              to[short, -*] (3.2,-3);
+        \draw (1.5,0) to[short, *-] (1.5,-7)
+              to[short] (3.2,-7);
+              
+        % Transformador Tb (primario y secundario)
+        \draw (3.2,-3) to[L, l_=$N_{b1}$, *-*] (3.2,-7);
+        \draw (4.6,-3) to[L, l=$N_{b2}$, *-*] (4.6,-7);
+        % Núcleo de Tb
+        \draw[thick] (3.8,-2.9) -- (3.8,-7.1);
+        \draw[thick] (4.0,-2.9) -- (4.0,-7.1);
+        \node[font=\small] at (3.9,-2.6) {$T_b$};
+        \node[font=\footnotesize] at (3.9,-7.5) {$a_{Tb}:1$};
+        
+        % Puntos de polaridad Tb
+        \node[font=\normalsize] at (2.95,-3.2) {$\bullet$};
+        \node[font=\normalsize] at (4.85,-3.2) {$\bullet$};
+        
+        % Voltímetro secundario Tb (Vb)
+        \draw (4.6,-3) to[short] (6.8,-3)
+              to[rmeter, t=$V_b$, *-*] (6.8,-7)
+              to[short] (4.6,-7);
+        
+        % Líneas secundarias Tb hacia SW2 y conexión al nodo positivo (x=10.2)
+        \draw (6.8,-3) to[short, i=$I_{b2}$] (8.0,-3)
+              to[short, -o] (8.3,-3);
+        \draw (8.3,-3) -- ++(30:0.9);
+        \draw (9.1,-3) to[short, o-] (9.4,-3)
+              to[short] (10.2,-3)
+              to[short] (10.2,4); % Sube y conecta al nodo positivo (10.2,4)
+        \node[above, font=\small] at (8.7,-2.7) {SW2};
+              
+        % Conexión del negativo de Tb al nodo negativo común (x=11.0)
+        \draw (6.8,-7) to[short] (11.0,-7)
+              to[short, -*] (11.0,0); % Sube y conecta al nodo negativo (11.0,0)
+              
+        % Switch SW1 a la derecha del nodo positivo, en serie con la carga
+        \draw (10.2,4) to[short] (11.0,4)
+              to[short, -o] (11.3,4);
+        \draw (11.3,4) -- ++(30:0.9);
+        \draw (12.1,4) to[short, o-] (12.6,4)
+              to[short, i=$I_L$] (13.4,4)
+              to[short] (14.2,4);
+        \node[above, font=\small] at (11.7,4.3) {SW1};
+        \draw (11.0,0) to[short] (14.2,0);
+              
+        % Carga Zcarga y medición de tensión de salida V2
+        \draw (14.2,4) to[generic, l=$Z_{carga}$] (14.2,0);
+        \draw (13.2,4) to[open, v^=$V_2$] (13.2,0);
+        
+        % Medición de Delta E2 entre bornes de secundarios con SW2 abierto
+        \draw (8.2,4) to[open, v^=$\Delta E_2$] (8.2,-3);
+    \end{circuitikz}
+    \caption{Diagrama de conexiones de dos transformadores monofásicos en paralelo para la comprobación previa de tensiones (Fase~2), dotado de voltímetros ($V_a, V_b$) en los bornes secundarios de cada unidad, verificación de $\Delta E_2 \approx 0$ con $SW_2$ abierto y el interruptor de carga $SW_1$ en serie con $Z_{carga}$ a la derecha del nodo positivo.}
+    \label{fig:conexion_fase2}
+\end{figure}
+
+\subsection{Fase 3: Ensayo en Vacío del Banco en Paralelo}
+
+\begin{enumerate}
+    \item Con el circuito desenergizado, retirar el voltímetro de medición de $\Delta E_2$. Acoplar ambos transformadores cerrando $SW_2$ y manteniendo el interruptor de carga $SW_1$ abierto ($Z_{carga} = \infty$, $I_L = 0$), con polaridad concordante (positivo con positivo y negativo con negativo) e instalando los amperímetros y vatímetros en cada secundario según el esquema de la Figura~\ref{fig:conexion_fase3}.
+    \item Mantener la carga desconectada ($Z_{carga} = \infty$, $I_L = 0$).
+    \item Solicitar autorización al profesor y energizar. Elevar suavemente la tensión primaria con el VARIAC hasta alcanzar el valor nominal $U_1 = 120\,\mathrm{V}$.
+    \item Registrar los valores experimentales de: tensión primaria $U_1$, corrientes primarias $I_{a1}$ e $I_{b1}$, corriente primaria total $I_{1,tot}$, tensión secundaria en barras $V_2$, potencia activa de entrada en vacío $P_0$, y la corriente circulatoria medida en los amperímetros secundarios $I_{circ,med} = I_{a2} = I_{b2}$.
+    \item Consignar estos valores en el Cuadro~\ref{tab:ensayo_vacio}.
+    \item Comparar el valor de la corriente circulatoria medido contra el calculado teóricamente mediante la ecuación~\eqref{eq:corriente_circulatoria}:
+    \begin{equation}
+        I_{circ,teor} \approx \frac{U_2 \cdot \Delta a}{\sqrt{(R'_{cca} + R'_{ccb})^2 + (X'_{cca} + X'_{ccb})^2}}
+    \end{equation}
+    Calculando el porcentaje de desviación y discutiendo la influencia de la incertidumbre en los parámetros.
+\end{enumerate}
+
+\begin{figure}[htbp]
+    \centering
+    \begin{circuitikz}[scale=0.72, transform shape]
+        % Fuente primaria común
+        \draw (0,4) to[open, v=$U_1$, o-o] (0,0);
+        \node[font=\footnotesize, align=center] at (-1.3,2) {$120\,\mathrm{V}$\\$60\,\mathrm{Hz}$};
+        
+        % Línea primaria hacia Ta
+        \draw (0,4) to[short, o-*] (1.5,4)
+              to[short, i=$I_{a1}$] (2.8,4)
+              to[short, -*] (3.2,4);
+        \draw (0,0) to[short, o-*] (1.5,0)
+              to[short] (3.2,0);
+              
+        % Transformador Ta
+        \draw (3.2,4) to[L, l_=$N_{a1}$, *-*] (3.2,0);
+        \draw (4.6,4) to[L, l=$N_{a2}$, *-*] (4.6,0);
+        \draw[thick] (3.8,4.1) -- (3.8,-0.1);
+        \draw[thick] (4.0,4.1) -- (4.0,-0.1);
+        \node[font=\small] at (3.9,4.4) {$T_a$};
+        \node[font=\footnotesize] at (3.9,-0.5) {$a_{Ta}:1$};
+        \node[font=\normalsize] at (2.95,3.8) {$\bullet$};
+        \node[font=\normalsize] at (4.85,3.8) {$\bullet$};
+        
+        % Derivación hacia Tb (primario)
+        \draw (1.5,4) to[short, *-] (1.5,-3)
+              to[short, i=$I_{b1}$] (2.8,-3)
+              to[short, -*] (3.2,-3);
+        \draw (1.5,0) to[short, *-] (1.5,-7)
+              to[short] (3.2,-7);
+              
+        % Transformador Tb
+        \draw (3.2,-3) to[L, l_=$N_{b1}$, *-*] (3.2,-7);
+        \draw (4.6,-3) to[L, l=$N_{b2}$, *-*] (4.6,-7);
+        \draw[thick] (3.8,-2.9) -- (3.8,-7.1);
+        \draw[thick] (4.0,-2.9) -- (4.0,-7.1);
+        \node[font=\small] at (3.9,-2.6) {$T_b$};
+        \node[font=\footnotesize] at (3.9,-7.5) {$a_{Tb}:1$};
+        \node[font=\normalsize] at (2.95,-3.2) {$\bullet$};
+        \node[font=\normalsize] at (4.85,-3.2) {$\bullet$};
+        
+        % Instrumentos secundario Ta (Va, Aa con Icirc, Wa)
+        \draw (4.6,4) to[short] (6.8,4)
+              to[rmeter, t=$V_a$, *-*] (6.8,0)
+              to[short] (4.6,0);
+        \draw (6.8,4) to[short, i=$I_{circ}$] (7.8,4)
+              to[rmeter, t=$A_a$] (9.2,4)
+              to[short] (9.8,4)
+              to[rmeter, t=$W_a$] (11.2,4)
+              to[short, -*] (12.6,4); % Nodo positivo común
+        \draw (6.8,0) to[short] (13.4,0);
+        
+        % Instrumentos secundario Tb (Vb, Ab con Icirc, Wb, SW2 cerrado)
+        \draw (4.6,-3) to[short] (6.8,-3)
+              to[rmeter, t=$V_b$, *-*] (6.8,-7)
+              to[short] (4.6,-7);
+        \draw (6.8,-3) to[short, i=$I_{circ}$] (7.8,-3)
+              to[rmeter, t=$A_b$] (9.2,-3)
+              to[short] (9.8,-3)
+              to[rmeter, t=$W_b$] (11.2,-3)
+              to[short] (11.4,-3)
+              to[short, o-o] (12.4,-3)
+              to[short] (12.6,-3)
+              to[short] (12.6,4); % Sube y conecta a nodo positivo (12.6,4)
+        \node[above, font=\small] at (11.9,-2.8) {SW2};
+              
+        % Conexión negativa Tb a nodo negativo común (13.4,0)
+        \draw (6.8,-7) to[short] (13.4,-7)
+              to[short, -*] (13.4,0);
+              
+        % Medición de tensión en barras V2
+        \draw (12.6,4) to[short] (14.2,4)
+              to[rmeter, t=$V_2$, *-*] (14.2,0);
+        \draw (13.4,0) to[short] (14.2,0);
+        
+        % Switch SW1 abierto hacia bornes de carga (desconectada en vacío)
+        \draw (14.2,4) to[short] (14.8,4)
+              to[short, -o] (15.1,4);
+        \draw (15.1,4) -- ++(30:0.9);
+        \draw (16.0,4) to[short, o-] (16.0,4);
+        \draw (14.2,0) to[short, -o] (16.0,0);
+        \node[above, font=\small] at (15.6,4.3) {SW1};
+        \node[right, font=\footnotesize] at (16.2,2) {$I_L = 0$ (Vacío)};
+    \end{circuitikz}
+    \caption{Diagrama de conexiones para el ensayo en vacío del banco en paralelo (Fase~3), adaptado a la arquitectura de la Figura~5. Cada rama secundaria cuenta con voltímetro ($V_a, V_b$), amperímetro ($A_a, A_b$) y vatímetro ($W_a, W_b$). Ambos secundarios se acoplan con polaridad concordante (+ con +, - con -) con el interruptor $SW_2$ cerrado, el voltímetro $V_2$ monitorea la barra común y el interruptor de carga $SW_1$ permanece abierto ($I_L = 0$).}
+    \label{fig:conexion_fase3}
+\end{figure}
+
+\subsection{Fase 4: Ensayo Bajo Carga del Banco en Paralelo}
+
+\begin{enumerate}
+    \item Desenergizar el circuito abriendo el breaker. Conectar el banco de carga resistiva variable $R_L$ a la barra común secundaria con los instrumentos de medición de cada transformador y de la carga total, conforme al esquema detallado en la Figura~\ref{fig:conexion_fase4}.
+    \item Verificar la instalación de los instrumentos: voltímetro ($V_a$), amperímetro ($A_a$) y vatímetro ($W_a$) en el secundario de $T_a$; voltímetro ($V_b$), amperímetro ($A_b$) y vatímetro ($W_b$) en el secundario de $T_b$; y voltímetro ($V_2$), amperímetro ($A_L$) y vatímetro ($W_L$) en la barra común de carga.
+    \item Solicitar autorización al profesor y energizar el sistema. Ajustar el VARIAC para que la tensión primaria se mantenga fija en $U_1 = 120\,\mathrm{V}$ y asegurar su constancia durante todo el ensayo.
+    \item Partiendo de la condición de vacío, incrementar gradualmente la carga resistiva en cinco escalones bien diferenciados: 25\,\%, 50\,\%, 75\,\% y 100\,\% de la corriente nominal conjunta del banco ($I_{Ln} = I_{2na} + I_{2nb}$).
+    \item En cada escalón de carga, registrar de forma sincronizada:
+    \begin{itemize}
+        \item Primario: $U_1$, $I_{a1}$, $I_{b1}$, $I_{1,tot}$, $P_{in}$.
+        \item Secundario: $V_2$, $I_{a2}$, $I_{b2}$, $I_L$, $P_a$, $P_b$, $P_L$.
+    \end{itemize}
+    Registrar todas las lecturas en el Cuadro~\ref{tab:ensayo_carga}.
+    \item Para cada punto de carga:
+    \begin{enumerate}[label=\alph*)]
+        \item Verificar la Ley de Corrientes de Kirchhoff en el nodo secundario: $I_L \stackrel{?}{=} I_{a2} + I_{b2}$.
+        \item Verificar el balance de potencias activas entregadas a la carga: $P_L \stackrel{?}{=} P_a + P_b$.
+        \item Calcular la proporción de carga real asumida por cada unidad: $\dfrac{S_a}{S_b} = \dfrac{V_2 I_{a2}}{V_2 I_{b2}} = \dfrac{I_{a2}}{I_{b2}}$ y contrastarla contra la relación teórica inversamente proporcional a las impedancias de cortocircuito: $\dfrac{Z'_{ccb}}{Z'_{cca}}$.
+        \item Evaluar el efecto de la superposición de la corriente circulatoria $I_{circ}$ sobre las corrientes de carga de cada máquina según la ecuación~\eqref{eq:superposicion_corrientes}.
+    \end{enumerate}
+    \item Concluir y justificar técnicamente la repartición de potencia observada en función de los parámetros de circuito equivalente y las impedancias en por unidad.
+\end{enumerate}
+
+\begin{figure}[htbp]
+    \centering
+    \begin{circuitikz}[scale=0.66, transform shape]
+        % Fuente primaria común
+        \draw (0,4) to[open, v=$U_1$, o-o] (0,0);
+        \node[font=\footnotesize, align=center] at (-1.3,2) {$120\,\mathrm{V}$\\$60\,\mathrm{Hz}$};
+        
+        % Línea primaria hacia Ta
+        \draw (0,4) to[short, o-*] (1.5,4)
+              to[short, i=$I_{a1}$] (2.8,4)
+              to[short, -*] (3.2,4);
+        \draw (0,0) to[short, o-*] (1.5,0)
+              to[short] (3.2,0);
+              
+        % Transformador Ta
+        \draw (3.2,4) to[L, l_=$N_{a1}$, *-*] (3.2,0);
+        \draw (4.6,4) to[L, l=$N_{a2}$, *-*] (4.6,0);
+        \draw[thick] (3.8,4.1) -- (3.8,-0.1);
+        \draw[thick] (4.0,4.1) -- (4.0,-0.1);
+        \node[font=\small] at (3.9,4.4) {$T_a$};
+        \node[font=\footnotesize] at (3.9,-0.5) {$a_{Ta}:1$};
+        \node[font=\normalsize] at (2.95,3.8) {$\bullet$};
+        \node[font=\normalsize] at (4.85,3.8) {$\bullet$};
+        
+        % Derivación hacia Tb (primario)
+        \draw (1.5,4) to[short, *-] (1.5,-3)
+              to[short, i=$I_{b1}$] (2.8,-3)
+              to[short, -*] (3.2,-3);
+        \draw (1.5,0) to[short, *-] (1.5,-7)
+              to[short] (3.2,-7);
+              
+        % Transformador Tb
+        \draw (3.2,-3) to[L, l_=$N_{b1}$, *-*] (3.2,-7);
+        \draw (4.6,-3) to[L, l=$N_{b2}$, *-*] (4.6,-7);
+        \draw[thick] (3.8,-2.9) -- (3.8,-7.1);
+        \draw[thick] (4.0,-2.9) -- (4.0,-7.1);
+        \node[font=\small] at (3.9,-2.6) {$T_b$};
+        \node[font=\footnotesize] at (3.9,-7.5) {$a_{Tb}:1$};
+        \node[font=\normalsize] at (2.95,-3.2) {$\bullet$};
+        \node[font=\normalsize] at (4.85,-3.2) {$\bullet$};
+        
+        % Instrumentos secundario Ta (Va, Aa con Ia2, Wa)
+        \draw (4.6,4) to[short] (6.8,4)
+              to[rmeter, t=$V_a$, *-*] (6.8,0)
+              to[short] (4.6,0);
+        \draw (6.8,4) to[short, i=$I_{a2}$] (7.8,4)
+              to[rmeter, t=$A_a$] (9.2,4)
+              to[short] (9.8,4)
+              to[rmeter, t=$W_a$] (11.2,4)
+              to[short, -*] (12.6,4); % Nodo positivo común
+        \draw (6.8,0) to[short] (13.4,0);
+        
+        % Instrumentos secundario Tb (Vb, Ab con Ib2, Wb, SW2 cerrado)
+        \draw (4.6,-3) to[short] (6.8,-3)
+              to[rmeter, t=$V_b$, *-*] (6.8,-7)
+              to[short] (4.6,-7);
+        \draw (6.8,-3) to[short, i=$I_{b2}$] (7.8,-3)
+              to[rmeter, t=$A_b$] (9.2,-3)
+              to[short] (9.8,-3)
+              to[rmeter, t=$W_b$] (11.2,-3)
+              to[short] (11.4,-3)
+              to[short, o-o] (12.4,-3)
+              to[short] (12.6,-3)
+              to[short] (12.6,4); % Sube y conecta al nodo positivo (12.6,4)
+        \node[above, font=\small] at (11.9,-2.8) {SW2};
+              
+        % Conexión negativa Tb a nodo negativo común (13.4,0)
+        \draw (6.8,-7) to[short] (13.4,-7)
+              to[short, -*] (13.4,0);
+              
+        % Switch SW1 cerrado en serie con la carga tras el nodo positivo
+        \draw (12.6,4) to[short] (13.4,4)
+              to[short, o-o] (14.6,4)
+              to[short, i=$I_L$] (15.6,4)
+              to[rmeter, t=$A_L$] (17.0,4)
+              to[short] (17.6,4)
+              to[rmeter, t=$W_L$] (19.0,4)
+              to[short, -*] (20.0,4);
+        \node[above, font=\small] at (14.0,4.2) {SW1};
+        \draw (13.4,0) to[short, -*] (20.0,0);
+        
+        % Voltímetro de carga V2
+        \draw (20.0,4) to[rmeter, t=$V_2$] (20.0,0);
+        
+        % Carga resistiva variable RL
+        \draw (20.0,4) to[short] (21.2,4)
+              to[vR, l=$R_L$] (21.2,0)
+              to[short] (20.0,0);
+    \end{circuitikz}
+    \caption{Diagrama de conexiones para el ensayo bajo carga del banco de transformadores en paralelo (Fase~4), adaptado a la arquitectura de la Figura~5. Cada rama secundaria cuenta con voltímetro ($V_a, V_b$), amperímetro ($A_a, A_b$) y vatímetro ($W_a, W_b$). Ambos secundarios se acoplan con polaridad concordante (+ con +, - con -) con el interruptor $SW_2$ cerrado, y la carga resistiva variable $R_L$ se conecta en serie con el interruptor $SW_1$ cerrado, dotado de amperímetro total $A_L$, vatímetro total $W_L$ y voltímetro $V_2$.}
+    \label{fig:conexion_fase4}
+\end{figure}

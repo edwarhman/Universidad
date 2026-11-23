@@ -1,0 +1,331 @@
+\section{Marco Teórico}
+
+\subsection{Definición de Rendimiento}
+
+El rendimiento (o eficiencia) de una máquina eléctrica es el cociente entre la potencia real entregada a la carga y la potencia real absorbida de la fuente~\cite{covenin536}. Tal como lo enuncia la práctica, la definición es (ecuación 1 de la práctica):
+
+\begin{equation}
+    \eta = \frac{P_{salida}}{P_{entrada}}
+    = \frac{P_{salida}}{P_{salida} + P_{perd}}
+\end{equation}
+
+donde $P_{salida}$ es la potencia de salida o transformada, $P_{entrada}$ es la potencia de entrada o aún no transformada y $P_{perd}$ es la potencia total perdida, que a su vez se descompone en pérdidas sin carga y pérdidas con carga:
+
+\begin{equation}
+    P_{perd} = P_{perd,sin} + P_{perd,con}
+    = P_{Fe} + I_2^2 R_{Cu}
+\end{equation}
+
+Esta separación resulta especialmente útil porque cada grupo se comporta de forma muy distinta frente a la carga: las pérdidas en el núcleo son independientes de la corriente de carga (prácticamente constantes mientras la tensión de alimentación lo sea), mientras que las de los arrollamientos crecen con el cuadrado de la corriente~\cite{mit}.
+
+\subsection{Pérdidas Sin Carga}
+
+Se conocen como pérdidas sin carga, en vacío o de excitación, las pérdidas que se producen cuando el transformador trabaja a plena tensión con el secundario abierto ($I_2 = 0$)~\cite{chapman}. Este conjunto comprende:
+
+\begin{itemize}
+    \item \textbf{Pérdidas por corrientes de Foucault (o de Eddy).} Son pérdidas por efecto Joule generadas por las corrientes que se inducen en el interior del núcleo por la variación del flujo. Para reducirlas, el núcleo se construye con láminas delgadas aisladas entre sí~\cite{mit}.
+    \item \textbf{Pérdidas por histéresis.} Son las pérdidas debidas al ciclo de histéresis $B-H$ del material ferromagnético: la energía que se disipa en cada ciclo de magnetización es proporcional al área encerrada por la curva de histéresis y, por tanto, a la densidad de flujo $B_{max}$. Se reducen empleando materiales de estrecho lazo de histéresis, como el acero al silicio.
+    \item \textbf{Pérdidas Joule en el arrollamiento primario, $I_0^2 R_1$.} La corriente de vacío $I_0$ no es nula, porque el primario necesita una fuerza magnetomotriz $N_1 I_0$ para sostener el flujo; disipa una potencia muy pequeña frente a $P_{Fe}$.
+    \item \textbf{Pérdidas dieléctricas.} Son las pérdidas en los aislantes sólidos y líquidos de los devanados y en el aceite del transformador~\cite{ras}.
+\end{itemize}
+
+En la práctica, el vatímetro del ensayo de vacío mide la suma de todas estas pérdidas, que se aproxima indistintamente a las pérdidas en el hierro:
+
+\begin{equation}
+    P_{Fe} = P_0
+    = P_{hist} + P_{Foucault} + I_0^2 R_1 + P_{diel}
+\end{equation}
+
+Experimentalmente, el ensayo de vacío descrito en el Prelaboratorio Nº 4 se realiza aplicando la tensión nominal a uno de los devanados con el otro en circuito abierto, y se registra la lectura del vatímetro $P_0$ a distintos niveles de tensión: 0,5\,$V_n$, 0,8\,$V_n$, 1,0\,$V_n$ y 1,1\,$V_n$~\cite{covenin3172}. El valor que se adopta como $P_{Fe}$ es el correspondiente a la tensión nominal de operación, $P_0\big|_{V = V_n}$.
+
+\subsection{Pérdidas Con Carga}
+
+Las pérdidas con carga aparecen cuando el transformador entrega corriente a la carga~\cite{chapman}. Se dividen en:
+
+\begin{itemize}
+    \item \textbf{Pérdidas en los arrollamientos, $I_2^2 R_{Cu}$.} Son las pérdidas por efecto Joule en los devanados, debidas a las corrientes de carga. Sumando la contribución de ambos devanados y referenciándolas todas al lado secundario~\cite{mit}:
+    \begin{equation}
+        I_2^2 R_{Cu} = I_2^2 R_2 + I_1^2 R_1
+        = I_2^2 \left(R_2 + \frac{R_1}{a^2}\right) = I_2^2 R_{eq2}
+    \end{equation}
+    donde $R_{Cu} \equiv R_{eq2}$ es la resistencia del arrollamiento referida al lado secundario, y $a = V_{1n}/V_{2n}$ es la relación de transformación.
+    \item \textbf{Pérdidas por flujo de dispersión (o de fuga).} El flujo que no enlaza ambos devanados induce corrientes de Foucault en las piezas estructurales vecinas (portanúcleo, bobinados, tanque) que crecen con la corriente de carga. Este efecto se modela mediante las reactancias de fuga $X_{f1}$ y $X_{f2}$, cuya parte resistiva equivalente ya queda incluida en $R_{eq2}$ del modelo de pérdidas~\cite{ras}.
+\end{itemize}
+
+Este segundo grupo se obtiene experimentalmente del \textbf{ensayo de cortocircuito} del Prelaboratorio Nº 4, en el que la lectura del vatímetro representa prácticamente las pérdidas en el cobre a plena carga, porque la tensión aplicada es muy pequeña y, por tanto, el flujo y las pérdidas en el hierro son despreciables~\cite{covenin3172}:
+
+\begin{equation}
+    R_{cc} = \frac{P_{cc}}{I_{cc}^2}\Big|_{I_{cc} = I_{n}}
+    = R_1 + a^2 R_2 = a^2 R_{eq2}
+\end{equation}
+
+\subsection{Expresión del Rendimiento en el Circuito Equivalente}
+
+La práctica enuncia el rendimiento separando las pérdidas en el hierro ($P_{Fe}$) y las pérdidas en el cobre ($R_{Cu} I_2^2$), según la ecuación (2) de la guía~\cite{ieee5712}:
+
+\begin{equation}
+    \eta = 1 - \frac{P_{Fe} + R_{Cu} I_2^2}{U_2 I_2 \cos\varphi}
+    \label{eq:rendimiento}
+\end{equation}
+
+donde $U_2$ es la tensión aplicada a la carga en el secundario del transformador, en voltios; $I_2$ es la corriente que circula por el secundario, en ampéres; $\cos\varphi$ es el factor de potencia de la carga (cociente entre la potencia activa y la potencia aparente); y $R_{Cu}$ es la resistencia óhmica del arrollamiento referida al lado secundario. Esta forma analítica adoptada en la guía asume la aproximación de primer orden $P_{entrada} \approx U_2 I_2 \cos\varphi$ en el término disipativo para simplificar la deducción de la condición de rendimiento máximo.
+
+Por su parte, la expresión rigurosa completa en función de las variables del circuito equivalente (Figura~\ref{fig:circuito_simplificado_secundario}) es:
+
+\begin{equation}
+    \eta = \frac{P_{salida}}{P_{entrada}} = \frac{V_2 I_2 \cos\varphi}{V_2 I_2 \cos\varphi + P_{Fe} + I_2^2 R_{eq2}}
+    \label{eq:rendimiento_eq}
+\end{equation}
+
+\begin{figure}[htbp]
+    \centering
+    \begin{circuitikz}[scale=0.95, transform shape]
+        % Tensión de entrada referida al secundario
+        \draw (0,0) to[open, v=$V_1/a$] (0,3)
+              to[short, o-*] (1.5,3);
+        \draw (0,0) to[short, o-*] (1.5,0);
+        
+        % Rama de excitación en paralelo (en la entrada)
+        \draw (1.5,3) to[R=$R_c$] (1.5,0);
+        \draw (1.5,3) to[short, *-*] (2.8,3)
+              to[L, l_=$X_m$] (2.8,0)
+              to[short, *-*] (1.5,0);
+        
+        % Impedancia equivalente serie referida al secundario
+        \draw (2.8,3) to[short, i=$I_2$] (4.0,3)
+              to[R=$R_{eq2}$] (5.8,3)
+              to[L=$X_{eq2}$] (7.6,3)
+              to[short, -*] (8.8,3);
+              
+        % Carga Z_L
+        \draw (8.8,3) to[generic, l=$Z_L$] (8.8,0)
+              to[short, *-*] (2.8,0);
+              
+        % Tensión en bornes de la carga V_2
+        \draw (8.8,3) to[short, -o] (9.8,3);
+        \draw (8.8,0) to[short, -o] (9.8,0);
+        \draw (9.8,3) to[open, v^=$V_2$] (9.8,0);
+    \end{circuitikz}
+    \caption{Circuito equivalente aproximado referido al secundario, con la rama de excitación ($R_c$, $X_m$) conectada en la entrada y la carga $Z_L$ en los bornes de salida.}
+    \label{fig:circuito_simplificado_secundario}
+\end{figure}
+
+\subsection{Condición de Rendimiento Máximo}
+
+Si se mantienen constantes la tensión de alimentación y el factor de potencia de la carga, y se desprecia la variación de $V_2$ con $I_2$ (suposición válida en la zona normal de trabajo, donde $I_2 R_{eq2} \ll V_2$), la ecuación~\eqref{eq:rendimiento} se puede escribir como:
+
+\begin{equation}
+    \eta = 1 - \frac{P_{Fe}}{V_2 I_2 \cos\varphi}
+    - \frac{R_{Cu} I_2}{V_2 \cos\varphi}
+\end{equation}
+
+Igualando a cero la primera derivada respecto de la corriente de carga:
+
+\begin{equation}
+    \frac{d\eta}{dI_2}
+    = \frac{P_{Fe}}{V_2 \cos\varphi \; I_2^{\,2}}
+    - \frac{R_{Cu}}{V_2 \cos\varphi} = 0
+    \quad \Longleftrightarrow \quad
+    \frac{P_{Fe}}{I_2^{\,2}} - R_{Cu} = 0
+\end{equation}
+
+De aquí se obtiene la condición de rendimiento máximo de la práctica (ecuación 3):
+
+\begin{equation}
+    P_{Fe} = R_{Cu} I_2^{\,2}
+    \qquad \Longleftrightarrow \qquad
+    I_2^{*} = \sqrt{\frac{P_{Fe}}{R_{Cu}}}
+    \label{eq:imax}
+\end{equation}
+
+Físicamente, la condición~\eqref{eq:imax} significa que en el punto de rendimiento máximo las pérdidas en el hierro son iguales a las pérdidas en el cobre: la mitad de la energía que el transformador no convierte en potencia útil se disipa en el núcleo y la otra mitad en los arrollamientos. Esa es la razón por la que la curva $\eta$ es creciente para cargas bajas, donde dominan las pérdidas constantes $P_{Fe}$, y decreciente para cargas altas, donde dominan las pérdidas variables $I_2^2 R_{Cu}$, con un máximo entre ambas zonas~\cite{ras}.
+
+Sustituyendo~\eqref{eq:imax} en~\eqref{eq:rendimiento}, el valor máximo del rendimiento resulta:
+
+\begin{equation}
+    \eta_{max} = 1 - \frac{2\,R_{Cu} I_2^{*}}{V_2^{*} \cos\varphi}
+    = 1 - \frac{2\,\sqrt{P_{Fe}\,R_{Cu}}}{V_2^{*} I_2^{*} \cos\varphi}
+    \label{eq:etamax}
+\end{equation}
+
+donde $V_2^{*}$ es la tensión secundaria en el punto de máximo rendimiento. La ecuación~\eqref{eq:etamax} confirma que el rendimiento máximo es tanto mayor cuanto menores son las pérdidas, y que la corriente $I_2^{*}$ para la cual se igualan ambos grupos de pérdidas debe coincidir prácticamente con la corriente nominal de la unidad~\cite{chapman}.
+
+\subsection{Efecto del Factor de Potencia}
+
+En la expresión~\eqref{eq:rendimiento} la única variable que depende del carácter de la carga es $\cos\varphi$, y aparece siempre en el denominador. Por tanto, para una corriente de carga dada, el rendimiento decrece al alejarse $\cos\varphi$ de la unidad, y alcanza su mayor valor posible para carga puramente resistiva ($\cos\varphi = 1$).
+
+Gráficamente, al aumentar $\cos\varphi$ hacia la unidad las curvas de $\eta$ se elevan y conservan el punto de rendimiento máximo donde $P_{Fe} = I_2^2 R_{Cu}$, de acuerdo con la condición~\eqref{eq:imax}. En la Figura~\ref{fig:curvas_rendimiento} se ilustra la familia de curvas características de rendimiento obtenidas a partir de los parámetros representativos del transformador del laboratorio ($S_n = 1\,\mathrm{kVA}$, $V_{1n}/V_{2n} = 220/110\,\mathrm{V}$, $P_{Fe} = 25\,\mathrm{W}$, $R_{eq2} = 0{,}30\,\Omega$), observándose con claridad cómo $\eta$ decae sensiblemente al disminuir el factor de potencia.
+
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}[xscale=7.5, yscale=0.25]
+        % Ejes y rejilla
+        \draw[very thin, color=gray!25] (0,65) grid[xstep=0.2, ystep=5] (1.3,100);
+        \draw[->, thick] (0,65) -- (1.35,65) node[right] {\footnotesize $I_2 / I_{2n}$};
+        \draw[->, thick] (0,65) -- (0,102) node[above] {\footnotesize $\eta$ [\%]};
+        
+        % Ticks en eje X
+        \foreach \x in {0.2, 0.4, 0.6, 0.8, 1.0, 1.2} {
+            \draw (\x, 65) -- (\x, 64) node[below] {\scriptsize \x};
+        }
+        % Ticks en eje Y
+        \foreach \y in {70, 75, 80, 85, 90, 95, 100} {
+            \draw (0, \y) -- (-0.02, \y) node[left] {\scriptsize \y};
+        }
+        
+        % Curva cos phi = 1.0
+        \draw[thick, blue, smooth] plot coordinates {
+            (0.10, 79.84) (0.20, 88.50) (0.30, 91.67) (0.40, 93.24)
+            (0.50, 94.12) (0.60, 94.64) (0.70, 94.95) (0.80, 95.12)
+            (0.90, 95.21) (1.00, 95.24) (1.10, 95.22) (1.20, 95.16) (1.25, 95.12)
+        };
+        
+        % Curva cos phi = 0.8
+        \draw[thick, red!80!black, dashed, smooth] plot coordinates {
+            (0.10, 76.01) (0.20, 86.02) (0.30, 89.80) (0.40, 91.69)
+            (0.50, 92.75) (0.60, 93.39) (0.70, 93.76) (0.80, 93.98)
+            (0.90, 94.09) (1.00, 94.12) (1.10, 94.09) (1.20, 94.03) (1.25, 93.98)
+        };
+        
+        % Curva cos phi = 0.6
+        \draw[thick, green!60!black, dotted, smooth] plot coordinates {
+            (0.10, 70.38) (0.20, 82.19) (0.30, 86.85) (0.40, 89.22)
+            (0.50, 90.57) (0.60, 91.37) (0.70, 91.85) (0.80, 92.13)
+            (0.90, 92.27) (1.00, 92.31) (1.10, 92.28) (1.20, 92.19) (1.25, 92.13)
+        };
+        
+        % Punto de rendimiento maximo destacado
+        \filldraw[blue] (1.00, 95.24) circle (1.5pt) node[above=4pt, font=\scriptsize] {$\eta_{max} = 95{,}24\%$ ($I_2^* = I_{2n}$)};
+        
+        % Leyenda
+        \node[draw, fill=white, font=\scriptsize, anchor=south east] at (1.28,67) {
+            \begin{tabular}{l}
+                \textcolor{blue}{\textbf{---}} $\cos\varphi = 1{,}0$ (Resistivo) \\
+                \textcolor{red!80!black}{\textbf{- -}} $\cos\varphi = 0{,}8$ (Inductivo) \\
+                \textcolor{green!60!black}{\textbf{\dots}} $\cos\varphi = 0{,}6$ (Inductivo)
+            \end{tabular}
+        };
+    \end{tikzpicture}
+    \caption{Curvas características de rendimiento predeterminadas para el transformador monofásico ($1\,\mathrm{kVA}$, $P_{Fe} = 25\,\mathrm{W}$, $R_{eq2} = 0{,}30\,\Omega$) en función de la fracción de carga $I_2/I_{2n}$ para distintos factores de potencia.}
+    \label{fig:curvas_rendimiento}
+\end{figure}
+
+\subsection{Efecto de la Temperatura}
+
+La resistencia del cobre aumenta con la temperatura, de modo que para una misma corriente de carga las pérdidas en el cobre $I_2^2 R_{Cu}$ son mayores en caliente que en frío. En consecuencia, el rendimiento real de la máquina medido al final de un ensayo a plena carga es ligeramente inferior al predeterminado con la resistencia medida en frío.
+
+Por esta razón, la \emph{potencia activa límite} $P_{2n} = k_V S_n$ se obtiene de la ecuación~\eqref{eq:rendimiento} evaluada en plena carga con la resistencia corregida a la temperatura de operación, donde $k_V$ es el coeficiente de potencia límite. Los transformadores se especifican con $S_n$ en voltamperios, aunque el ensayo de rendimiento se realiza sobre la potencia activa~\cite{ieee5712}.
+
+\subsection{Método de la Resistencia para la Temperatura de Ensayo}
+\label{sec:resistencia}
+
+La práctica solicita determinar la temperatura del ensayo por el método de la resistencia~\cite{covenin3172}: como la resistencia de un devanado de cobre varía de forma lineal con la temperatura, midiéndola en frío antes del ensayo y en caliente inmediatamente al concluirlo (tras desenergizar la fuente de CA), se deduce la temperatura final del bobinado sin necesidad de sensores internos~\cite{ras}.
+
+De acuerdo con la norma COVENIN 3172-95 y la Ecuación 1 de la Guía de Práctica 4, la relación de resistencia con la temperatura para el cobre ($T_k = 234{,}5\,^\circ\mathrm{C}$) viene dada por:
+
+\begin{equation}
+    \frac{R_{2c}}{R_2(T_1)} = \frac{234{,}5 + T_2}{234{,}5 + T_1}
+\end{equation}
+
+donde $R_2(T_1)$ es la resistencia medida a la temperatura ambiente inicial $T_1$, y $R_{2c}$ es la resistencia medida en caliente. Despejando la temperatura final $T_2$ del bobinado:
+
+\begin{equation}
+    \boxed{\;T_2 = \frac{R_{2c}}{R_2(T_1)}\,(234{,}5 + T_1) - 234{,}5 = \frac{R_{2c} - R_2(T_1)}{R_2(T_1)}\,(234{,}5 + T_1) + T_1\;}
+    \label{eq:resistencia}
+\end{equation}
+
+Si se desea referir la resistencia en frío a la temperatura estándar de $20\,^\circ\mathrm{C}$, se aplica:
+
+\begin{equation}
+    R_{20} = R_2(T_1)\,\frac{234{,}5 + 20}{234{,}5 + T_1}
+    \label{eq:resistencia_frio}
+\end{equation}
+
+Una vez obtenida la temperatura de régimen $T_2$, la resistencia equivalente del circuito se corrige a dicha temperatura de operación:
+
+\begin{equation}
+    R_{eq2,\,T_2} = R_{eq2}(T_1)\,\frac{234{,}5 + T_2}{234{,}5 + T_1}
+    \label{eq:correccion}
+\end{equation}
+
+Esta corrección es la que debe usarse finalmente para recalcular el rendimiento en el punto de plena carga, ya que las pérdidas en el cobre son proporcionales a $R_{Cu}$ y ésta ha aumentado respecto del valor medido en frío~\cite{ieee5712}. Las pérdidas en el hierro, en cambio, se consideran constantes, porque dependen de la tensión y de la frecuencia, no de la temperatura del bobinado.
+
+\subsection{Potencia Nominal a Partir del Punto de Rendimiento Máximo}
+
+La práctica pide concluir acerca de la potencia nominal de la unidad y verificar y justificar el punto de rendimiento máximo. La potencia aparente en el punto de máxima eficiencia $I_2^{*}$ se obtiene como el producto de los módulos de tensión y corriente secundarias:
+
+\begin{equation}
+    S^{*} = V_2^{*} I_2^{*}
+    \label{eq:Sestrella}
+\end{equation}
+
+mientras que la potencia activa entregada a la carga en ese punto es $P_2^{*} = S^{*} \cos\varphi = V_2^{*} I_2^{*} \cos\varphi$. En el transformador objeto de ensayo en el laboratorio, el diseño geométrico y de devanados hace coincidir el punto de pérdidas iguales ($P_{Fe} \approx I_2^{*2} R_{eq2}$) en las inmediaciones de la carga nominal ($I_2^{*} \approx I_{2n}$ con $V_2^{*} \approx V_{2n}$), lo cual permite verificar experimentalmente la potencia nominal de placa:
+
+\begin{equation}
+    S^{*} \approx S_n = V_{2n}\, I_{2n}
+    \label{eq:Snominal}
+\end{equation}
+
+lo que constituye la justificación del punto de rendimiento máximo y su correspondencia con la especificación de placa del equipo~\cite{covenin536}. Cabe señalar que en transformadores comerciales de distribución, este punto se diseña usualmente entre el 50\,\% y 75\,\% de la carga para maximizar la energía anual entregada ante perfiles de carga variable.
+
+\subsection{Esquema de Conexiones de Medición}
+
+El primario del transformador se alimenta desde el tablero de suministro del grupo de trabajo, y esa conexión se realiza \emph{únicamente} a través de un \textbf{VARIAC} y de un elemento de protección (breaker). En el primario se instalan el voltímetro, el amperímetro y el vatímetro; en el secundario, la carga $Z_L$ con sus propios instrumentos~\cite{ieee5712}. La Figura~\ref{fig:montaje} muestra el esquema general, que sirve tanto para la Parte~A (carga resistiva, $Z_L = R_L$) como para la Parte~C (carga inductiva, $Z_L = R_L + jX_L$ en serie).
+
+\begin{figure}[htbp]
+    \centering
+    \begin{circuitikz}[scale=0.75, transform shape]
+        % --- LADO PRIMARIO ---
+        % Fuente de CA del tablero, Breaker 1 (izquierda), VARIAC y Breaker 2 (derecha)
+        \draw (0,3) to[vsourcesin, l_=Tablero CA] (0,0);
+        \draw (0,3) to[nos, l=Breaker 1] (2.0,3)
+              to[variable american inductor, l_=VARIAC] (3.8,3)
+              to[nos, l=Breaker 2] (5.8,3);
+        \draw (0,0) -- (5.8,0);
+        
+        % Instrumentos primario
+        \draw (5.8,3) to[rmeter, t=$A_1$, i=$I_1$] (7.4,3)
+              to[rmeter, t=$W_1$] (8.8,3)
+              to[short, -*] (9.4,3);
+        
+        % Voltímetro primario V1 en paralelo
+        \draw (5.8,3) to[short, *-] (5.8,2.2)
+              to[rmeter, t=$V_1$] (5.8,0.8)
+              to[short, -*] (5.8,0);
+              
+        % Devanado primario
+        \draw (9.4,3) -- (9.4,2.5) to[L, l_=$N_1$] (9.4,0.5) -- (9.4,0);
+        \draw (5.8,0) -- (9.4,0);
+        
+        % Núcleo de hierro
+        \draw[thick] (9.8,2.7) -- (9.8,0.3);
+        \draw[thick] (10.0,2.7) -- (10.0,0.3);
+        
+        % --- LADO SECUNDARIO ---
+        % Devanado secundario
+        \draw (10.4,3) -- (10.4,2.5) to[L, l=$N_2$] (10.4,0.5) -- (10.4,0);
+        
+        % Instrumentos secundario
+        \draw (10.4,3) to[rmeter, t=$A_2$, i=$I_2$] (12.0,3)
+              to[rmeter, t=$W_2$] (13.4,3)
+              to[short, -*] (14.0,3);
+              
+        % Voltímetro secundario V2 en bornes de la carga
+        \draw (14.0,3) to[short] (14.0,2.2)
+              to[rmeter, t=$V_2$] (14.0,0.8)
+              to[short, -*] (14.0,0);
+              
+        % Carga variable (R_L + X_L)
+        \draw (14.0,3) to[short] (14.8,3)
+              to[vR, l=$R_L$] (16.2,3)
+              to[L, l=$X_L$] (17.6,3)
+              to[short] (17.6,0)
+              -- (10.4,0);
+    \end{circuitikz}
+    \caption{Esquema de conexiones para la determinación del rendimiento. El primario se alimenta desde el tablero a través de los breakers de protección y el VARIAC; los vatímetros $W_1$ y $W_2$ miden $P_1$ y $P_2$. Para carga resistiva pura (Parte~A) se omite $X_L$.}
+    \label{fig:montaje}
+\end{figure}
+
+\subsection{Normas Aplicables}
+
+La \textbf{ANSI/IEEE C57.12.91-2001}~\cite{ieee5712} fija el procedimiento de ensayo de transformadores de potencia y de distribución, incluida la determinación del rendimiento y de la temperatura por el método de la resistencia. La \textbf{COVENIN 3172-95}~\cite{covenin3172} normaliza los métodos de ensayo de transformadores de potencia (resistencia de devanados, relación de transformación, pérdidas en vacío y en cortocircuito, y factores de corrección por temperatura), y la \textbf{COVENIN 536-94}~\cite{covenin536} establece las generalidades: nomenclatura, potencia nominal, servicio y condiciones de funcionamiento.

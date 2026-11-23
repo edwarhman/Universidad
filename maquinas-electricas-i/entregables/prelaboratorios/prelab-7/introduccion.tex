@@ -1,0 +1,28 @@
+\section{Introducción}
+
+El transformador monofásico constituye uno de los componentes esenciales y más extendidos en los sistemas eléctricos de potencia y de distribución de energía. En las sesiones previas de laboratorio se ha examinado progresivamente su comportamiento electromagnético y térmico: en el \textbf{Prelaboratorio Nº 4} se caracterizaron los parámetros fundamentales de su circuito equivalente a través de los ensayos de vacío y cortocircuito conforme a la norma COVENIN 3172-95~\cite{covenin3172}; en el \textbf{Prelaboratorio Nº 5} se analizó el comportamiento de la tensión secundaria bajo diversas condiciones de carga y regulación~\cite{chapman}; y en el \textbf{Prelaboratorio Nº 6} se evaluó el rendimiento global de la unidad, la separación de pérdidas y el régimen térmico de operación~\cite{covenin536}.
+
+En la práctica de la ingeniería de potencia, el suministro de grandes cantidades de energía no suele confiarse a una única unidad de dimensiones colosales, sino a múltiples transformadores operando en paralelo. Esta configuración ofrece ventajas operativas y técnico-económicas indiscutibles~\cite{ras}: confiere alta confiabilidad y continuidad de servicio bajo el criterio de seguridad $N-1$ (permitiendo aislar una unidad por falla o mantenimiento sin interrumpir el suministro total), optimiza el rendimiento energético adaptando el número de máquinas en servicio a la curva de demanda para operar cerca del punto de máxima eficiencia ($P_{Fe} \approx I_2^2 R_{Cu}$), facilita el crecimiento modular de la subestación postergando cuantiosas inversiones de capital, y simplifica la logística de transporte, montaje y reemplazo de unidades estandarizadas.
+
+No obstante, la conexión física de dos o más transformadores a barras comunes impone requisitos electrotécnicos rigurosos~\cite{mit}. Si los transformadores no poseen idénticas relaciones de transformación o si sus polaridades no se acoplan de manera estrictamente correcta, surgen diferencias de potencial entre los devanados secundarios que dan origen a \textbf{corrientes circulatorias internas}, las cuales fluyen incluso en condición de vacío. Estas corrientes incrementan las pérdidas por efecto Joule, sobrecalientan los arrollamientos y reducen la capacidad de carga neta disponible. Asimismo, bajo condiciones de carga, la impedancia de cortocircuito en por unidad de cada máquina determina la fracción de potencia que suministra; si éstas no son compatibles, una unidad alcanzará su límite térmico nominal antes que las demás, provocando sobrecargas prematuras~\cite{ieee5712}.
+
+En el presente prelaboratorio se estudia analítica y experimentalmente la conexión en paralelo de dos transformadores monofásicos ($T_a$ y $T_b$). Se derivan las expresiones matemáticas que gobiernan la corriente circulatoria en vacío y la repartición de potencia bajo carga, se establecen las condiciones previas de acoplamiento de acuerdo con la normativa técnica vigente y se diseñan los protocolos de medición para validar los modelos teóricos en el banco de ensayo.
+
+\newpage
+
+\section{Objetivos}
+
+\subsection*{Objetivo General}
+\begin{itemize}
+    \item Analizar el comportamiento técnico y experimental de dos transformadores monofásicos conectados en paralelo, en condiciones de vacío y bajo carga, estableciendo las condiciones que deben cumplirse para realizar el acoplamiento conforme a la normativa recomendada.
+\end{itemize}
+
+\subsection*{Objetivos Específicos}
+\begin{itemize}
+    \item Determinar la polaridad instantánea y los parámetros de cortocircuito ($R'_{cc}$, $X'_{cc}$, $Z'_{cc}$) del transformador auxiliar que no haya sido ensayado en sesiones anteriores, conforme a las directrices de COVENIN 3172-95 y ANSI/IEEE C57.12.91-2001.
+    \item Verificar experimentalmente el cumplimiento de las condiciones necesarias para la puesta en paralelo: igualdad de niveles de tensión nominal, compatibilidad de relación de transformación y concordancia absoluta de polaridad en terminales homólogos.
+    \item Medir y justificar la diferencia de potencial $\Delta E_2$ entre los secundarios antes del cierre definitivo del paralelo, relacionándola con la discrepancia de relaciones de transformación $\Delta a$.
+    \item Cuantificar la corriente circulatoria que aparece en régimen de vacío al acoplar los secundarios y contrastar el valor medido contra el predeterminado teóricamente a partir del circuito equivalente.
+    \item Evaluar el comportamiento del banco bajo diferentes escalones de carga, midiendo las corrientes y potencias suministradas individualmente por cada transformador y la potencia total absorbida por la carga.
+    \item Justificar analíticamente la repartición de la demanda entre las unidades en paralelo a partir de sus impedancias de cortocircuito óhmicas y porcentuales.
+\end{itemize}

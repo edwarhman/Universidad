@@ -1,0 +1,103 @@
+\clearpage
+\section{Tablas de Mediciones y Registro de Datos}
+
+\small
+\setlength{\tabcolsep}{4pt}
+
+Las tablas presentadas a continuación se estructuran para el registro metrológico directo en el laboratorio. De conformidad con las \emph{observaciones generales} de la práctica, todas las mediciones y cálculos derivados deben expresar sus incertidumbres experimentales, unidades normalizadas en el Sistema Internacional (SI) y cifras significativas debidamente acotadas.
+
+\subsection{Datos de Placa}
+
+\begin{table}[H]
+    \centering
+    \caption{Datos nominales de placa de los dos transformadores monofásicos asignados al banco de ensayo.}
+    \label{tab:datos_placa}
+    \begin{tabularx}{\textwidth}{| X | c | c | c | c |}
+        \hline
+        \textbf{Parámetro} & \textbf{Símbolo} & \textbf{Transformador $T_a$} & \textbf{Transformador $T_b$} & \textbf{Unidad} \\ \hline
+        Fabricante / Marca & --- & & & --- \\ \hline
+        Potencia aparente nominal & $S_n$ & & & VA \\ \hline
+        Tensión nominal primaria & $V_{1n}$ & & & V \\ \hline
+        Tensión nominal secundaria & $V_{2n}$ & & & V \\ \hline
+        Corriente nominal primaria & $I_{1n}$ & & & A \\ \hline
+        Corriente nominal secundaria & $I_{2n}$ & & & A \\ \hline
+        Frecuencia nominal & $f$ & & & Hz \\ \hline
+        Polaridad de placa & --- & & & --- \\ \hline
+    \end{tabularx}
+\end{table}
+
+\subsection{Tablas de Registro Experimental en el Laboratorio}
+
+\begin{table}[H]
+    \centering
+    \caption{Registro experimental de caracterización previa del transformador auxiliar ($T_b$): polaridad y ensayo de cortocircuito.}
+    \label{tab:reg_tb}
+    \begin{tabularx}{\textwidth}{| X | c | Y | c |}
+        \hline
+        \textbf{Ensayo / Parámetro} & \textbf{Símbolo} & \textbf{Lectura / Valor Medido} & \textbf{Unidad} \\ \hline
+        Tensión de alimentación reducida de prueba & $V_{alim}$ & & V \\ \hline
+        Tensión entre terminales libres ($H_2$--$X_2$) & $V_{med}$ & & V \\ \hline
+        Polaridad verificada ($V_{med} < V_{alim} \Rightarrow$ Sustractiva) & --- & & --- \\ \hline
+        Corriente primaria de cortocircuito & $I_{ccb}$ & & A \\ \hline
+        Tensión primaria de cortocircuito & $V_{ccb}$ & & V \\ \hline
+        Potencia activa de cortocircuito & $P_{ccb}$ & & W \\ \hline
+        Resistencia equivalente referida al secundario & $R'_{ccb}$ & & $\Omega$ \\ \hline
+        Reactancia equivalente referida al secundario & $X'_{ccb}$ & & $\Omega$ \\ \hline
+        Impedancia de cortocircuito en por unidad & $z_{ccb,pu}$ & & pu \\ \hline
+    \end{tabularx}
+\end{table}
+
+\begin{table}[htbp]
+    \centering
+    \caption{Verificación experimental previa de tensiones secundarias y medición de $\Delta E_2$ con interruptor $SW_2$ abierto.}
+    \label{tab:verificacion_tensiones}
+    \begin{tabularx}{\textwidth}{| X | c | Y | c |}
+        \hline
+        \textbf{Medición Previa al Cierre de Paralelo} & \textbf{Símbolo} & \textbf{Valor Medido} & \textbf{Unidad} \\ \hline
+        Tensión primaria común regulada con VARIAC & $U_1$ & & V \\ \hline
+        Tensión secundaria en bornes de $T_a$ en vacío & $E_{a2}$ & & V \\ \hline
+        Tensión secundaria en bornes de $T_b$ en vacío & $E_{b2}$ & & V \\ \hline
+        Diferencia de potencial diferencial ($SW_2$ abierto) & $\Delta E_2$ & & V \\ \hline
+    \end{tabularx}
+\end{table}
+
+\begin{table}[htbp]
+    \centering
+    \caption{Registro experimental en régimen de vacío del banco en paralelo ($SW_1$ y $SW_2$ cerrados, sin carga conectada).}
+    \label{tab:ensayo_vacio}
+    \begin{tabularx}{\textwidth}{| Y | Y | Y | Y | Y | Y | Y |}
+        \hline
+        \textbf{$U_1$ (V)} & \textbf{$I_{a1}$ (A)} & \textbf{$I_{b1}$ (A)} & \textbf{$I_{1,tot}$ (A)} & \textbf{$V_2$ (V)} & \textbf{$I_{circ,med}$ (A)} & \textbf{$P_0$ (W)} \\ \hline
+        & & & & & & \\ \hline
+    \end{tabularx}
+\end{table}
+
+\begin{table}[htbp]
+    \centering
+    \caption{Registro experimental del banco en paralelo bajo carga resistiva ($\cos\varphi_L = 1{,}0$), manteniendo $U_1 = V_{1n}$ constante.}
+    \label{tab:ensayo_carga}
+    \begin{tabularx}{\textwidth}{| c | Y | Y | Y | Y | Y | Y | Y | Y |}
+        \hline
+        \textbf{Punto} & \textbf{$U_1$ (V)} & \textbf{$I_{1,tot}$ (A)} & \textbf{$V_2$ (V)} & \textbf{$I_{a2}$ (A)} & \textbf{$I_{b2}$ (A)} & \textbf{$I_L$ (A)} & \textbf{$P_a$ (W)} & \textbf{$P_b$ (W)} \\ \hline
+        & & & & & & & & \\ \hline
+        & & & & & & & & \\ \hline
+        & & & & & & & & \\ \hline
+        & & & & & & & & \\ \hline
+        & & & & & & & & \\ \hline
+    \end{tabularx}
+\end{table}
+
+\begin{table}[htbp]
+    \centering
+    \caption{Comparación metrológica entre magnitudes teóricas y experimentales: corriente circulatoria e índices de repartición.}
+    \label{tab:comparacion_resultados}
+    \begin{tabularx}{\textwidth}{| X | Y | Y | Y |}
+        \hline
+        \textbf{Variable Comparada} & \textbf{Valor Teórico} & \textbf{Valor Medido} & \textbf{Desviación [\%]} \\ \hline
+        Tensión diferencial en vacío ($\Delta E_2$) & & & \\ \hline
+        Corriente circulatoria en vacío ($I_{circ}$) & & & \\ \hline
+        Repartición de corriente ($I_{a2}/I_{b2}$) & & & \\ \hline
+        Cociente inverso de impedancias ($Z'_{ccb}/Z'_{cca}$) & & & \\ \hline
+        Repartición de potencia activa ($P_a/P_b$) & & & \\ \hline
+    \end{tabularx}
+\end{table}

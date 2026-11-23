@@ -1,0 +1,33 @@
+\section{Introducción}
+
+El transformador monofásico es una máquina eléctrica estática cuyo estudio experimental se ha desarrollado en los prelaboratorios anteriores. En el \textbf{Prelaboratorio Nº 4} se determinaron los parámetros de su circuito equivalente: la relación de transformación $a$, las resistencias y reactancias de fuga, la resistencia de pérdidas en el núcleo $R_c$ y la reactancia de magnetización $X_m$. En el \textbf{Prelaboratorio Nº 5} se predeterminó y midió el comportamiento de la tensión secundaria $V_2 = f(I_2)$ bajo carga resistiva~\cite{chapman}.
+
+En el presente prelaboratorio se estudia el \textbf{rendimiento} (o eficiencia) de esa misma unidad, es decir, la calidad con que la máquina transforma la potencia activa que toma del sistema de suministro en la potencia activa que entrega a la carga. Como establece la práctica, el rendimiento es la relación entre la potencia real de salida y la de entrada~\cite{covenin536}, y su expresión más familiar es:
+
+\begin{equation}
+    \eta = \frac{P_{salida}}{P_{entrada}}
+\end{equation}
+
+El interés del tema no es solamente numérico: conocer cómo se reparte la energía que el transformador no convierte en potencia útil permite justificar la \emph{potencia nominal} de la unidad, el dimensionamiento del material activo y la ubicación del \emph{punto de rendimiento máximo}, que es precisamente el punto de operación para el cual la práctica pide concluir~\cite{ras}.
+
+Para ello se hará uso de la separación de las pérdidas totales en \textbf{pérdidas sin carga} (en el hierro, $P_{Fe}$, obtenidas del ensayo de vacío) y \textbf{pérdidas con carga} (en los arrollamientos, $I_2^2 R_{Cu}$, obtenidas del ensayo de cortocircuito), tal como se establece en~\cite{mit}. Se predeterminará la curva de rendimiento para carga resistiva y para carga inductiva, y se determinará la temperatura del ensayo por el método de la resistencia~\cite{covenin3172}.
+
+\newpage
+
+\section{Objetivos}
+
+\subsection*{Objetivo General}
+\begin{itemize}
+    \item Observar experimentalmente el comportamiento del rendimiento de un transformador monofásico, separando el efecto de las pérdidas en el hierro y el de las pérdidas en los arrollamientos, y establecer las condiciones que deben tomarse en cuenta para realizar los montajes, conforme a la normativa recomendada.
+\end{itemize}
+
+\subsection*{Objetivos Específicos}
+\begin{itemize}
+    \item Aplicar la definición de rendimiento $\eta = P_{salida}/P_{entrada}$ y su descomposición en pérdidas con carga y sin carga al circuito equivalente del transformador obtenido en el Prelaboratorio Nº 4.
+    \item Identificar las pérdidas sin carga ($P_{Fe}$: corrientes de Foucault, histéresis, $I_0^2R_1$ y pérdidas dieléctricas) y las pérdidas con carga ($I_2^2R_{Cu}$ en los arrollamientos y por flujo de dispersión), obteniendo cada grupo de los ensayos de vacío y de cortocircuito.
+    \item Predeterminar analíticamente la curva de rendimiento $\eta$ en función de $I_2$ para una carga resistiva, con la ecuación~\eqref{eq:rendimiento} de la práctica.
+    \item Predeterminar la curva de rendimiento para una carga inductiva y estimar el punto de rendimiento máximo $I_2^{*} = \sqrt{P_{Fe}/R_{Cu}}$, verificando que en él las pérdidas en el hierro igualan a las pérdidas en el cobre.
+    \item Estimar la potencia nominal de la unidad a partir del punto de rendimiento máximo y justificarlo mediante la relación $S^{*} = V_2^{*}I_2^{*}/\cos\varphi$.
+    \item Aplicar el método de la resistencia para determinar la temperatura del bobinado al final del ensayo y corregir $R_{Cu}$ al valor correspondiente a la temperatura de operación~\cite{covenin3172}.
+    \item Estimular la utilización de normas (COVENIN 3172-95, COVENIN 536-94 y ANSI/IEEE C57.12.91-2001) para la realización de pruebas en máquinas eléctricas~\cite{ieee5712}.
+\end{itemize}

@@ -1,0 +1,163 @@
+\section{Tablas de Mediciones y Registro de Datos}
+
+\small
+\setlength{\tabcolsep}{4pt}
+
+Las tablas que siguen se dejan en blanco para ser completadas en el laboratorio. De acuerdo con las \emph{observaciones generales} de la guía, toda medición y todo resultado calculado debe reportarse con un número de cifras significativas en concordancia con la correspondiente incertidumbre, debe indicarse claramente su unidad conforme al Sistema Internacional de Unidades y debe reflejar los errores de medición del Prelaboratorio Nº 1.
+
+\subsection{Datos de Placa y Parámetros del Circuito Equivalente}
+
+\begin{table}[htbp]
+    \centering
+    \caption{Datos de placa y parámetros del circuito equivalente (referidos al secundario) determinados a partir de los ensayos típicos de laboratorio.}
+    \label{tab:datos_preparacion}
+    \begin{tabularx}{\textwidth}{| X | c | c | c |}
+        \hline
+        \textbf{Parámetro} & \textbf{Símbolo} & \textbf{Valor} & \textbf{Unidad} \\ \hline
+        Tensión nominal del primario & $V_{1n}$ & $220{,}0$ & V \\ \hline
+        Tensión nominal del secundario & $V_{2n}$ & $110{,}0$ & V \\ \hline
+        Corriente nominal del secundario & $I_{2n}$ & $9{,}09$ & A \\ \hline
+        Potencia nominal & $S_n$ & $1000$ & VA \\ \hline
+        Relación de transformación & $a = V_{1n}/V_{2n}$ & $2{,}00$ & --- \\ \hline
+        Resistencia equivalente (secundario) & $R_{eq2}$ & $0{,}30$ & $\Omega$ \\ \hline
+        Reactancia equivalente (secundario) & $X_{eq2}$ & $0{,}45$ & $\Omega$ \\ \hline
+        Pérdidas en el hierro (ensayo de vacío) & $P_{Fe}$ & $25{,}0$ & W \\ \hline
+        Corriente de vacío & $I_0$ & $0{,}35$ & A \\ \hline
+        Coeficiente de potencia límite & $k_V$ & $0{,}95$ & pu \\ \hline
+    \end{tabularx}
+\end{table}
+
+\subsection{Predeterminación Teórica de la Curva de Rendimiento}
+
+Para carga resistiva se calcula con la caída interna en el devanado secundario, $\cos\varphi = 1$ y usando la ecuación~\eqref{eq:rendimiento_eq} con $P_{Fe} = 25{,}0\,\mathrm{W}$ y $R_{eq2} = 0{,}30\,\Omega$ de la Tabla~\ref{tab:datos_preparacion}.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Predeterminación teórica de la curva de rendimiento para carga resistiva ($\cos\varphi = 1$).}
+    \label{tab:pred_resistiva}
+    \begin{tabularx}{\textwidth}{| c | Y | Y | Y | Y | Y | Y |}
+        \hline
+        \textbf{\% de $I_{2n}$} & \textbf{$I_2$ (A)} & \textbf{$I_2 R_{eq2}$ (V)} & \textbf{$V_2$ (V)} & \textbf{$P_{salida} = V_2 I_2$ (W)} & \textbf{$P_{perd} = P_{Fe} + I_2^2 R_{eq2}$ (W)} & \textbf{$\eta$ [\%]} \\ \hline
+        0\,\% (vacío) & $0{,}00$ & $0{,}00$ & $110{,}0$ & $0{,}0$ & $25{,}0$ & $0{,}00$ \\ \hline
+        25\,\% & $2{,}27$ & $0{,}68$ & $109{,}3$ & $248{,}1$ & $26{,}5$ & $90{,}35$ \\ \hline
+        50\,\% & $4{,}55$ & $1{,}37$ & $108{,}6$ & $494{,}1$ & $31{,}2$ & $94{,}06$ \\ \hline
+        75\,\% & $6{,}82$ & $2{,}05$ & $107{,}9$ & $735{,}9$ & $38{,}9$ & $94{,}98$ \\ \hline
+        100\,\% (nominal) & $9{,}09$ & $2{,}73$ & $107{,}3$ & $975{,}4$ & $49{,}8$ & $95{,}14$ \\ \hline
+    \end{tabularx}
+\end{table}
+
+\begin{table}[htbp]
+    \centering
+    \caption{Corriente de rendimiento máximo predeterminada, $I_2^{*} = \sqrt{P_{Fe}/R_{eq2}}$, donde las pérdidas en el hierro igualan a las pérdidas en el cobre.}
+    \label{tab:imax_resistiva}
+    \begin{tabularx}{\textwidth}{| Y | Y | Y | Y | Y |}
+        \hline
+        \textbf{$P_{Fe}$ (W)} & \textbf{$R_{eq2}$ ($\Omega$)} & \textbf{$I_2^{*}$ (A)} & \textbf{$I_2^{*}/I_{2n}$} & \textbf{$I_2^{*2}R_{eq2} = P_{Fe}$ (W)} \\ \hline
+        $25{,}0$ & $0{,}30$ & $9{,}13$ & 1{,}004 (100{,}4\,\%) & $25{,}0$ \\ \hline
+    \end{tabularx}
+\end{table}
+
+Para carga inductiva se emplea el mismo juego de parámetros, pero con el factor de potencia $\cos\varphi = 0{,}80$ como valor de referencia. Se incluye explícitamente el punto $I_2^{*}$ de rendimiento máximo.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Predeterminación teórica de la curva de rendimiento para carga inductiva ($\cos\varphi = 0{,}80$).}
+    \label{tab:pred_inductiva}
+    \begin{tabularx}{\textwidth}{| c | Y | Y | Y | Y | Y |}
+        \hline
+        \textbf{\% de $I_{2n}$} & \textbf{$I_2$ (A)} & \textbf{$I_2^2 R_{eq2}$ (W)} & \textbf{$V_2 I_2 \cos\varphi$ (W)} & \textbf{$P_{perd}$ (W)} & \textbf{$\eta$ [\%]} \\ \hline
+        25\,\% & $2{,}27$ & $1{,}55$ & $198{,}5$ & $26{,}55$ & $88{,}20$ \\ \hline
+        50\,\% & $4{,}55$ & $6{,}21$ & $395{,}3$ & $31{,}21$ & $92{,}68$ \\ \hline
+        75\,\% & $6{,}82$ & $13{,}95$ & $588{,}7$ & $38{,}95$ & $93{,}79$ \\ \hline
+        \textbf{$I_2^{*}$ (rend. máx.)} & $9{,}13$ & $25{,}00$ & $783{,}7$ & $50{,}00$ & $94{,}00$ \\ \hline
+        100\,\% (nominal) & $9{,}09$ & $24{,}79$ & $780{,}3$ & $49{,}79$ & $94{,}00$ \\ \hline
+    \end{tabularx}
+\end{table}
+
+\subsection{Registro Experimental}
+
+\begin{table}[htbp]
+    \centering
+    \caption{Mediciones del rendimiento con carga resistiva, manteniendo $V_1 = V_{1n}$ constante. Registrar cada lectura con el número de cifras significativas que permita el instrumento.}
+    \label{tab:exp_resistiva}
+    \begin{tabularx}{\textwidth}{| c | Y | Y | Y | Y | Y | Y | Y |}
+        \hline
+        \textbf{Punto} & \textbf{$V_1$ (V)} & \textbf{$I_1$ (A)} & \textbf{$P_1$ (W)} & \textbf{$V_2$ (V)} & \textbf{$I_2$ (A)} & \textbf{$P_2$ (W)} & \textbf{$\eta_{med}$ (\%)} \\ \hline
+        Vacío ($I_2 = 0$) & & & & & & & \\ \hline
+        Paso 1 & & & & & & & \\ \hline
+        Paso 2 & & & & & & & \\ \hline
+        Paso 3 & & & & & & & \\ \hline
+        Plena carga & & & & & & & \\ \hline
+    \end{tabularx}
+\end{table}
+
+\begin{table}[htbp]
+    \centering
+    \caption{Determinación de la temperatura de ensayo al final del punto de plena carga y corrección del rendimiento.}
+    \label{tab:temperatura}
+    \begin{tabularx}{\textwidth}{| X | c | c | c |}
+        \hline
+        \textbf{Parámetro} & \textbf{Símbolo} & \textbf{Valor} & \textbf{Unidad} \\ \hline
+        Resistencia del devanado en frío & $R_2(T_1)$ & & $\Omega$ \\ \hline
+        Temperatura ambiente inicial & $T_1$ & & $^{\circ}\mathrm{C}$ \\ \hline
+        Temperatura ambiente final & $T_1$ (promedio) & & $^{\circ}\mathrm{C}$ \\ \hline
+        Resistencia con el transformador a plena carga & $R_{2c}$ & & $\Omega$ \\ \hline
+        Temperatura final del bobinado (ec.~\eqref{eq:resistencia}) & $T_2$ & & $^{\circ}\mathrm{C}$ \\ \hline
+        Resistencia equivalente corregida (secundario) & $R_{eq2,T_2}$ & & $\Omega$ \\ \hline
+        Rendimiento con $R_{eq2}$ en frío & $\eta_{\mathrm{frio}}$ & & \% \\ \hline
+        Rendimiento con $R_{eq2}$ corregido a $T_2$ & $\eta_{T_2}$ & & \% \\ \hline
+    \end{tabularx}
+\end{table}
+
+\begin{table}[htbp]
+    \centering
+    \caption{Mediciones del rendimiento en el punto de carga inductiva y determinación de su temperatura de ensayo.}
+    \label{tab:inductiva}
+    \begin{tabularx}{\textwidth}{| Y | Y | Y | Y | Y | Y | Y |}
+        \hline
+        \textbf{$V_1$ (V)} & \textbf{$I_1$ (A)} & \textbf{$P_1$ (W)} & \textbf{$V_2$ (V)} & \textbf{$I_2$ (A)} & \textbf{$P_2$ (W)} & \textbf{$\eta_{med}$ [\%]} \\ \hline
+        & & & & & & \\ \hline
+    \end{tabularx}
+    \par\smallskip
+    \begin{tabularx}{\textwidth}{| Y | Y | Y | Y | Y |}
+        \hline
+        \textbf{$\cos\varphi_{nom}$} & \textbf{$\cos\varphi_{med} = P_2/(V_2I_2)$} & \textbf{$T_1$ ($^{\circ}\mathrm{C}$)} & \textbf{$R_{2c}$ ($\Omega$)} & \textbf{$T_2$ ($^{\circ}\mathrm{C}$)} \\ \hline
+        & & & & \\ \hline
+    \end{tabularx}
+\end{table}
+
+\subsection{Comparación de Resultados y Estimación de la Potencia Nominal}
+
+\begin{table}[htbp]
+    \centering
+    \caption{Comparación entre el rendimiento predeterminado y el medido.}
+    \label{tab:comparacion}
+    \begin{tabularx}{\textwidth}{| Y | Y | Y | Y | Y |}
+        \hline
+        \textbf{Caso} & \textbf{$\eta_{pred}$ [\%]} & \textbf{$\eta_{med}$ [\%]} & \textbf{Desviación [\%]} & \textbf{Causa probable} \\ \hline
+        Carga resistiva, $I_2 = 0{,}5I_{2n}$ & & & & \\ \hline
+        Carga resistiva, $I_2 = I_{2n}$ (plena carga) & & & & \\ \hline
+        Carga inductiva, $I_2 \approx I_2^{*}$ & & & & \\ \hline
+    \end{tabularx}
+\end{table}
+
+\begin{table}[htbp]
+    \centering
+    \caption{Estimación de la potencia nominal a partir del punto de rendimiento máximo y verificación de la igualdad de pérdidas.}
+    \label{tab:Sn}
+    \begin{tabularx}{\textwidth}{| X | c | c | c |}
+        \hline
+        \textbf{Magnitud} & \textbf{Símbolo} & \textbf{Valor} & \textbf{Unidad} \\ \hline
+        Tensión secundaria en el punto $I_2^{*}$ & $V_2^{*}$ & & V \\ \hline
+        Corriente de rendimiento máximo medida & $I_2^{*}$ & & A \\ \hline
+        Factor de potencia de la carga & $\cos\varphi$ & & --- \\ \hline
+        Potencia aparente estimada en el punto $I_2^{*}$ & $S^{*} = V_2^{*}I_2^{*}$ & & VA \\ \hline
+        Potencia nominal de placa & $S_n = V_{2n}I_{2n}$ & & VA \\ \hline
+        Relación entre ambas potencias & $S^{*}/S_n$ & & pu \\ \hline
+        Pérdidas en el hierro medidas & $P_{Fe}$ & & W \\ \hline
+        Pérdidas en el cobre medidas en $I_2^{*}$ & $I_2^{*2}R_{eq2}$ & & W \\ \hline
+    \end{tabularx}
+\end{table}
+
+
+\normalsize

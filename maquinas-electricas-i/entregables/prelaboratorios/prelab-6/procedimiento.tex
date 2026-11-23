@@ -1,0 +1,62 @@
+\section{Instrumentos y Equipos}
+
+\begin{itemize}
+    \item Transformador monofásico de prueba, con sus datos de placa ($V_{1n}$, $V_{2n}$, $I_{1n}$, $I_{2n}$, $S_n$, $f$) y con los parámetros del circuito equivalente determinados en el Prelaboratorio Nº 4.
+    \item Fuente de tensión alterna variable (\textbf{VARIAC}) y elemento de protección (\textit{breaker}) entre el tablero de alimentación y el primario.
+    \item Voltímetros de CA para el primario ($V_1$) y el secundario ($V_2$); amperímetros de CA para el primario ($I_1$) y el secundario ($I_2$).
+    \item Vatímetro monofásico para la medición de $P_1$ y $P_2$.
+    \item Resistencia variable (reóstato) o banco de cargas resistivas, con capacidad de disipar la potencia nominal, y bobina de reactancia calibrada para el punto de carga inductiva.
+    \item Instrumento de medición de resistencia en CC (puente de Wheatstone/Kelvin, micro-óhmetro o fuente de CC con voltímetro y amperímetro) para la lectura de la resistencia del devanado secundario en frío ($R_2$) y en caliente ($R_{2c}$).
+    \item Termómetro ambiental (0 a 100~$^{\circ}\mathrm{C}$), para medir la temperatura ambiente $T_1$ del laboratorio.
+    \item Cables de conexión y elementos de seguridad (guantes y gafas de seguridad).
+\end{itemize}
+
+\section{Procedimiento Experimental}
+
+La práctica dispone de \textbf{dos horas} para su realización. Toda Medición y todo resultado calculado deben reportarse con un número de cifras significativas en concordancia con la correspondiente incertidumbre, y expresarse con sus respectivas unidades conforme al \textbf{Sistema Internacional de Unidades}. Los datos de placa y los parámetros del circuito equivalente heredados del Prelaboratorio Nº 4 se registrarán previamente en la Tabla~\ref{tab:datos_preparacion}.
+
+\subsection{Parte A: Curva de Rendimiento para Carga Resistiva}
+
+\begin{enumerate}
+    \item Realizar el montaje según la Figura~\ref{fig:montaje}, conectando el primario del transformador al \textbf{VARIAC} y al \textit{breaker} del tablero de alimentación. Insertar el voltímetro, el amperímetro y el vatímetro en el primario, y el juego equivalente en el secundario junto con la carga resistiva variable.
+    \item Antes de energizar, solicitar autorización al profesor. Registrar la temperatura ambiente $T_1$ con el termómetro y medir la resistencia del devanado secundario en frío ($R_2(T_1)$), con el transformador desenergizado y a la misma temperatura ambiente, según la ecuación~\eqref{eq:resistencia_frio} de la sección~\ref{sec:resistencia}.
+    \item Energizar el circuito y ajustar el \textbf{VARIAC} hasta alcanzar la tensión nominal en el primario, $V_1 = V_{1n}$, y mantenerla \emph{estrictamente constante} durante todo el ensayo.
+    \item Con la carga en vacío ($I_2 = 0$), registrar $V_1$, $I_1$, $P_1$, $V_2$ e $I_2$; este punto sirve de comprobación del valor de $P_{Fe}$ obtenido en el ensayo de vacío.
+    \item Incrementar progresivamente la carga resistiva reduciendo la resistencia del reóstato hasta alcanzar al menos cinco puntos que incluyan la plena carga: 25\,\%, 50\,\%, 75\,\% y 100\,\% de $I_{2n}$, añadiendo 12,5\,\% y 37,5\,\% si se desea caracterizar mejor la zona de pendientes pronunciados cerca del origen.
+    \item En cada punto de carga, registrar los valores leídos de $V_1$, $I_1$, $P_1$, $V_2$, $I_2$ y $P_2$ (vatímetro en el secundario). Reajustar el \textbf{VARIAC} si $V_1$ se desvía de la tensión nominal.
+    \item Calcular para cada punto la potencia de salida $P_{salida} = V_2 I_2 \cos\varphi$ (con $\cos\varphi = 1$ en carga resistiva) y el rendimiento medido con la ecuación~\eqref{eq:rendimiento_eq}. Comparar estos valores con la curva predeterminada en la Tabla~\ref{tab:pred_resistiva}.
+    \item Graficar $\eta$ en función de $I_2$ (en porcentaje de $I_{2n}$), señalando en el gráfico la corriente experimental de máximo rendimiento $I_2^{*}$ y el valor teórico $I_2^{*} = \sqrt{P_{Fe}/R_{eq2}}$ de la ecuación~\eqref{eq:imax}.
+\end{enumerate}
+
+\subsection{Parte B: Determinación de la Temperatura de Ensayo por el Método de la Resistencia}
+
+Esta parte se ejecuta \emph{inmediatamente} al finalizar el punto de plena carga de la Parte~A, para medir la resistencia del devanado en caliente antes de que se enfríe, conforme a la norma COVENIN 3172-95 y la Guía de Práctica 4.
+
+\begin{enumerate}
+    \item Desenergizar de inmediato el circuito abriendo el breaker de alimentación, desconectar con rapidez la carga del secundario y conectar el instrumento de medición en CC a los bornes del secundario; registrar sin demora el valor de la resistencia en caliente como $R_{2c}$. Registrar además la temperatura ambiente $T_1$ al inicio y al final del ensayo, y promediarla.
+    \item Calcular la temperatura final del bobinado con el método de la resistencia, ecuación~\eqref{eq:resistencia}:
+    \begin{equation}
+        T_2 = \frac{R_{2c} - R_2(T_1)}{R_2(T_1)}\,(234{,}5 + T_1) + T_1
+    \end{equation}
+    \item Corregir la resistencia equivalente referida al secundario a la temperatura de operación $T_2$ mediante la ecuación~\eqref{eq:correccion}, obteniendo $R_{eq2,\,T_2}$.
+    \item Recalcular el rendimiento del punto de plena carga con la resistencia corregida, mediante $\eta = \dfrac{V_2 I_2 \cos\varphi}{V_2 I_2 \cos\varphi + P_{Fe} + I_2^2 R_{eq2,\,T_2}}$, y comparar con el valor obtenido con la resistencia en frío. Registrar ambos resultados en la Tabla~\ref{tab:temperatura}.
+    \item Repetir el procedimiento de medición de la temperatura para el punto de carga inductiva de la Parte~C, según lo indica la guía.
+\end{enumerate}
+
+\subsection{Parte C: Punto de Rendimiento para Carga Inductiva}
+
+\begin{enumerate}
+    \item Desenergizar el circuito y modificar la carga del secundario según la Figura~\ref{fig:montaje}, sustituyendo la carga resistiva por la combinación en serie de la resistencia variable y la bobina de reactancia calibrada, de modo que se obtenga el factor de potencia requerido (por ejemplo $\cos\varphi \approx 0{,}8$). Verificar la conexión de los vatímetros del primario y del secundario.
+    \item Solicitar autorización al profesor y energizar; ajustar el \textbf{VARIAC} hasta $V_1 = V_{1n}$ y mantenerla constante.
+    \item Variar la carga hasta alcanzar el punto de máximo rendimiento predeterminado para el $\cos\varphi$ elegido, es decir, hasta $I_2 \approx I_2^{*} = \sqrt{P_{Fe}/R_{eq2}}$. Registrar $V_1$, $I_1$, $P_1$, $V_2$, $I_2$ y $P_2$ en la Tabla~\ref{tab:inductiva}.
+    \item Determinar experimentalmente el factor de potencia de la carga como $\cos\varphi = P_2 / (V_2 I_2)$ y verificar que coincide con el valor nominal de la bobina; calcular el rendimiento con la ecuación~\eqref{eq:rendimiento_eq} y compararlo con la curva predeterminada de la Tabla~\ref{tab:pred_inductiva}.
+    \item Desenergizar inmediatamente y medir la resistencia del devanado secundario con el instrumento de CC para obtener la temperatura $T_2$ de este punto.
+\end{enumerate}
+
+\subsection{Conclusión sobre la Potencia Nominal}
+
+\begin{enumerate}
+    \item Con los valores medidos en el punto de rendimiento máximo, calcular la potencia aparente $S^{*} = V_2^{*} I_2^{*}$ según la ecuación~\eqref{eq:Sestrella} y compararla con la potencia nominal de placa $S_n = V_{2n} I_{2n}$ y con la curva predeterminada.
+    \item Verificar y justificar el punto de rendimiento máximo: comprobar experimentalmente que en $I_2^{*}$ las pérdidas en el hierro $P_{Fe}$ y las pérdidas en el cobre $I_2^{*2} R_{eq2}$ son prácticamente iguales, y discutir las posibles desviaciones atribuibles a la incertidumbre de los instrumentos y al error en la determinación de $T_2$.
+    \item Registrar el resultado en las Tablas~\ref{tab:comparacion} y~\ref{tab:Sn}.
+\end{enumerate}

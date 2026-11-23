@@ -1,0 +1,79 @@
+\section{Instrumentos y Equipos}
+
+\begin{itemize}
+    \item Transformador monofásico (misma unidad ensayada en la práctica anterior).
+    \item Fuente de tensión alterna variable (VARIAC).
+    \item Instrumentos de medición de CA: voltímetros, amperímetros y vatímetro.
+    \item Osciloscopio con puntas de tensión y corriente.
+    \item Carga resistiva variable.
+    \item Puente rectificador monofásico no controlado.
+    \item Cargas inductiva y capacitiva para el lado de corriente continua.
+    \item Cables de conexión.
+\end{itemize}
+
+\section{Procedimiento Experimental}
+
+\subsection{Parte A: Medición del Comportamiento Bajo Carga Lineal Resistiva}
+
+\begin{enumerate}
+    \item Realizar el montaje experimental según el diagrama de la Figura~\ref{fig:montaje_carga_lineal}, utilizando el mismo transformador monofásico cuyos parámetros del circuito equivalente fueron extraídos en la práctica previa.
+    \item Conectar el primario al Variac e insertar voltímetro, amperímetro y vatímetro en la entrada. Conectar la carga resistiva variable en el secundario junto con los instrumentos de medición de salida ($V_2$, $I_2$, $P_2$).
+    \item Conectar los canales Ch1 y Ch2 del osciloscopio para monitorear $v_2(t)$ e $i_2(t)$ (mediante punta de corriente o caída en shunt puramente resistivo).
+    \item Ajustar el Variac para establecer la tensión nominal en el primario $V_1 = V_{1n}$ y mantenerla estrictamente constante durante todo el ensayo.
+    \item Con la carga en vacío ($I_2 = 0$), registrar la tensión secundaria a circuito abierto $V_{2,sc}$.
+    \item Incrementar progresivamente la carga resistiva reduciendo la resistencia del reóstato en pasos uniformes de corriente ($0,25\,I_{2n}$, $0,50\,I_{2n}$, $0,75\,I_{2n}$, $1,00\,I_{2n}$).
+    \item En cada punto de carga, registrar las magnitudes eficazmente leídas ($V_1$, $I_1$, $P_1$, $V_2$, $I_2$, $P_2$).
+    \item Para cada punto, observar las formas de onda en el osciloscopio. Verificar la ausencia de desfase y distorsión en la corriente respecto a la tensión secundarias.
+    \item Comparar los valores experimentales medidos de $V_2(I_2)$ con la curva predeterminada analíticamente mediante la ecuación del circuito equivalente (Ecuación~4).
+\end{enumerate}
+
+\begin{figure}[htbp]
+    \centering
+    \begin{circuitikz}[scale=0.9, transform shape]
+        \draw (0,0) to[open, v=$V_1$] (0,3)
+              to[short, i=$I_1$] (1,3)
+              to[R=$W_1$] (2.5,3)
+              to[short] (3.5,3);
+        \draw (3.5,3) -- (3.5,2.5) to[L, l_=$N_1$] (3.5,0.5) -- (3.5,0);
+        \draw (4,2.7) -- (4,0.3);
+        \draw (4.2,2.7) -- (4.2,0.3);
+        \draw (4.7,3) -- (4.7,2.5) to[L, l=$N_2$] (4.7,0.5) -- (4.7,0);
+        \draw (4.7,3) to[short, i=$I_2$] (6,3)
+              to[R=$W_2$] (7.5,3)
+              to[vR=$R_L$] (7.5,0)
+              -- (4.7,0);
+        \draw (3.5,0) -- (0,0);
+        \draw (7.5,3) -- (8.4,3);
+        \draw (7.5,0) -- (8.4,0);
+        \draw (8.4,3) to[open, v^=$V_2$] (8.4,0);
+    \end{circuitikz}
+    \caption{Esquema de conexiones para la caracterización con carga lineal resistiva.}
+    \label{fig:montaje_carga_lineal}
+\end{figure}
+
+\subsection{Parte B: Medición del Comportamiento Bajo Carga No Lineal (Rectificador R-L)}
+
+\begin{enumerate}
+    \item Desenergizar el circuito y conectar el puente rectificador monofásico de diodos a los bornes del secundario del transformador.
+    \item Conectar en el lado de corriente continua del puente la carga inductiva R-L (bobina de choque en serie con resistencia disipativa).
+    \item Conectar los medidores de verdadero valor eficaz (True-RMS) y el vatímetro/analizador de calidad de energía en la salida de CA del transformador ($V_2$, $I_2$, $P_2$, $S_2$).
+    \item Conectar el osciloscopio: Canal 1 en la tensión secundaria $v_2(t)$ y Canal 2 en la corriente secundaria $i_2(t)$ mediante punta de corriente.
+    \item Energizar el circuito y ajustar el Variac hasta alcanzar la tensión nominal en el primario $V_1 = V_{1n}$.
+    \item Registrar los valores de potencia activa $P_2$ (W), potencia aparente $S_2$ (VA), corriente eficaz $I_{2,rms}$ y tensión eficaz $V_{2,rms}$.
+    \item Capturar la forma de onda de la corriente $i_2(t)$ y de la tensión $v_2(t)$ en el osciloscopio. Anotar la forma quasi-rectangular de la corriente secundaria producida por la conmutación de los diodos del puente.
+    \item Determinar el factor de potencia total $\text{FP} = P_2 / S_2$.
+\end{enumerate}
+
+\subsection{Parte C: Medición del Comportamiento Bajo Cargas No Lineales (Rectificador con Filtro Capacitivo R-C)}
+
+\begin{enumerate}
+    \item Desenergizar el circuito y modificar la salida del rectificador puente sustituyendo la carga R-L por la configuración R-C en paralelo ($C \approx 300\,\mu\mathrm{F}$ en paralelo con $R \approx 33\,\Omega$).
+    \item Verificar la correcta polaridad de conexión del condensador electrolítico respecto a la salida del puente rectificador.
+    \item Conectar las puntas del osciloscopio para capturar simultáneamente la tensión secundaria $v_2(t)$ y los picos de corriente $i_2(t)$.
+    \item Energizar lentamente el circuito con el Variac hasta alcanzar la tensión nominal de operación.
+    \item Medir y registrar la potencia activa $P_2$, potencia aparente $S_2$, corriente eficaz $I_{2,rms}$, tensión eficaz $V_{2,rms}$ y la corriente pico $I_{2,pico}$.
+    \item Guardar la captura del oscilograma mostrando los picos de corriente durante el intervalo de conducción del condensador y la consecuente distorsión por aplanamiento en las crestas de la tensión secundaria.
+    \item Calcular el factor de potencia total $\text{FP} = P_2 / S_2$ y la relación entre la corriente pico y la corriente eficaz ($I_{pico} / I_{rms}$).
+\end{enumerate}
+
+\newpage

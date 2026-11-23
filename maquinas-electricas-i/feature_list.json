@@ -153,7 +153,24 @@
         "Existe en entregables/prelaboratorios/prelab-5/",
         "Documento LaTeX compila sin errores"
       ],
-      "status": "pending"
+      "status": "done"
+    },
+    {
+      "id": 12,
+      "type": "prelaboratorio",
+      "name": "prelab_6",
+      "title": "Prelaboratorio 6 — Transformador Monofásico. Rendimiento",
+      "due": "2026-09-30",
+      "description": "Rendimiento de un transformador monofásico: separación de pérdidas en el hierro y en el cobre, predeterminación de la curva de rendimiento para carga resistiva e inductiva, condición de rendimiento máximo y determinación de la temperatura de ensayo por el método de la resistencia.",
+      "acceptance": [
+        "Existe en entregables/prelaboratorios/prelab-6/",
+        "Documento LaTeX compila sin errores",
+        "Portada incluida (UCV, Facultad, Escuela, Dpto Potencia)",
+        "Incluye introducción, marco teórico, procedimiento y tablas de mediciones",
+        "Predeterminación analítica de la curva de rendimiento para carga resistiva e inductiva",
+        "Referencia bibliográfica a COVENIN 3172-95, COVENIN 536-94 y ANSI/IEEE C57.12.91-2001 incluida"
+      ],
+      "status": "done"
     },
     {
       "id": 11,
@@ -166,6 +183,59 @@
         "Guía de estudio o simulacro resuelto en entregables/parciales/parcial-1/"
       ],
       "status": "pending"
+    },
+    {
+      "id": 13,
+      "type": "prelaboratorio",
+      "name": "prelab_7",
+      "title": "Prelaboratorio 7 — Transformador Monofásico en Paralelo",
+      "due": "2026-10-15",
+      "description": "Estudio de dos transformadores monofásicos en paralelo: condiciones de conexión (tensión, relación de transformación y polaridad), corriente circulatoria en vacío y bajo carga, repartición de carga entre unidades y verificación experimental conforme a COVENIN 3172-95, COVENIN 536-94 y ANSI/IEEE C57.12.91-2001.",
+      "acceptance": [
+        "Existe en entregables/prelaboratorios/prelab-7/",
+        "Documento LaTeX compila sin errores",
+        "Portada incluida (UCV, Facultad, Escuela, Dpto Potencia)",
+        "Incluye introducción, objetivos, marco teórico detallado, procedimiento experimental y tablas de mediciones",
+        "Deducción analítica rigurosa de corriente circulatoria y repartición de potencia",
+        "Diagramas CircuiTikZ de conexión en paralelo y circuito equivalente",
+        "Referencias a COVENIN 3172-95, COVENIN 536-94 y ANSI/IEEE C57.12.91-2001 incluidas"
+      ],
+      "status": "awaiting_review"
+    },
+    {
+      "id": 14,
+      "type": "informe",
+      "name": "informe_6",
+      "title": "Informe 6 — Transformador Monofásico. Rendimiento",
+      "due": "2026-10-10",
+      "description": "Elaboración completa del Informe 6: incorporación de datos de laboratorio, cálculos de resistencia, elevación de temperatura por método de la resistencia, análisis de rendimiento bajo carga resistiva e inductiva/motor, análisis físico-matemático y conclusiones finales.",
+      "acceptance": [
+        "Existe en entregables/informes/Informe6/",
+        "Documento LaTeX compila sin errores generando entregables/informes/Informe6/main.pdf",
+        "Resultados completos con tablas de mediciones experimentales, propagación de incertidumbres y cálculos de elevación de temperatura y rendimiento",
+        "Análisis de resultados riguroso abordando rendimiento, balance de potencias, factor de potencia y comportamiento térmico",
+        "Conclusiones redactadas en base a los hallazgos experimentales y normativos"
+      ],
+      "status": "awaiting_review"
+    },
+    {
+      "id": 15,
+      "type": "prelaboratorio",
+      "name": "prelab_8",
+      "title": "Prelaboratorio 8 — Transformadores Trifásicos",
+      "due": "2026-10-20",
+      "description": "Estudio de bancos de transformación trifásicos conformados por unidades monofásicas en conexión Estrella-Estrella (Y-Y): influencia del neutro y devanado terciario en delta en formas de onda bajo cargas lineales y no lineales (rectificador trifásico y monofásico con carga RL), fenómenos de tercer armónico y oscilación de neutro, esquemas CircuiTikZ y tablas de mediciones.",
+      "acceptance": [
+        "Existe en entregables/prelaboratorios/prelab-8/",
+        "Documento LaTeX compila sin errores generando entregables/prelaboratorios/prelab-8/main.pdf",
+        "Portada incluida (UCV, Facultad, Escuela, Dpto Potencia)",
+        "Incluye introducción, objetivos, marco teórico detallado, procedimiento experimental y tablas de mediciones",
+        "Análisis físico-matemático riguroso de la corriente de excitación, 3er armónico, desplazamiento de neutro, delta terciario y cargas no lineales",
+        "Esquemas CircuiTikZ de alta fidelidad para cada ensayo experimental (vacío con/sin neutro, carga trifásica, carga monofásica con/sin delta terciario, cargas no lineales con rectificador)",
+        "Tablas de mediciones y puntos de osciloscopio completos para llenado en laboratorio",
+        "Referencias a COVENIN 3172-95, COVENIN 536-94, ANSI/IEEE C57.12.91-2001, Ras, MIT Staff y Chapman"
+      ],
+      "status": "awaiting_review"
     }
   ]
 }

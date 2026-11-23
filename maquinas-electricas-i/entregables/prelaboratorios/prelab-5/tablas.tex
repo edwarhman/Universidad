@@ -1,0 +1,89 @@
+\section{Tablas de Mediciones y Registro de Datos}
+
+A continuación se estructuran las tablas para la recolección de los datos experimentales durante la ejecución de la práctica, así como para la comparación con los valores predeterminados teóricamente.
+
+\begin{table}[H]
+    \centering
+    \caption{Datos de preparación: características físicas y eléctricas de la unidad y parámetros del circuito equivalente obtenidos en el Prelaboratorio Nº 4.}
+    \label{tab:preparacion}
+    \begin{tabularx}{\textwidth}{| X | Y | Y |}
+        \hline
+        \textbf{Parámetro} & \textbf{Valor} & \textbf{Unidad} \\ \hline
+        Tensión nominal del primario $V_{1n}$ & & \\ \hline
+        Tensión nominal del secundario $V_{2n}$ & & \\ \hline
+        Corriente nominal del secundario $I_{2n}$ & & \\ \hline
+        Potencia nominal $S_n$ & & \\ \hline
+        Relación de transformación $a$ & & \\ \hline
+        Resistencia equivalente referida al secundario $R_{eq2}$ & & \\ \hline
+        Reactancia equivalente referida al secundario $X_{eq2}$ & & \\ \hline
+        Tensión secundaria en vacío $V_{2,sc}$ & & \\ \hline
+    \end{tabularx}
+\end{table}
+
+\begin{table}[H]
+    \centering
+    \caption{Predeterminación teórica de la curva $V_2 = f(I_2)$ para carga resistiva ($V_1 = V_{1n} = \text{constante}$).}
+    \label{tab:predeterminacion}
+    \begin{tabularx}{\textwidth}{| c | Y | Y | Y | Y |}
+        \hline
+        \textbf{\% Carga} & \textbf{$I_2$ (A)} & \textbf{$I_2 R_{eq2}$ (V)} & \textbf{$I_2 X_{eq2}$ (V)} & \textbf{$V_2$ calculada (V)} \\ \hline
+        $0\%$ (Vacío) & & & & \\ \hline
+        $25\%$ & & & & \\ \hline
+        $50\%$ & & & & \\ \hline
+        $75\%$ & & & & \\ \hline
+        $100\%$ (Nominal) & & & & \\ \hline
+    \end{tabularx}
+\end{table}
+
+\begin{table}[H]
+    \centering
+    \caption{Registro experimental con carga lineal resistiva ($V_1 = V_{1n} = \text{constante}$).}
+    \label{tab:medicion_lineal}
+    \begin{tabularx}{\textwidth}{| c | Y | Y | Y | Y | Y | Y |}
+        \hline
+        \textbf{Estado} & \textbf{$V_1$ (V)} & \textbf{$I_1$ (A)} & \textbf{$P_1$ (W)} & \textbf{$V_2$ (V)} & \textbf{$I_2$ (A)} & \textbf{$P_2$ (W)} \\ \hline
+        Vacío ($I_2=0$) & & & & & & \\ \hline
+        Paso 1 & & & & & & \\ \hline
+        Paso 2 & & & & & & \\ \hline
+        Paso 3 & & & & & & \\ \hline
+        Plena Carga & & & & & & \\ \hline
+    \end{tabularx}
+\end{table}
+
+\begin{table}[H]
+    \centering
+    \caption{Registro experimental con carga no lineal rectificada (Puente de onda completa con carga R-L).}
+    \label{tab:medicion_rect_rl}
+    \begin{tabularx}{\textwidth}{| Y | Y | Y | Y | Y | Y | Y |}
+        \hline
+        \textbf{$V_{1,rms}$ (V)} & \textbf{$I_{1,rms}$ (A)} & \textbf{$P_{1}$ (W)} & \textbf{$V_{2,rms}$ (V)} & \textbf{$I_{2,rms}$ (A)} & \textbf{$P_{2}$ (W)} & \textbf{$S_{2}$ (VA)} \\ \hline
+        & & & & & & \\ \hline
+    \end{tabularx}
+    \bigskip
+
+    \begin{tabularx}{\textwidth}{| Y | Y | Y | Y |}
+        \hline
+        \textbf{$\text{FP}_2 = P_2 / S_2$} & \textbf{Forma de onda $i_2(t)$} & \textbf{Forma de onda $v_2(t)$} & \textbf{Observaciones} \\ \hline
+        & Quasi-rectangular & Senoidal suave & Conmutación de diodos \\ \hline
+    \end{tabularx}
+\end{table}
+
+\begin{table}[H]
+    \centering
+    \caption{Registro experimental con carga no lineal rectificada R-C ($C \approx 300\,\mu\mathrm{F} \parallel R \approx 33\,\Omega$).}
+    \label{tab:medicion_rect_rc}
+    \begin{tabularx}{\textwidth}{| Y | Y | Y | Y | Y | Y | Y |}
+        \hline
+        \textbf{$V_{1,rms}$ (V)} & \textbf{$I_{1,rms}$ (A)} & \textbf{$P_{1}$ (W)} & \textbf{$V_{2,rms}$ (V)} & \textbf{$I_{2,rms}$ (A)} & \textbf{$P_{2}$ (W)} & \textbf{$S_{2}$ (VA)} \\ \hline
+        & & & & & & \\ \hline
+    \end{tabularx}
+    \bigskip
+
+    \begin{tabularx}{\textwidth}{| Y | Y | Y | Y |}
+        \hline
+        \textbf{$\text{FP}_2 = P_2 / S_2$} & \textbf{$I_{2,pico}$ (A)} & \textbf{Factor de Cresta $I_p/I_{rms}$} & \textbf{Observaciones} \\ \hline
+        & & & Conducción por pulsos \\ \hline
+    \end{tabularx}
+\end{table}
+
+\newpage
