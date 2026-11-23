@@ -10,4 +10,8 @@
 2026-06-09 | plantas-y-subestaciones | tarea_2: Registrar feature y crear directorio de entregable | pending
 2026-06-20 | sistema-de-potencia | tarea_transformacion: Relaciones de transformación y redes de secuencia en LaTeX | awaiting_review
 2026-06-20 | maquinas-electricas-i | informe_3: registrar feature, agregar mediciones reales y figuras a resultados, e incluir anexos | awaiting_review
+2026-08-30 | maquinas-electricas-i | prelab_5: implementación modular LaTeX de Prelaboratorio 5 y compilación verificada | done
+2026-09-25 | maquinas-electricas-i | prelab_6: Transformador Monofásico. Rendimiento, compilación LaTeX y verificación | done
+2026-10-01 | maquinas-electricas-i | prelab_7: Transformador Monofásico en Paralelo, compilación LaTeX (23 páginas) y verificación | done
+
 

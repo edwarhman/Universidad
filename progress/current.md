@@ -1,28 +1,23 @@
 # Sesión actual
 
 ## Proyecto:
-- `lineas-de-transmision`
+- lineas-de-transmision
 
 ## Feature:
-- **tarea_distancias_seguridad** — Tarea — Distancias de seguridad
+- tarea_topografia_rutas_plano_18
 
 ## Inicio:
-- 2026-06-20
+- 2026-10-10
 
 ## Plan:
-1. Cambiar estado de `tarea_distancias_seguridad` a `in_progress` en `lineas-de-transmision/feature_list.json`. ✅
-2. Crear un documento de cálculo (LibreOffice Calc) con la tabla de valores de K proporcionada y fórmulas de distancias de seguridad.
-3. Crear documento LaTeX para la solución de la tarea en `entregables/tareas/distancias-seguridad/`.
-4. Compilar y verificar el entregable.
+1. Extraer los datos de cotas y distancias del Plano 18.
+2. Generar spreadsheet en formato ODS en `lineas-de-transmision/entregables/tareas/topografia-rutas/plano-18/`.
+3. Validar consistencia de progresivas con `./init.sh`.
 
 ## Estado
 
-- [x] Feature en progreso en feature_list.json
-- [ ] Documento de cálculo generado
-- [ ] Solución en LaTeX estructurada
-- [ ] Compilación exitosa
+- [x] Awaiting review
 
 ## Notas
 
-- Estado actual: in_progress
-- Directorio de la entrega: `lineas-de-transmision/entregables/tareas/distancias-seguridad/`
+- Generada la hoja ODS con 23 estaciones completas verificadas (POT-432 al POT-452, PI-15, PI-16).

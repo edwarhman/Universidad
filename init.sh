@@ -5,6 +5,7 @@
 # tarea como `done`. Si falla, la sesión no debe avanzar.
 
 set -u
+cd "$(dirname "${BASH_SOURCE[0]}")"
 RED='\033[0;31m'
 GREEN='\033[0;32m'
 YELLOW='\033[0;33m'
