@@ -22,3 +22,7 @@ __pycache__/
 *.pyc
 .~lock.*#
 
+# Large files (>100MB GitHub limit)
+sistema-de-potencia/recursos/pdf-gomez-exposito-2003-sistemas-electricos-de-potencia_compress.pdf
+
+
