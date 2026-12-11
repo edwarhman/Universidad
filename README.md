@@ -21,6 +21,17 @@ Repositorio central para materias, proyectos, tareas, informes, prelaboratorios 
 - **Seguimiento:** cada materia/proyecto tiene `feature_list.json` (`pending`, `in_progress`, `awaiting_review`, `done`, `blocked`) y se trabaja **una feature a la vez**.
 - **LaTeX:** usar las bases en `plantillas/` para mantener el formato estándar UCV.
 
+## Recursos pesados (Google Drive + `rclone`)
+
+Los libros y PDFs dentro de `**/recursos/` están excluidos de Git y se sincronizan aparte con Google Drive mediante [scripts/sync-recursos.sh](scripts/sync-recursos.sh):
+
+```bash
+./scripts/sync-recursos.sh status   # Verificar configuración de rclone
+./scripts/sync-recursos.sh push     # Subir recursos/ locales -> Google Drive
+./scripts/sync-recursos.sh pull     # Descargar recursos/ desde Google Drive
+./scripts/sync-recursos.sh check    # Comparar local vs Google Drive
+```
+
 ## Verificación
 
 Ejecutar `./init.sh` para validar el entorno y todos los `feature_list.json`.
