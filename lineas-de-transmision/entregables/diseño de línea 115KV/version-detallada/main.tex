@@ -1,0 +1,475 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-tabla]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{geometry}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage{float}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,patterns,calc}
+\usepackage{hyperref}
+
+\geometry{margin=2.5cm}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue!60!black,
+    urlcolor=blue!60!black
+}
+
+\title{\textbf{Diseño Térmico y Mecánico de Línea de Transmisión de 115\,kV}\\
+\large Conductor ACAR 500\,MCM (12/7) --- Zona de Maiquetía}
+\author{Emerson Warhman\\Líneas de Transmisión}
+\date{6 de diciembre de 2026}
+
+\begin{document}
+
+\maketitle
+\vspace{-0.8cm}
+
+% ============================================================================
+\section{Planteamiento del Problema}
+% ============================================================================
+
+Se requiere realizar el diseño térmico y mecánico de una línea aérea de transmisión trifásica de $115\,\text{kV}$ ubicada en la zona de \textbf{Maiquetía}, con una vida útil de $30\,\text{años}$, empleando conductor \textbf{ACAR 500\,MCM (12/7)}, potencia nominal de $80\,\text{MVA}$ y potencia de emergencia de $100\,\text{MVA}$, bajo los criterios de la norma \textbf{CADAFE NL-AV} (115\,kV y 230\,kV).
+
+Se pide:
+\begin{enumerate}
+    \item Determinar la \textbf{máxima temperatura de operación} del conductor con base en la norma CADAFE de $115\,\text{kV}$ y $230\,\text{kV}$ (Sección~VI.1.3.3, págs.~VI.5, VI.6 y VI.7).
+    \item Con la información anterior, determinar la \textbf{máxima flecha del conductor} para un vano ficticio de $350\,\text{m}$.
+    \item Elaborar una \textbf{tabla de tensiones y flechas} desde $100\,\text{m}$ hasta $350\,\text{m}$, con incrementos de $50\,\text{m}$ en $50\,\text{m}$.
+    \item Determinar la \textbf{altura efectiva de los soportes extremos} al vano de $350\,\text{m}$ sobre terreno plano, considerando dos casos de cruce en el punto~$A$ (centro del vano):
+    \begin{itemize}
+        \item \textbf{Parte 1:} Cruce con una carretera.
+        \item \textbf{Parte 2:} Cruce con una línea de $34{,}5\,\text{kV}$ de $5\,\text{m}$ de altura.
+    \end{itemize}
+\end{enumerate}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[xscale=0.85, yscale=0.68]
+    \draw[thick] (-5.5,0) -- (5.5,0);
+    \fill[pattern=north east lines, pattern color=gray!60] (-5.5,-0.25) rectangle (5.5,0);
+    % Punto A (cruce)
+    \fill[gray!45] (-0.9,-0.02) rectangle (0.9,0.08);
+    \draw[thick, orange!80!black] (-0.35,0) -- (-0.35,0.85) (-0.65,0.85) -- (-0.05,0.85);
+    \fill[orange!80!black] (-0.55,0.85) circle (1.3pt) (-0.35,0.85) circle (1.3pt) (-0.15,0.85) circle (1.3pt);
+    \node[below, font=\footnotesize, align=center] at (0,-0.28) {Punto $A$ (centro del vano)\\Carretera / Línea $34{,}5\,\text{kV}$ ($h = 5\,\text{m}$)};
+    % Torres extremas
+    \draw[very thick] (-4.5,0) -- (-4.5,3.4);
+    \draw[very thick] (4.5,0) -- (4.5,3.4);
+    \draw[thick] (-4.8,3.4) -- (-4.2,3.4) (4.2,3.4) -- (4.8,3.4);
+    \node[above right, font=\footnotesize] at (-4.45,0.1) {Soporte 1};
+    \node[above left, font=\footnotesize] at (4.45,0.1) {Soporte 2};
+    % Linea horizontal y catenaria
+    \draw[dashed, gray] (-4.5,3.4) -- (4.5,3.4);
+    \draw[thick, blue!70!black] (-4.5,3.4) parabola bend (0,1.55) (4.5,3.4);
+    \node[below, blue!70!black, font=\scriptsize, fill=white, inner sep=1pt] at (2.4,1.95) {ACAR 500\,MCM --- $115\,\text{kV}$};
+    % Cotas
+    \draw[{Latex}-{Latex}, thin] (-4.5,4.1) -- (4.5,4.1) node[midway, fill=white, font=\footnotesize] {Vano $a = 350\,\text{m}$ (terreno plano)};
+    \draw[{Latex}-{Latex}, red!75!black] (0,3.4) -- (0,1.55) node[midway, right, font=\footnotesize] {$f_{\text{máx}}$};
+    \draw[{Latex}-{Latex}, green!50!black] (0.65,1.55) -- (0.65,0.08) node[midway, right, font=\footnotesize] {$D_{\text{mín}}$};
+    \draw[{Latex}-{Latex}, thick] (-5.1,0) -- (-5.1,3.4) node[midway, left, font=\footnotesize, align=right] {$h_{\text{efec}}$};
+\end{tikzpicture}
+\caption{Esquema representativo del vano de $350\,\text{m}$ en terreno plano y del cruce en el punto~$A$.}
+\label{fig:planteamiento}
+\end{figure}
+
+% ============================================================================
+\section{Desarrollo y Cálculos}
+% ============================================================================
+
+\subsection{Determinación de la Máxima Temperatura de Operación del Conductor}
+
+\subsubsection{Condiciones Eléctricas y del Conductor}
+
+El conductor asignado corresponde al \textbf{ACAR 500\,MCM (12/7)} (12 hilos de aluminio 1350-H19 y 7 hilos de aleación de aluminio 6201-T81). Sus parámetros eléctricos, térmicos y mecánicos se resumen en la Tabla~\ref{tab:conductor}.
+
+\begin{table}[H]
+\centering
+\caption{Parámetros eléctricos y mecánicos del conductor ACAR 500\,MCM (12/7).}
+\label{tab:conductor}
+\begin{tabular}{lcc}
+\toprule
+\textbf{Parámetro} & \textbf{Valor} & \textbf{Unidad} \\
+\midrule
+Tensión nominal de la línea ($V_L$) & $115$ & $\text{kV}$ \\
+Potencia aparente nominal ($S_{\text{nom}}$) & $80$ & $\text{MVA}$ \\
+Potencia aparente de emergencia ($S_{\text{emerg}}$) & $100$ & $\text{MVA}$ \\
+Diámetro exterior ($D$) & $20{,}6$ ($0{,}0206$) & $\text{mm}$ ($\text{m}$) \\
+Sección transversal total ($A$) & $253{,}0$ & $\text{mm}^2$ \\
+Peso unitario ($w_0$) & $0{,}698$ & $\text{kg/m}$ \\
+Módulo de elasticidad final ($E$) & $6\,350$ & $\text{kg/mm}^2$ \\
+Coeficiente de dilatación lineal ($\alpha_{\text{dil}}$) & $23{,}0 \times 10^{-6}$ & $^\circ\text{C}^{-1}$ \\
+Carga de rotura nominal ($T_r$) & $5\,344$ & $\text{kg}$ \\
+Resistencia eléctrica a $20\,^\circ\text{C}$ ($R_{20}$) & $0{,}12061 \times 10^{-3}$ & $\Omega/\text{m}$ \\
+Coeficiente de temperatura de la resistencia ($\alpha_R$) & $0{,}00347$ & $^\circ\text{C}^{-1}$ \\
+Emisividad superficial ($\varepsilon$) & $0{,}5$ & --- \\
+Coeficiente de absorción solar ($\alpha_s$) & $0{,}5$ & --- \\
+Radiación solar incidente ($Q_e$) & $1\,000$ & $\text{W/m}^2$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsubsection{Condiciones Climáticas (Maiquetía)}
+
+De acuerdo con el Boletín Meteorológico de las Fuerzas Armadas para la estación de \textbf{Maiquetía}, se adoptan las variables climáticas de la Tabla~\ref{tab:clima}.
+
+\begin{table}[H]
+\centering
+\caption{Datos climáticos de la estación Maiquetía.}
+\label{tab:clima}
+\begin{tabular}{lcc}
+\toprule
+\textbf{Variable climática} & \textbf{Valor} & \textbf{Unidad} \\
+\midrule
+Temperatura ambiental media media ($T_{\text{mm}}$) & $25{,}1$ & $^\circ\text{C}$ \\
+Temperatura ambiental media máxima ($T_{\text{m\,máx}}$) & $30{,}0$ & $^\circ\text{C}$ \\
+Temperatura ambiental mínima media ($T_{\text{m\,mín}}$) & $22{,}4$ & $^\circ\text{C}$ \\
+Temperatura ambiental máxima absoluta ($T_{\text{máx\,abs}}$) & $34{,}0$ & $^\circ\text{C}$ \\
+Temperatura ambiental mínima absoluta ($T_{\text{mín\,abs}}$) & $17{,}9$ & $^\circ\text{C}$ \\
+Velocidad media del viento ($V_{\text{med}}$) & $1{,}222$ ($4{,}40$) & $\text{m/s}$ ($\text{km/h}$) \\
+Velocidad máxima del viento ($V_{\text{máx}}$) & $13{,}0$ ($46{,}8$) & $\text{m/s}$ ($\text{km/h}$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsubsection{Criterio Normativo (CADAFE NL-AV, VI.1.3.3, págs. VI.5--VI.7)}
+
+La Sección~\textbf{VI.1.3.3} (\emph{Condiciones para efectuar la localización de estructuras}, págs.~VI.6 y VI.7) establece que la localización de estructuras se realizará con base en la \textbf{mayor temperatura del conductor} obtenida al comparar dos condiciones:
+
+\begin{enumerate}
+    \item[\textbf{a)}] \textbf{Condición de potencia nominal ($80\,\text{MVA}$):}
+    \begin{itemize}
+        \item Temperatura ambiental media máxima: $T_a = 30{,}0\,^\circ\text{C}$.
+        \item Velocidad del viento: $V_w = 2{,}194\,\text{km/h} = 0{,}60944\,\text{m/s}$.
+    \end{itemize}
+    \item[\textbf{b)}] \textbf{Condición de potencia de emergencia ($100\,\text{MVA}$):}
+    \begin{itemize}
+        \item Temperatura ambiental media media: $T_a = 25{,}1\,^\circ\text{C}$.
+        \item Velocidad del viento: $V_w = 3{,}291\,\text{km/h} = 0{,}91417\,\text{m/s}$.
+    \end{itemize}
+\end{enumerate}
+
+En ambos casos se considera viento perpendicular al conductor, $\varepsilon = 0{,}5$ y $\alpha_s = 0{,}5$ (CADAFE VI.1.2).
+
+\subsubsection{Corrientes Requeridas por Fase}
+
+Para una línea trifásica de $V_L = 115\,\text{kV}$ con un conductor por fase, la corriente de operación requerida en cada régimen se calcula como:
+\begin{equation}
+    I = \frac{S}{\sqrt{3}\,V_L}
+\end{equation}
+
+\begin{align}
+    I_{\text{nom}} &= \frac{80 \times 10^6}{\sqrt{3}\,(115 \times 10^3)} = 401{,}635\,\text{A} \\
+    I_{\text{emerg}} &= \frac{100 \times 10^6}{\sqrt{3}\,(115 \times 10^3)} = 502{,}044\,\text{A}
+\end{align}
+
+\subsubsection{Ecuación de Balance Térmico en Régimen Permanente}
+
+En estado estacionario, el calor generado por efecto Joule más la ganancia por radiación solar iguala a las pérdidas por convección forzada y radiación térmica:
+\begin{equation}
+    I^2 R(T_c) + Q_s = Q_c + Q_r \quad \Longrightarrow \quad I = \sqrt{\frac{Q_c + Q_r - Q_s}{R(T_c)}}
+    \label{eq:balance_termico}
+\end{equation}
+
+donde cada término (en $\text{W/m}$) se evalúa mediante:
+\begin{align}
+    R(T_c) &= R_{20}\bigl[1 + \alpha_R (T_c - 20)\bigr] \\
+    Q_s &= Q_e\,\alpha_s\,D = 1\,000 \times 0{,}5 \times 0{,}0206 = 10{,}300\,\text{W/m} \\
+    Q_r &= \pi\,\varepsilon\,\sigma\,D\,\bigl[(T_c + 273{,}15)^4 - (T_a + 273{,}15)^4\bigr] \\
+    Q_c &= 9{,}92\,\sqrt{V_w\,D}\,(T_c - T_a)
+\end{align}
+siendo $\sigma = 5{,}6704 \times 10^{-8}\,\text{W/(m}^2\cdot\text{K}^4)$ la constante de Stefan--Boltzmann.
+
+\subsubsection{Resultados y Selección de la Temperatura Máxima}
+
+Resolviendo la ecuación~\eqref{eq:balance_termico} para $T_c$ en las condiciones \textbf{a)} y \textbf{b)}, se obtienen los resultados de la Tabla~\ref{tab:termico}.
+
+\begin{table}[H]
+\centering
+\caption{Balance térmico del conductor ACAR 500\,MCM (12/7) según CADAFE VI.1.3.3.}
+\label{tab:termico}
+\small
+\begin{tabular}{lcc}
+\toprule
+\textbf{Parámetro} & \textbf{Condición a) Nominal} & \textbf{Condición b) Emergencia} \\
+\midrule
+Potencia aparente ($S$) & $80\,\text{MVA}$ & $100\,\text{MVA}$ \\
+Corriente requerida ($I_{\text{req}}$) & $401{,}635\,\text{A}$ & $502{,}044\,\text{A}$ \\
+Temperatura ambiente ($T_a$) & $30{,}0\,^\circ\text{C}$ & $25{,}1\,^\circ\text{C}$ \\
+Velocidad del viento ($V_w$) & $0{,}60944\,\text{m/s}$ & $0{,}91417\,\text{m/s}$ \\
+\midrule
+Resistencia $R(T_c)$ & $1{,}3484 \times 10^{-4}\,\Omega/\text{m}$ & $1{,}3442 \times 10^{-4}\,\Omega/\text{m}$ \\
+Ganancia solar ($Q_s$) & $10{,}300\,\text{W/m}$ & $10{,}300\,\text{W/m}$ \\
+Pérdida por radiación ($Q_r$) & $5{,}521\,\text{W/m}$ & $6{,}244\,\text{W/m}$ \\
+Pérdida por convección ($Q_c$) & $26{,}676\,\text{W/m}$ & $37{,}981\,\text{W/m}$ \\
+Ampacidad resultante ($I$) & $402{,}986\,\text{A}$ & $502{,}372\,\text{A}$ \\
+\midrule
+$T_c$ exacta de equilibrio & $53{,}89\,^\circ\text{C}$ & $52{,}97\,^\circ\text{C}$ \\
+\textbf{$T_c$ adoptada (entero superior)} & $\mathbf{54\,^\circ\text{C}}$ & $\mathbf{53\,^\circ\text{C}}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Al comparar ambas condiciones ($54\,^\circ\text{C} > 53\,^\circ\text{C}$), la condición \textbf{a) potencia nominal} resulta más exigente térmicamente. Asimismo, se verifica el cumplimiento del criterio CADAFE VI.1.3.1 ($T_c \ll 100\,^\circ\text{C}$). Por lo tanto, la \textbf{máxima temperatura de operación del conductor} para la localización de estructuras es:
+\begin{equation}
+    \boxed{T_{c,\text{máx}} = 54\,^\circ\text{C}}
+\end{equation}
+
+\subsection{Determinación de la Máxima Flecha para un Vano Ficticio de 350\,m}
+
+\subsubsection{Hipótesis de Tensado y Presión de Viento (CADAFE NL-AV, VI.7)}
+
+Según la Sección~\textbf{VI.7.2.3} (págs.~VI.52--VI.53) de la norma CADAFE NL-AV para conductores ACAR, las tensiones unitarias admisibles se obtienen ponderando los límites del aluminio 1350 y la aleación 6201 según la relación de secciones (12/7):
+\begin{equation}
+    \sigma_{\text{ACAR}} = \frac{12\,\sigma_{\text{Al\,1350}} + 7\,\sigma_{\text{Al\,6201}}}{12 + 7}
+\end{equation}
+
+Aplicando las áreas y la carga de rotura $T_r = 5\,344\,\text{kg}$ ($A = 253\,\text{mm}^2$), se obtienen los límites mecánicos de la Tabla~\ref{tab:hipotesis}.
+
+\begin{table}[H]
+\centering
+\caption{Hipótesis de tensado CADAFE para el conductor ACAR 500\,MCM (12/7).}
+\label{tab:hipotesis}
+\small
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{ccp{5.4cm}ccc}
+\toprule
+\textbf{Hip.} & \textbf{Condición} & \textbf{Descripción} & $\sigma_{\text{lím}}$ ($\text{kg/mm}^2$) & $T_{\text{lím}}$ ($\text{kg}$) & \textbf{\% C.R.} \\
+\midrule
+1 & Inicial & Tensión máxima: $T_{\text{mín}} = 17{,}9\,^\circ\text{C}$, viento máximo & --- & $2\,672{,}00$ & $50{,}00\%$ \\
+2 & Inicial & Viento nulo, $T_{\text{mm}} = 25{,}1\,^\circ\text{C}$ & $4{,}73$ & $1\,196{,}69$ & $22{,}39\%$ \\
+3 & Final & EDS: viento nulo, $T_{\text{mm}} = 25{,}1\,^\circ\text{C}$ & $3{,}94$ & $996{,}82$ & $18{,}65\%$ \\
+4 & Final & Viento nulo, $T_{\text{mín}} = 17{,}9\,^\circ\text{C}$ & $4{,}42$ & $1\,118{,}26$ & $20{,}93\%$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+En cuanto a la presión de viento, la Sección~\textbf{VI.7.4.2} (pág.~VI.60) establece:
+\begin{equation}
+    P_v = 0{,}00472\,V_{\text{máx}}^2 = 0{,}00472 \times (46{,}8\,\text{km/h})^2 = 10{,}34\,\text{kg/m}^2
+\end{equation}
+No obstante, la misma norma especifica que \textbf{la presión de viento no deberá ser menor de $30\,\text{kg/m}^2$}. Por consiguiente, se adopta $P_v = 30\,\text{kg/m}^2$, resultando una carga de viento unitaria y un peso resultante de:
+\begin{align}
+    p_v &= P_v \cdot D = 30 \times 0{,}0206 = 0{,}6180\,\text{kg/m} \\
+    w_v &= \sqrt{w_0^2 + p_v^2} = \sqrt{0{,}698^2 + 0{,}6180^2} = 0{,}9323\,\text{kg/m}
+\end{align}
+
+\subsubsection{Ecuación de Cambio de Estado, Efecto Creep e Hipótesis Determinante}
+
+Para trasladar las tensiones de un estado inicial $(T_1, w_1, t_1)$ a cualquier estado final $(T_2, w_2, t_2)$ en un vano ficticio $a$, se emplea la ecuación cúbica de cambio de estado:
+\begin{equation}
+    T_2^3 + T_2^2 \left[ \frac{E\,A\,w_1^2\,a^2}{24\,T_1^2} - T_1 + E\,A\,\alpha_{\text{dil}}(t_2 - t_1) \right] - \frac{E\,A\,w_2^2\,a^2}{24} = 0
+    \label{eq:cambio_estado}
+\end{equation}
+
+Para acoplar las hipótesis de condición \textbf{inicial} (H1 y H2) con las de condición \textbf{final} (H3 y H4), se incorpora el efecto \emph{creep} (fluencia lenta) para una vida útil de $30\,\text{años}$ ($t = 262\,800\,\text{h}$) bajo el esfuerzo EDS ($\sigma = 3{,}94\,\text{kg/mm}^2 = 38{,}64\,\text{N/mm}^2$) a $T = 25{,}1\,^\circ\text{C}$, mediante la expresión de CIGRÉ para conductores ACAR ($A_{\text{EC}} = 160\,\text{mm}^2$, $A_T = 253\,\text{mm}^2$):
+\begin{align}
+    \varepsilon_{\text{creep}} &= \left(0{,}0003 + 0{,}0021\,\frac{A_{\text{EC}}}{A_T}\right)\,T^{1{,}4}\,\sigma^{1{,}3}\,t^{0{,}16} \times 10^{-6} = 1{,}263 \times 10^{-4}\;(0{,}01263\%) \\
+    \Delta t_{\text{creep}} &= \frac{\varepsilon_{\text{creep}}}{\alpha_{\text{dil}}} = \frac{1{,}263 \times 10^{-4}}{23{,}0 \times 10^{-6}} = \mathbf{5{,}49\,^\circ\text{C}}
+\end{align}
+
+Al pasar de un estado inicial a uno final en~\eqref{eq:cambio_estado}, se suma $+\Delta t_{\text{creep}}$ a la temperatura destino; al pasar de un estado final a uno inicial, se resta $-\Delta t_{\text{creep}}$.
+
+Para identificar la \textbf{hipótesis determinante} en el vano ficticio $a = 350\,\text{m}$, se sigue el procedimiento de tanteo y verificación sobre las cuatro hipótesis (H1, H2, H3 y H4):
+\begin{enumerate}
+    \item Se supone una de las hipótesis como estado inicial $(T_1, w_1, t_1)$, fijando $T_1$ igual a su tensión límite admisible (Tabla~\ref{tab:hipotesis}).
+    \item Mediante la ecuación de cambio de estado~\eqref{eq:cambio_estado} (aplicando $\pm\Delta t_{\text{creep}}$ al cambiar entre condición inicial y final), se calculan las tensiones resultantes en las otras tres hipótesis.
+    \item La hipótesis determinante es la única que garantiza que las tensiones obtenidas en \textbf{todas} las hipótesis sean menores o iguales a sus respectivos límites admisibles.
+\end{enumerate}
+
+La Tabla~\ref{tab:verif_gob} muestra los resultados de evaluar cada hipótesis candidata para $a = 350\,\text{m}$.
+
+\begin{table}[H]
+\centering
+\caption{Verificación unificada de la hipótesis determinante para $a = 350\,\text{m}$ con $\Delta t_{\text{creep}} = 5{,}49\,^\circ\text{C}$ (tensiones en $\text{kg}$).}
+\label{tab:verif_gob}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lccccc}
+\toprule
+\textbf{Hipótesis} & \textbf{H1 (Ini.)} & \textbf{H2 (Ini.)} & \textbf{H3 (Fin.)} & \textbf{H4 (Fin.)} & \textbf{¿Cumple} \\
+\textbf{supuesta} & (lím. $2\,672{,}00$) & (lím. $1\,196{,}69$) & (lím. $996{,}82$) & (lím. $1\,118{,}26$) & \textbf{todas?} \\
+\midrule
+H1 (Ini.) & $2\,672{,}00$ & \textcolor{red!75!black}{$2\,219{,}05^*$} & \textcolor{red!75!black}{$2\,105{,}80^*$} & \textcolor{red!75!black}{$2\,255{,}93^*$} & No \\
+H2 (Ini.) & $1\,568{,}79$ & $1\,196{,}69$ & \textcolor{red!75!black}{$1\,162{,}15^*$} & \textcolor{red!75!black}{$1\,207{,}98^*$} & No \\
+\textbf{H3 (Fin.)} & $\mathbf{1\,350{,}82}$ & $\mathbf{1\,019{,}88}$ & $\mathbf{996{,}82}$ & $\mathbf{1\,027{,}36}$ & \textbf{Sí (Gobierna)} \\
+H4 (Fin.) & $1\,461{,}76$ & $1\,108{,}95$ & \textcolor{red!75!black}{$1\,080{,}35^*$} & $1\,118{,}26$ & No \\
+\bottomrule
+\multicolumn{6}{l}{\scriptsize $^*$ Valor que excede el límite normativo admisible.}
+\end{tabular}
+\end{table}
+
+Como se observa en la Tabla~\ref{tab:verif_gob}, suponer H1, H2 o H4 como punto de partida viola el límite de la condición EDS final (H3). Por lo tanto, la \textbf{Hipótesis~3 (EDS final: $T_1 = 996{,}82\,\text{kg}$, $w_1 = 0{,}698\,\text{kg/m}$, $t_1 = 25{,}1\,^\circ\text{C}$)} es la hipótesis determinante para el vano de $350\,\text{m}$, cumpliendo simultáneamente H1 inicial ($25{,}28\%$ C.R.), H2 inicial ($19{,}08\%$ C.R.), H3 final ($18{,}65\%$ C.R.) y H4 final ($19{,}22\%$ C.R.).
+
+\subsubsection{Cálculo de la Flecha Máxima ($T_{c,\text{máx}} = 54\,^\circ\text{C}$, $V = 0$)}
+
+Sustituyendo en~\eqref{eq:cambio_estado} el estado gobernante EDS hacia la condición de máxima temperatura de operación ($t_2 = 54{,}0\,^\circ\text{C}$, $w_2 = w_0 = 0{,}698\,\text{kg/m}$) para $a = 350\,\text{m}$:
+\begin{align*}
+    E\,A &= 6\,350 \times 253 = 1\,606\,550\,\text{kg} \\
+    \frac{E\,A\,w_1^2\,a^2}{24\,T_1^2} &= \frac{1\,606\,550 \times 0{,}698^2 \times 350^2}{24 \times 996{,}82^2} = 4\,020{,}65\,\text{kg} \\
+    E\,A\,\alpha_{\text{dil}}(t_2 - t_1) &= 1\,606\,550 \times 23 \times 10^{-6} \times (54{,}0 - 25{,}1) = 1\,067{,}87\,\text{kg} \\
+    C &= \frac{E\,A\,w_2^2\,a^2}{24} = 3{,}99512 \times 10^9\,\text{kg}^3
+\end{align*}
+
+La ecuación cúbica resultante es:
+\begin{equation}
+    T_2^3 + 4\,091{,}71\,T_2^2 - 3{,}99512 \times 10^9 = 0 \quad \Longrightarrow \quad T_2 = 895{,}07\,\text{kg}
+\end{equation}
+
+Con esta tensión horizontal ($16{,}75\%$ de la carga de rotura), la flecha máxima en el vano de $350\,\text{m}$ es:
+\begin{equation}
+    f_{\text{máx}} = \frac{w_0\,a^2}{8\,T_2} = \frac{0{,}698 \times 350^2}{8 \times 895{,}07} = \mathbf{11{,}941\,\text{m} \approx 11{,}94\,\text{m}}
+\end{equation}
+(Mediante la ecuación exacta de la catenaria, $f = \frac{T_2}{w_0}\bigl[\cosh\bigl(\frac{w_0 a}{2 T_2}\bigr) - 1\bigr] = 11{,}960\,\text{m}$, con una diferencia inferior al $0{,}16\%$.)
+
+\subsection{Tabla de Tensiones y Flechas (100\,m a 350\,m, paso de 50\,m)}
+
+Repitiendo el procedimiento de verificación de la hipótesis determinante y resolución de la ecuación de cambio de estado~\eqref{eq:cambio_estado} para cada vano ficticio desde $100\,\text{m}$ hasta $350\,\text{m}$ con incrementos de $50\,\text{m}$, se conforma la Tabla~\ref{tab:tensiones_flechas}.
+
+\begin{itemize}
+    \item Para el vano corto $a = 100\,\text{m}$, la hipótesis determinante es la \textbf{Hipótesis~4} ($V=0$, $T_{\text{mín}} = 17{,}9\,^\circ\text{C}$, $T = 1\,118{,}26\,\text{kg}$), ya que fijar $T_{\text{EDS}} = 996{,}82\,\text{kg}$ produciría una sobretensión en frío superior al límite de $1\,118{,}26\,\text{kg}$.
+    \item Para los vanos $a \in \{150, 200, 250, 300, 350\}\,\text{m}$, la hipótesis determinante es la \textbf{Hipótesis~3 (EDS)} ($V=0$, $T_{\text{mm}} = 25{,}1\,^\circ\text{C}$, $T = 996{,}82\,\text{kg}$).
+\end{itemize}
+
+\begin{table}[H]
+\centering
+\caption{Tabla de tensiones ($T$ en $\text{kg}$) y flechas ($f$ en $\text{m}$) para vanos ficticios de $100\,\text{m}$ a $350\,\text{m}$ (ACAR 500\,MCM 12/7, condiciones finales).}
+\label{tab:tensiones_flechas}
+\small
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{ccrrrrrrrr}
+\toprule
+\multirow{2}{*}{\textbf{Vano}} & \multirow{2}{*}{\textbf{Hip.}} & \multicolumn{2}{c}{\textbf{$V_{\text{máx}}$, $17{,}9\,^\circ\text{C}$}} & \multicolumn{2}{c}{\textbf{EDS, $25{,}1\,^\circ\text{C}$}} & \multicolumn{2}{c}{\textbf{$V=0$, $17{,}9\,^\circ\text{C}$}} & \multicolumn{2}{c}{\textbf{$V=0$, $54{,}0\,^\circ\text{C}$}} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}\cmidrule(lr){9-10}
+\textbf{(m)} & \textbf{Gob.} & $T$ (kg) & $f$ (m) & $T$ (kg) & $f$ (m) & $T$ (kg) & $f$ (m) & $T$ (kg) & $f$ (m) \\
+\midrule
+$100$ & H4 & $1\,237{,}42$ & $0{,}942$ & $951{,}58$ & $0{,}917$ & $1\,118{,}26$ & $0{,}780$ & $560{,}74$ & $1{,}556$ \\
+$150$ & H3 & $1\,299{,}52$ & $2{,}018$ & $996{,}82$ & $1{,}969$ & $1\,114{,}81$ & $1{,}761$ & $697{,}74$ & $2{,}814$ \\
+$200$ & H3 & $1\,308{,}72$ & $3{,}562$ & $996{,}82$ & $3{,}501$ & $1\,076{,}24$ & $3{,}243$ & $776{,}98$ & $4{,}492$ \\
+$250$ & H3 & $1\,314{,}83$ & $5{,}539$ & $996{,}82$ & $5{,}471$ & $1\,052{,}29$ & $5{,}182$ & $830{,}79$ & $6{,}564$ \\
+$300$ & H3 & $1\,318{,}93$ & $7{,}952$ & $996{,}82$ & $7{,}878$ & $1\,037{,}22$ & $7{,}571$ & $868{,}28$ & $9{,}044$ \\
+\textbf{$350$} & \textbf{H3} & $\mathbf{1\,321{,}74}$ & $\mathbf{10{,}800}$ & $\mathbf{996{,}82}$ & $\mathbf{10{,}722}$ & $\mathbf{1\,027{,}36}$ & $\mathbf{10{,}403}$ & $\mathbf{895{,}07}$ & $\mathbf{11{,}941}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Altura Efectiva de los Soportes Extremos al Vano de 350\,m}
+
+En un vano de $a = 350\,\text{m}$ sobre \textbf{terreno plano} con soportes extremos de igual altura, el punto más bajo del conductor se ubica en el centro del vano (punto~$A$), donde ocurre la flecha máxima $f_{\text{máx}} = 11{,}94\,\text{m}$ a $54\,^\circ\text{C}$.
+
+La altura efectiva requerida en los soportes extremos se determina mediante:
+\begin{equation}
+    h_{\text{efec}} = f_{\text{máx}} + D_{\text{mín}} + L_{\text{cadena}}
+    \label{eq:hefec}
+\end{equation}
+donde:
+\begin{itemize}
+    \item $f_{\text{máx}} = 11{,}94\,\text{m}$ es la flecha máxima del conductor en el vano de $350\,\text{m}$.
+    \item $D_{\text{mín}}$ es la altura mínima libre requerida del conductor sobre el terreno en el punto de cruce~$A$, según CADAFE NL-AV (Sección~VI.5).
+    \item $L_{\text{cadena}}$ es la proyección vertical de la cadena de aisladores. Para soportes extremos de \textbf{retención/amarre} (cadenas horizontales, o altura efectiva referida al punto de fijación del conductor), se toma $L_{\text{cadena}} = 0\,\text{m}$. En caso de emplear soportes de \textbf{suspensión} con cadena vertical (mínimo 9 aisladores estándar $254 \times 146\,\text{mm}$ según CADAFE VI.3.3.4, pág.~VI.12, más herrajes $\approx 1{,}50\,\text{m}$), se suma $L_{\text{cadena}} = 1{,}50\,\text{m}$ para referir la altura a la cruceta.
+\end{itemize}
+
+Para la selección final del soporte, se adopta la serie normalizada de alturas efectivas en incrementos de $3\,\text{m}$ ($15{,}00\,\text{m}$; $18{,}00\,\text{m}$; $21{,}00\,\text{m}$; $24{,}00\,\text{m}$; $27{,}00\,\text{m}$).
+
+\subsubsection{Parte 1: Cruce con una Carretera}
+
+Según la norma \textbf{CADAFE NL-AV, Sección~VI.5.3.1} (\emph{Alturas mínimas de los conductores sobre el terreno}, pág.~VI.21), para una línea de $115\,\text{kV}$ en \textbf{cruces con carreteras asfaltadas} se exige:
+\begin{equation}
+    D_{\text{mín,carretera}} = 10{,}50\,\text{m}
+\end{equation}
+
+Aplicando la ecuación~\eqref{eq:hefec}:
+\begin{align}
+    h_{\text{efec}} &= 11{,}94 + 10{,}50 + 0 = \mathbf{22{,}44\,\text{m}} \quad (\text{con } L_{\text{cadena}} = 0\,\text{m}) \\
+    h_{\text{efec,susp}} &= 11{,}94 + 10{,}50 + 1{,}50 = 23{,}94\,\text{m} \quad (\text{con cadena de suspensión})
+\end{align}
+
+En ambos casos, al seleccionar el soporte normalizado inmediatamente superior en la escala de $3\,\text{m}$ en $3\,\text{m}$, se requiere una altura efectiva nominal de:
+\begin{equation}
+    \boxed{h_{\text{efec,nom}} = 24{,}00\,\text{m}}
+\end{equation}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.80]
+    \draw[thick] (-5.5,0) -- (5.5,0);
+    \fill[pattern=north east lines, pattern color=gray!60] (-5.5,-0.25) rectangle (5.5,0);
+    \fill[gray!50] (-0.9,-0.02) rectangle (0.9,0.08);
+    \draw[white, dashed, thick] (-0.8,0.03) -- (0.8,0.03);
+    \node[below, font=\footnotesize] at (0,-0.28) {Punto $A$: Carretera asfaltada};
+    \draw[very thick] (-4.5,0) -- (-4.5,3.5);
+    \draw[very thick] (4.5,0) -- (4.5,3.5);
+    \draw[thick] (-4.8,3.5) -- (-4.2,3.5);
+    \draw[thick] (4.2,3.5) -- (4.8,3.5);
+    \node[above, font=\footnotesize] at (-4.5,3.55) {Soporte 1};
+    \node[above, font=\footnotesize] at (4.5,3.55) {Soporte 2};
+    \draw[dashed, gray] (-4.5,3.5) -- (4.5,3.5);
+    \draw[thick, blue!70!black] (-4.5,3.5) parabola bend (0,1.65) (4.5,3.5);
+    \draw[{Latex}-{Latex}, thin] (-4.5,4.1) -- (4.5,4.1) node[midway, fill=white, font=\footnotesize] {$a = 350\,\text{m}$};
+    \draw[{Latex}-{Latex}, red!75!black] (0,3.5) -- (0,1.65) node[midway, right, font=\footnotesize] {$f_{\text{máx}} = 11{,}94\,\text{m}$};
+    \draw[{Latex}-{Latex}, green!50!black] (0,1.65) -- (0,0.08) node[midway, right, font=\footnotesize] {$D_{\text{mín}} = 10{,}50\,\text{m}$};
+    \draw[{Latex}-{Latex}, thick] (-5.1,0) -- (-5.1,3.5) node[midway, left, font=\footnotesize, align=right] {$h_{\text{efec}} = 22{,}44\,\text{m}$\\(Nom: $24{,}00\,\text{m}$)};
+\end{tikzpicture}
+\caption{Esquema de altura efectiva de los soportes extremos para cruce de carretera (Parte~1).}
+\label{fig:carretera}
+\end{figure}
+
+\subsubsection{Parte 2: Cruce con una Línea de 34{,}5\,kV (Altura 5\,m)}
+
+Según la norma \textbf{CADAFE NL-AV, Sección~VI.5.3.3} (\emph{Separación vertical mínima en cruces con líneas de transmisión y distribución de energía}, pág.~VI.23), cuando la línea de $115\,\text{kV}$ cruza por encima de conductores de otra línea con tensión $\le 69\,\text{kV}$ (en este caso $34{,}5\,\text{kV}$), la separación vertical mínima entre conductores es:
+\begin{equation}
+    d_{\text{cruce}} = 2{,}50\,\text{m}
+\end{equation}
+
+Dado que los conductores de la línea existente de $34{,}5\,\text{kV}$ se encuentran a una altura de $h_{34{,}5} = 5{,}00\,\text{m}$ sobre el terreno, la altura libre mínima requerida para el conductor de $115\,\text{kV}$ respecto al terreno en el punto~$A$ es:
+\begin{equation}
+    D_{\text{mín,línea}} = h_{34{,}5} + d_{\text{cruce}} = 5{,}00 + 2{,}50 = 7{,}50\,\text{m}
+\end{equation}
+\emph{Nota:} Este valor supera los $7{,}00\,\text{m}$ exigidos para terreno plano inaccesible o de tránsito peatonal (CADAFE VI.5.3.1). Si el terreno adyacente correspondiera a zona cultivada o camino de tierra ($8{,}00\,\text{m}$), dicho valor incrementaría el mínimo en $0{,}50\,\text{m}$ sin modificar la selección de la torre normalizada.
+
+Aplicando la ecuación~\eqref{eq:hefec}:
+\begin{align}
+    h_{\text{efec}} &= 11{,}94 + 7{,}50 + 0 = \mathbf{19{,}44\,\text{m}} \quad (\text{con } L_{\text{cadena}} = 0\,\text{m}) \\
+    h_{\text{efec,susp}} &= 11{,}94 + 7{,}50 + 1{,}50 = 20{,}94\,\text{m} \quad (\text{con cadena de suspensión})
+\end{align}
+
+Seleccionando el soporte normalizado inmediatamente superior en la serie de $3\,\text{m}$ en $3\,\text{m}$, se requiere una altura efectiva nominal de:
+\begin{equation}
+    \boxed{h_{\text{efec,nom}} = 21{,}00\,\text{m}}
+\end{equation}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.80]
+    \draw[thick] (-5.5,0) -- (5.5,0);
+    \fill[pattern=north east lines, pattern color=gray!60] (-5.5,-0.25) rectangle (5.5,0);
+    \node[below, font=\footnotesize] at (0,-0.28) {Punto $A$: Cruce con línea de $34{,}5\,\text{kV}$};
+    \draw[thick, orange!80!black] (-0.35,0) -- (-0.35,0.95);
+    \draw[thick, orange!80!black] (-0.65,0.95) -- (-0.05,0.95);
+    \fill[orange!80!black] (-0.55,0.95) circle (1.5pt) (-0.35,0.95) circle (1.5pt) (-0.15,0.95) circle (1.5pt);
+    \draw[dashed, orange!80!black] (-1.0,0.95) -- (1.0,0.95);
+    \draw[very thick] (-4.5,0) -- (-4.5,3.2);
+    \draw[very thick] (4.5,0) -- (4.5,3.2);
+    \draw[thick] (-4.8,3.2) -- (-4.2,3.2);
+    \draw[thick] (4.2,3.2) -- (4.8,3.2);
+    \node[above, font=\footnotesize] at (-4.5,3.25) {Soporte 1};
+    \node[above, font=\footnotesize] at (4.5,3.25) {Soporte 2};
+    \draw[dashed, gray] (-4.5,3.2) -- (4.5,3.2);
+    \draw[thick, blue!70!black] (-4.5,3.2) parabola bend (0,1.45) (4.5,3.2);
+    \draw[{Latex}-{Latex}, thin] (-4.5,3.8) -- (4.5,3.8) node[midway, fill=white, font=\footnotesize] {$a = 350\,\text{m}$};
+    \draw[{Latex}-{Latex}, red!75!black] (0,3.2) -- (0,1.45) node[midway, right, font=\footnotesize] {$f_{\text{máx}} = 11{,}94\,\text{m}$};
+    \draw[{Latex}-{Latex}, green!50!black] (0.55,1.45) -- (0.55,0.95) node[midway, right, font=\footnotesize] {$d_{\text{cruce}} = 2{,}50\,\text{m}$};
+    \draw[{Latex}-{Latex}, orange!80!black] (0.55,0.95) -- (0.55,0) node[midway, right, font=\footnotesize] {$h_{34{,}5} = 5{,}00\,\text{m}$};
+    \draw[{Latex}-{Latex}, thick] (-5.1,0) -- (-5.1,3.2) node[midway, left, font=\footnotesize, align=right] {$h_{\text{efec}} = 19{,}44\,\text{m}$\\(Nom: $21{,}00\,\text{m}$)};
+\end{tikzpicture}
+\caption{Esquema de altura efectiva de los soportes extremos para cruce con línea de $34{,}5\,\text{kV}$ (Parte~2).}
+\label{fig:linea345}
+\end{figure}
+
+\end{document}

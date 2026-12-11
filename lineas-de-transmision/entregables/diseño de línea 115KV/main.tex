@@ -1,0 +1,218 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-tabla]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{geometry}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage{float}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,patterns}
+
+\geometry{margin=2.2cm}
+
+\title{\textbf{Tarea: Diseño de Línea de Transmisión de 115\,kV}\\
+\normalsize Conductor ACAR 500\,MCM (12/7) --- Zona de Maiquetía}
+\author{Emerson Warhman\\Líneas de Transmisión}
+\date{6 de diciembre de 2026}
+
+\begin{document}
+\maketitle
+
+\section*{Datos Base}
+
+Línea trifásica de $115\,\text{kV}$ con conductor \textbf{ACAR 500\,MCM (12/7)}, potencia nominal $80\,\text{MVA}$ y de emergencia $100\,\text{MVA}$, ubicada en \textbf{Maiquetía} (Boletín Meteorológico de las Fuerzas Armadas), diseñada bajo la norma \textbf{CADAFE NL-AV} (115\,kV y 230\,kV).
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{llcll}
+\toprule
+\multicolumn{2}{c}{\textbf{Conductor ACAR 500\,MCM (12/7)}} & & \multicolumn{2}{c}{\textbf{Clima (Maiquetía)}} \\
+\cmidrule{1-2}\cmidrule{4-5}
+Diámetro ($D$) & $20{,}6\,\text{mm}$ ($0{,}0206\,\text{m}$) & & $T_{\text{media media}}$ & $25{,}1\,^\circ\text{C}$ \\
+Sección ($A$) & $253{,}0\,\text{mm}^2$ & & $T_{\text{máxima media}}$ & $30{,}0\,^\circ\text{C}$ \\
+Peso ($w_0$) & $0{,}698\,\text{kg/m}$ & & $T_{\text{mínima media}}$ & $22{,}4\,^\circ\text{C}$ \\
+Módulo $E$ & $6\,350\,\text{kg/mm}^2$ & & $T_{\text{máxima absoluta}}$ & $34{,}0\,^\circ\text{C}$ \\
+Dilatación ($\alpha_{\text{dil}}$) & $23{,}0 \times 10^{-6}\,^\circ\text{C}^{-1}$ & & $T_{\text{mínima absoluta}}$ & $17{,}9\,^\circ\text{C}$ \\
+Carga rotura ($T_r$) & $5\,344\,\text{kg}$ & & $V_{\text{viento media}}$ & $1{,}222\,\text{m/s}$ \\
+$R_{20}$ / $\alpha_R$ & $0{,}12061\times10^{-3}\,\Omega/\text{m}$ / $0{,}00347\,^\circ\text{C}^{-1}$ & & $V_{\text{viento máx}}$ & $13{,}0\,\text{m/s}$ ($46{,}8\,\text{km/h}$) \\
+$\varepsilon = \alpha_s$ / $Q_e$ & $0{,}5$ / $1\,000\,\text{W/m}^2$ & & & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ============================================================================
+\section{Máxima Temperatura de Operación del Conductor}
+% ============================================================================
+
+Según \textbf{CADAFE NL-AV, VI.1.3.3} (págs.~VI.5--VI.7), se comparan dos condiciones y se selecciona la \textbf{mayor temperatura}:
+\begin{itemize}
+    \item \textbf{a) Nominal ($80\,\text{MVA}$):} $T_a = 30{,}0\,^\circ\text{C}$, $V_w = 2{,}194\,\text{km/h} = 0{,}60944\,\text{m/s}$.
+    \item \textbf{b) Emergencia ($100\,\text{MVA}$):} $T_a = 25{,}1\,^\circ\text{C}$, $V_w = 3{,}291\,\text{km/h} = 0{,}91417\,\text{m/s}$.
+\end{itemize}
+
+Corrientes requeridas ($I = S / (\sqrt{3}\,V_L)$):
+\[
+    I_{\text{nom}} = \frac{80\times10^6}{\sqrt{3}\cdot 115\times10^3} = 401{,}635\,\text{A}, \qquad
+    I_{\text{emerg}} = \frac{100\times10^6}{\sqrt{3}\cdot 115\times10^3} = 502{,}044\,\text{A}
+\]
+
+Usando el balance térmico estacionario $I = \sqrt{(Q_c + Q_r - Q_s)/R(T_c)}$ con:
+\[
+    R(T_c) = R_{20}[1+\alpha_R(T_c-20)], \quad Q_s = Q_e\alpha_s D = 10{,}30\,\text{W/m}
+\]
+\[
+    Q_r = \pi\varepsilon\sigma D\bigl[(T_c+273{,}15)^4-(T_a+273{,}15)^4\bigr], \quad
+    Q_c = 9{,}92\sqrt{V_w D}\,(T_c-T_a)
+\]
+con $\sigma = 5{,}6704\times10^{-8}\,\text{W/(m}^2\cdot\text{K}^4)$, se obtiene:
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{lccccccc}
+\toprule
+\textbf{Condición} & $T_a$ ($^\circ\text{C}$) & $V_w$ (m/s) & $T_c$ ($^\circ\text{C}$) & $R(T_c)$ ($\Omega$/m) & $Q_r$ (W/m) & $Q_c$ (W/m) & $I$ (A) \\
+\midrule
+a) Nominal & $30{,}0$ & $0{,}60944$ & $\mathbf{54}$ ($53{,}89$) & $1{,}3484\times10^{-4}$ & $5{,}521$ & $26{,}676$ & $402{,}99$ \\
+b) Emergencia & $25{,}1$ & $0{,}91417$ & $\mathbf{53}$ ($52{,}97$) & $1{,}3442\times10^{-4}$ & $6{,}244$ & $37{,}981$ & $502{,}37$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Comparando a) y b), la máxima temperatura de operación es:
+\[
+    \boxed{T_{c,\text{máx}} = 54\,^\circ\text{C}}
+\]
+
+% ============================================================================
+\section{Máxima Flecha para un Vano Ficticio de 350\,m}
+% ============================================================================
+
+Límites de tensado final según \textbf{CADAFE VI.7.2.3} para ACAR 500\,MCM (12/7):
+\begin{itemize}
+    \item \textbf{H1 (Final, $V_{\text{máx}}$, $T_{\text{mín}} = 17{,}9\,^\circ\text{C}$):} $50\%$ C.R. $= 2\,672{,}00\,\text{kg}$.
+    \item \textbf{H2 (Inicial, $V=0$, $T_{\text{mm}} = 25{,}1\,^\circ\text{C}$):} $\sigma = 4{,}73\,\text{kg/mm}^2 \Rightarrow T = 1\,196{,}69\,\text{kg}$ ($22{,}39\%$ C.R.).
+    \item \textbf{H3 (Final, EDS, $V=0$, $T_{\text{mm}} = 25{,}1\,^\circ\text{C}$):} $\sigma = 3{,}94\,\text{kg/mm}^2 \Rightarrow T = 996{,}82\,\text{kg}$ ($18{,}65\%$ C.R.).
+    \item \textbf{H4 (Final, $V=0$, $T_{\text{mín}} = 17{,}9\,^\circ\text{C}$):} $\sigma = 4{,}42\,\text{kg/mm}^2 \Rightarrow T = 1\,118{,}26\,\text{kg}$ ($20{,}93\%$ C.R.).
+\end{itemize}
+
+Por \textbf{CADAFE VI.7.4.2}, $P_v = 0{,}00472\,(46{,}8)^2 = 10{,}34\,\text{kg/m}^2 < 30\,\text{kg/m}^2$, por lo que se usa el mínimo normativo $P_v = 30\,\text{kg/m}^2$:
+\[
+    p_v = 30 \times 0{,}0206 = 0{,}6180\,\text{kg/m} \quad \Longrightarrow \quad
+    w_v = \sqrt{0{,}698^2 + 0{,}6180^2} = 0{,}9323\,\text{kg/m}
+\]
+
+Aplicando la ecuación de cambio de estado:
+\[
+    T_2^3 + T_2^2\left[\frac{E A w_1^2 a^2}{24 T_1^2} - T_1 + E A \alpha_{\text{dil}}(t_2 - t_1)\right] - \frac{E A w_2^2 a^2}{24} = 0
+\]
+para $a = 350\,\text{m}$, la hipótesis determinante es \textbf{H3 (EDS)} ($T_1 = 996{,}82\,\text{kg}$, $t_1 = 25{,}1\,^\circ\text{C}$, $w_1 = 0{,}698\,\text{kg/m}$), ya que verifica H1 ($1\,321{,}74 \le 2\,672\,\text{kg}$) y H4 ($1\,027{,}36 \le 1\,118{,}26\,\text{kg}$).
+
+Pasando de EDS a $t_2 = 54\,^\circ\text{C}$ ($V = 0$, $w_2 = 0{,}698\,\text{kg/m}$):
+\[
+    T_2^3 + 4\,091{,}71\,T_2^2 - 3{,}99512\times10^9 = 0 \quad \Longrightarrow \quad T_2 = 895{,}07\,\text{kg}
+\]
+\[
+    \boxed{f_{\text{máx}} = \frac{w_0\,a^2}{8\,T_2} = \frac{0{,}698 \times 350^2}{8 \times 895{,}07} = 11{,}94\,\text{m}}
+\]
+
+% ============================================================================
+\section{Tabla de Tensiones y Flechas (100\,m a 350\,m, de 50\,m en 50\,m)}
+% ============================================================================
+
+Evaluando cada vano con la ecuación de cambio de estado, en $a = 100\,\text{m}$ gobierna \textbf{H4} ($T = 1\,118{,}26\,\text{kg}$) y de $150\,\text{m}$ a $350\,\text{m}$ gobierna \textbf{H3 (EDS)} ($T = 996{,}82\,\text{kg}$):
+
+\begin{table}[H]
+\centering
+\small
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{ccrrrrrrrr}
+\toprule
+\multirow{2}{*}{\textbf{Vano}} & \multirow{2}{*}{\textbf{Hip.}} & \multicolumn{2}{c}{\textbf{$V_{\text{máx}}$, $17{,}9\,^\circ\text{C}$}} & \multicolumn{2}{c}{\textbf{EDS, $25{,}1\,^\circ\text{C}$}} & \multicolumn{2}{c}{\textbf{$V=0$, $17{,}9\,^\circ\text{C}$}} & \multicolumn{2}{c}{\textbf{$V=0$, $54{,}0\,^\circ\text{C}$}} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}\cmidrule(lr){9-10}
+\textbf{(m)} & \textbf{Gob.} & $T$ (kg) & $f$ (m) & $T$ (kg) & $f$ (m) & $T$ (kg) & $f$ (m) & $T$ (kg) & $f$ (m) \\
+\midrule
+$100$ & H4 & $1\,237{,}42$ & $0{,}942$ & $951{,}58$ & $0{,}917$ & $1\,118{,}26$ & $0{,}780$ & $560{,}74$ & $1{,}556$ \\
+$150$ & H3 & $1\,299{,}52$ & $2{,}018$ & $996{,}82$ & $1{,}969$ & $1\,114{,}81$ & $1{,}761$ & $697{,}74$ & $2{,}814$ \\
+$200$ & H3 & $1\,308{,}72$ & $3{,}562$ & $996{,}82$ & $3{,}501$ & $1\,076{,}24$ & $3{,}243$ & $776{,}98$ & $4{,}492$ \\
+$250$ & H3 & $1\,314{,}83$ & $5{,}539$ & $996{,}82$ & $5{,}471$ & $1\,052{,}29$ & $5{,}182$ & $830{,}79$ & $6{,}564$ \\
+$300$ & H3 & $1\,318{,}93$ & $7{,}952$ & $996{,}82$ & $7{,}878$ & $1\,037{,}22$ & $7{,}571$ & $868{,}28$ & $9{,}044$ \\
+\textbf{$350$} & \textbf{H3} & $\mathbf{1\,321{,}74}$ & $\mathbf{10{,}800}$ & $\mathbf{996{,}82}$ & $\mathbf{10{,}722}$ & $\mathbf{1\,027{,}36}$ & $\mathbf{10{,}403}$ & $\mathbf{895{,}07}$ & $\mathbf{11{,}941}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ============================================================================
+\section{Altura Efectiva de los Soportes Extremos (Vano 350\,m, Terreno Plano)}
+% ============================================================================
+
+Con el cruce en el punto más bajo del vano ($A$) y soportes de amarre ($L_{\text{cadena}} = 0\,\text{m}$):
+\[
+    h_{\text{efec}} = f_{\text{máx}} + D_{\text{mín}} + L_{\text{cadena}} = 11{,}94 + D_{\text{mín}}
+\]
+(En caso de cadena de suspensión vertical, se sumaría $L_{\text{cadena}} \approx 1{,}50\,\text{m}$, obteniéndose el mismo soporte normalizado en múltiplos de $3\,\text{m}$: $15$, $18$, $21$, $24$, $27\,\text{m}$.)
+
+\subsection{Parte 1: Cruce con Carretera}
+
+Por \textbf{CADAFE VI.5.3.1} (pág.~VI.21), para $115\,\text{kV}$ sobre carretera asfaltada, $D_{\text{mín}} = 10{,}50\,\text{m}$:
+\[
+    h_{\text{efec}} = 11{,}94 + 10{,}50 = \mathbf{22{,}44\,\text{m}} \quad \Longrightarrow \quad \boxed{h_{\text{efec,nom}} = 24{,}00\,\text{m}}
+\]
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.85]
+    \draw[thick] (-5.2,0) -- (5.2,0);
+    \fill[pattern=north east lines, pattern color=gray!60] (-5.2,-0.22) rectangle (5.2,0);
+    \fill[gray!50] (-0.9,-0.02) rectangle (0.9,0.08);
+    \draw[white, dashed, thick] (-0.8,0.03) -- (0.8,0.03);
+    \node[below, font=\footnotesize] at (0,-0.25) {Punto $A$: Carretera};
+    \draw[very thick] (-4.2,0) -- (-4.2,3.2);
+    \draw[very thick] (4.2,0) -- (4.2,3.2);
+    \draw[thick] (-4.5,3.2) -- (-3.9,3.2) (3.9,3.2) -- (4.5,3.2);
+    \draw[dashed, gray] (-4.2,3.2) -- (4.2,3.2);
+    \draw[thick, blue!70!black] (-4.2,3.2) parabola bend (0,1.5) (4.2,3.2);
+    \draw[{Latex}-{Latex}, thin] (-4.2,3.65) -- (4.2,3.65) node[midway, fill=white, font=\footnotesize] {$350\,\text{m}$};
+    \draw[{Latex}-{Latex}, red!75!black] (0,3.2) -- (0,1.5) node[midway, right, font=\footnotesize] {$f_{\text{máx}} = 11{,}94\,\text{m}$};
+    \draw[{Latex}-{Latex}, green!50!black] (0,1.5) -- (0,0.08) node[midway, right, font=\footnotesize] {$D_{\text{mín}} = 10{,}50\,\text{m}$};
+    \draw[{Latex}-{Latex}, thick] (-4.8,0) -- (-4.8,3.2) node[midway, left, font=\footnotesize, align=right] {$h_{\text{efec}} = 22{,}44\,\text{m}$\\(Nom: $24{,}00\,\text{m}$)};
+\end{tikzpicture}
+\end{figure}
+
+\subsection{Parte 2: Cruce con Línea de 34{,}5\,kV (Altura 5\,m)}
+
+Por \textbf{CADAFE VI.5.3.3} (pág.~VI.23), la separación mínima de $115\,\text{kV}$ sobre una línea $\le 69\,\text{kV}$ es $d_{\text{cruce}} = 2{,}50\,\text{m}$. Sumando la altura de la línea de $34{,}5\,\text{kV}$ ($h_{34{,}5} = 5{,}00\,\text{m}$):
+\[
+    D_{\text{mín}} = 5{,}00 + 2{,}50 = 7{,}50\,\text{m}
+\]
+\[
+    h_{\text{efec}} = 11{,}94 + 7{,}50 = \mathbf{19{,}44\,\text{m}} \quad \Longrightarrow \quad \boxed{h_{\text{efec,nom}} = 21{,}00\,\text{m}}
+\]
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.85]
+    \draw[thick] (-5.2,0) -- (5.2,0);
+    \fill[pattern=north east lines, pattern color=gray!60] (-5.2,-0.22) rectangle (5.2,0);
+    \node[below, font=\footnotesize] at (0,-0.25) {Punto $A$: Línea $34{,}5\,\text{kV}$};
+    \draw[thick, orange!80!black] (-0.35,0) -- (-0.35,0.9) (-0.65,0.9) -- (-0.05,0.9);
+    \fill[orange!80!black] (-0.55,0.9) circle (1.4pt) (-0.35,0.9) circle (1.4pt) (-0.15,0.9) circle (1.4pt);
+    \draw[dashed, orange!80!black] (-0.9,0.9) -- (0.9,0.9);
+    \draw[very thick] (-4.2,0) -- (-4.2,3.0);
+    \draw[very thick] (4.2,0) -- (4.2,3.0);
+    \draw[thick] (-4.5,3.0) -- (-3.9,3.0) (3.9,3.0) -- (4.5,3.0);
+    \draw[dashed, gray] (-4.2,3.0) -- (4.2,3.0);
+    \draw[thick, blue!70!black] (-4.2,3.0) parabola bend (0,1.4) (4.2,3.0);
+    \draw[{Latex}-{Latex}, thin] (-4.2,3.45) -- (4.2,3.45) node[midway, fill=white, font=\footnotesize] {$350\,\text{m}$};
+    \draw[{Latex}-{Latex}, red!75!black] (0,3.0) -- (0,1.4) node[midway, right, font=\footnotesize] {$f_{\text{máx}} = 11{,}94\,\text{m}$};
+    \draw[{Latex}-{Latex}, green!50!black] (0.5,1.4) -- (0.5,0.9) node[midway, right, font=\footnotesize] {$d = 2{,}50\,\text{m}$};
+    \draw[{Latex}-{Latex}, orange!80!black] (0.5,0.9) -- (0.5,0) node[midway, right, font=\footnotesize] {$h = 5{,}00\,\text{m}$};
+    \draw[{Latex}-{Latex}, thick] (-4.8,0) -- (-4.8,3.0) node[midway, left, font=\footnotesize, align=right] {$h_{\text{efec}} = 19{,}44\,\text{m}$\\(Nom: $21{,}00\,\text{m}$)};
+\end{tikzpicture}
+\end{figure}
+
+\end{document}
