@@ -1,0 +1,68 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-tabla]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{geometry}
+\usepackage{siunitx}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{float}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{circuitikz}
+\usetikzlibrary{babel}
+\usepackage[colorlinks=true, citecolor=blue, linkcolor=blue]{hyperref}
+
+\geometry{margin=2.5cm}
+\sisetup{output-decimal-marker={,}}
+\sloppy
+\newcolumntype{Y}{>{\centering\arraybackslash}X}
+
+\begin{document}
+\input{portada}
+
+\tableofcontents
+\newpage
+
+\section{Objetivos}
+
+\subsection{Objetivo General}
+% Describir objetivo general.
+
+\subsection{Objetivos Específicos}
+\begin{itemize}
+    \item Objetivo específico 1.
+    \item Objetivo específico 2.
+\end{itemize}
+
+\section{Marco Teórico}
+% Fundamentos teóricos, ecuaciones y esquemas relevantes.
+
+\section{Procedimiento Experimental}
+\begin{enumerate}
+    \item Paso 1.
+    \item Paso 2.
+\end{enumerate}
+
+\section{Tablas de Datos}
+\begin{table}[H]
+\centering
+\caption{Tabla de mediciones para la experiencia.}
+\begin{tabularx}{\textwidth}{YYYY}
+\toprule
+\textbf{Medición} & \textbf{Voltaje (V)} & \textbf{Corriente (A)} & \textbf{Potencia (W)} \\
+\midrule
+1 & & & \\
+2 & & & \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{thebibliography}{99}
+\bibitem{ref1}
+Autor, \textit{Título de la referencia}, Editorial, Año.
+\end{thebibliography}
+
+\end{document}

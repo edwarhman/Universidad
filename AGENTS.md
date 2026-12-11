@@ -31,16 +31,13 @@
 
 ## 3. Proyectos del repositorio
 
-| Proyecto | Lenguaje | Verificación |
-|---|---|---|
-| `calculo-num-rico/` | Python | `pytest`, `flake8` |
-| `comunicaciones/` | LaTeX | Compilar `main.tex` |
-| `informes-electronica/` | LaTeX + Python | `pytest`, compilar LaTeX |
-| `LIE II/` | Python (3.12) | `python` scripts |
-| `sistemas-de-control-II/` | C (ESP-IDF) + Python + LaTeX | `pio run`, compilar LaTeX |
-| `teoria-electromagnetica/` | LaTeX | Compilar `.tex` |
-| `servicio/` | LaTeX | Compilar `.latex` |
-| `micromouse/` (submódulo) | C (ESP-IDF) | `pio run` — preguntar antes de tocar |
+La fuente única de verdad de materias activas, archivadas y proyectos está en
+`semestres/README.md` (y los detalles de cada período en `semestres/<periodo>.md`).
+
+- **Materias:** `semestres/<periodo>/<materia>/` (verificación según lenguaje: LaTeX → compilar `.tex`; Python → `pytest` / `flake8`; C/ESP-IDF → `pio run`).
+- **Proyectos:** `proyectos/servicio/`, `proyectos/pendulo-invertido/`, `proyectos/micromouse/` (submódulo — preguntar antes de tocar).
+- **Plantillas LaTeX UCV:** `plantillas/` (`tarea/`, `prelaboratorio/`, `informe/`).
+- **Documentos generales:** `documentos/` (`programas/`, `teg/`, pensum y reglamentos).
 
 ## 4. Reglas duras
 

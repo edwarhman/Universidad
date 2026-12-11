@@ -1,37 +1,26 @@
 # Universidad — Repositorio de Trabajo
 
-Repositorio central para proyectos, tareas, informes, prelaboratorios y parciales de la carrera de Ingeniería Eléctrica en la Universidad Central de Venezuela (UCV).
+Repositorio central para materias, proyectos, tareas, informes, prelaboratorios y parciales de Ingeniería Eléctrica en la Universidad Central de Venezuela (UCV).
 
 ## Estructura
 
-| Proyecto | Descripción | Lenguaje |
-|---|---|---|
-| `calculo-num-rico/` | Métodos numéricos | Python |
-| `comunicaciones/` | Informes de Comunicaciones I | LaTeX |
-| `ejercicio-profesional-y-gerencia/` | Tareas y parciales de Ejercicio Profesional y Gerencia | LaTeX |
-| `informes-electronica/` | Informes y prelaboratorios de Electrónica | LaTeX + Python |
-| `laboratorio-de-maquinas/` | Informes y prelaboratorios de Laboratorio de Máquinas | LaTeX |
-| `LIE II/` | Laboratorio de Ingeniería Eléctrica II | Python |
-| `lineas-de-transmision/` | Tareas y parciales de Líneas de Transmisión | LaTeX |
-| `maquinas-electricas-i/` | Informes, prelaboratorios, tareas y parciales | LaTeX |
-| `maquinas-electricas-ii/` | Tareas y parciales de Máquinas Eléctricas II | LaTeX |
-| `mecanica/` | Tareas y parciales de Mecánica | LaTeX |
-| `pendulo-invertido/` | Papers, artículos y presentaciones | LaTeX |
-| `plantas-y-subestaciones/` | Tareas y parciales de Plantas y Subestaciones | LaTeX |
-| `servicio/` | Servicio Comunitario (CEAPUCV) | LaTeX |
-| `sistema-de-potencia/` | Tareas y parciales de Sistema de Potencia | LaTeX |
-| `sistemas-de-control-II/` | Control de péndulo invertido | C (ESP-IDF) + Python + LaTeX |
-| `sistemas-de-proteccion/` | Tareas y parciales de Sistemas de Protección | LaTeX |
-| `sobretensiones-transitorias/` | Tareas y parciales de Sobretensiones Transitorias | LaTeX |
-| `teoria-electromagnetica/` | Formularios de Teoría Electromagnética | LaTeX |
+| Carpeta | Contenido |
+|---|---|
+| `semestres/` | Materias agrupadas por período (`2025-3/`, `2026-1/`, `2027-1/`, `anteriores/`), horarios y resúmenes. Ver [semestres/README.md](semestres/README.md) |
+| `proyectos/` | Proyectos transversales (`servicio/`, `pendulo-invertido/`, `micromouse/`) |
+| `documentos/` | Programas de asignaturas, pensum, reglamentos y lineamientos de TEG |
+| `plantillas/` | Plantillas LaTeX reutilizables con formato UCV (`tarea/`, `prelaboratorio/`, `informe/`) |
+| `docs/` | Arquitectura, convenciones y verificación del repositorio |
+| `progress/` | Bitácora global de sesiones (`current.md`, `history.md`) |
+| `scripts/` | Utilidades de compilación y automatización |
 
 ## Convenciones
 
-- Cada proyecto tiene un `feature_list.json` que define las tareas con su estado (`pending`, `in_progress`, `awaiting_review`, `done`, `blocked`).
-- Se trabaja **una feature a la vez**.
-- Los documentos LaTeX siguen el formato estándar UCV (portada, índice, contenido).
-- Los PDFs compilados se almacenan junto a su fuente `.tex`.
+- **Fuente única de materias:** el listado actualizado de períodos, materias y proyectos vive en [semestres/README.md](semestres/README.md).
+- **Nombres:** `kebab-case` sin espacios ni tildes para carpetas de materias y entregables.
+- **Seguimiento:** cada materia/proyecto tiene `feature_list.json` (`pending`, `in_progress`, `awaiting_review`, `done`, `blocked`) y se trabaja **una feature a la vez**.
+- **LaTeX:** usar las bases en `plantillas/` para mantener el formato estándar UCV.
 
-## Estado actual
+## Verificación
 
-Ver `progress/current.md` para la sesión activa y `progress/history.md` para el historial completo.
+Ejecutar `./init.sh` para validar el entorno y todos los `feature_list.json`.

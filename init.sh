@@ -99,8 +99,10 @@ python3 - <<'PY'
 import json, os, sys, glob
 
 proyectos_con_feature_list = []
-for f in glob.glob("*/feature_list.json"):
-    proyecto = f.split("/")[0]
+for f in sorted(glob.glob("**/feature_list.json", recursive=True)):
+    if any(part.startswith(".") for part in f.split("/")):
+        continue
+    proyecto = os.path.dirname(f)
     try:
         data = json.load(open(f))
         valid = {"pending", "in_progress", "awaiting_review", "done", "blocked"}
@@ -128,14 +130,14 @@ if [ $PY_EXIT -ne 0 ]; then EXIT_CODE=1; fi
 echo ""
 echo "── 5. Ejecutando tests de proyectos Python ─────────────"
 
-# Test calculo-num-rico if it exists
-if [ -d "calculo-num-rico" ] && [ -f "calculo-num-rico/requirements.txt" ]; then
-  echo "   → calculo-num-rico..."
-  (cd calculo-num-rico && pip install -q -r requirements.txt 2>/dev/null && python -m pytest -q 2>&1 | tail -3)
+# Test calculo-numerico if it exists
+if [ -d "semestres/2025-3/calculo-numerico" ] && [ -f "semestres/2025-3/calculo-numerico/requirements.txt" ]; then
+  echo "   → semestres/2025-3/calculo-numerico..."
+  (cd semestres/2025-3/calculo-numerico && pip install -q -r requirements.txt 2>/dev/null && python -m pytest -q 2>&1 | tail -3)
   if [ $? -eq 0 ]; then
-    ok "calculo-num-rico: tests pasan"
+    ok "calculo-numerico: tests pasan"
   else
-    warn "calculo-num-rico: tests no ejecutados o fallan (revisar manualmente)"
+    warn "calculo-numerico: tests no ejecutados o fallan (revisar manualmente)"
   fi
 fi
 

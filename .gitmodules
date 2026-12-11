@@ -1,6 +1,6 @@
 [submodule "micromouse"]
-	path = micromouse
+	path = proyectos/micromouse
 	url = git@github.com:edwarhman/micromouse.git
 [submodule "maquinas-electricas-i/entregables/informes"]
-	path = maquinas-electricas-i/entregables/informes
+	path = semestres/2026-1/maquinas-electricas-i/entregables/informes
 	url = git@github.com:edwarhman/informes-maquinas.git
